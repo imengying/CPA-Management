@@ -1,5 +1,5 @@
-import { mergeRecentRequestBucketGroups, type RecentRequestBucket } from '@/utils/recentRequests';
 import { TRAFFIC_BUCKET_MINUTES, type TrafficWindow } from './types';
+import { mergeTrafficSamples, type TrafficSample } from './trafficBuckets';
 
 const EMPTY_TRAFFIC: TrafficWindow = {
   buckets: [],
@@ -12,8 +12,8 @@ const EMPTY_TRAFFIC: TrafficWindow = {
   windowMinutes: 0,
 };
 
-export function buildTrafficWindow(bucketGroups: RecentRequestBucket[][]): TrafficWindow {
-  const buckets = mergeRecentRequestBucketGroups(bucketGroups);
+export function buildTrafficWindow(bucketGroups: TrafficSample[]): TrafficWindow {
+  const buckets = mergeTrafficSamples(bucketGroups);
   if (buckets.length === 0) return EMPTY_TRAFFIC;
 
   let totalSuccess = 0;
@@ -53,6 +53,7 @@ const PROVIDER_LABELS: Record<string, string> = {
   claude: 'Claude',
   devin: 'Devin',
   meta: 'Muse (Meta)',
+  copilot: 'GitHub Copilot',
   xai: 'xAI',
   vertex: 'Vertex AI',
   openai: 'OpenAI',
@@ -62,6 +63,7 @@ const PROVIDER_LABELS: Record<string, string> = {
   kimi: 'Kimi',
   iflow: 'iFlow',
   antigravity: 'Antigravity',
+  'google-ultra': 'Google(SIWG)',
 };
 
 /**

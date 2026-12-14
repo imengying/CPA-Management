@@ -44,5 +44,6 @@ export interface CredentialHealth {
 export interface DashboardCounts {
   managementKeys: number | null;
   providerKeys: number | null;
+  credentials: number | null;
   models: number | null;
 }

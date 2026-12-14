@@ -6,7 +6,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { IconGithub, IconBookOpen, IconExternalLink, IconCode } from '@/components/ui/icons';
 import { useAuthStore, useNotificationStore, useModelsStore, useThemeStore } from '@/stores';
 import { apiClient, modelsApi } from '@/services/api';
-import { useApiKeysForModels } from '@/hooks/useApiKeysForModels';
+import { useApiKeyForModels } from '@/hooks/useApiKeysForModels';
 import { classifyModels } from '@/utils/models';
 import { STORAGE_KEY_AUTH } from '@/utils/constants';
 import iconGemini from '@/assets/icons/gemini.svg';
@@ -77,7 +77,7 @@ export function SystemPage() {
     return resolvedTheme === 'dark' ? iconEntry.dark : iconEntry.light;
   };
 
-  const resolveApiKeysForModels = useApiKeysForModels();
+  const resolveApiKey = useApiKeyForModels();
 
   const fetchModels = useCallback(
     async ({ forceRefresh = false }: { forceRefresh?: boolean } = {}) => {
@@ -96,9 +96,7 @@ export function SystemPage() {
 
       setModelStatus({ type: 'muted', message: t('system_info.models_loading') });
       try {
-        const apiKeys = await resolveApiKeysForModels({ force: forceRefresh });
-        const primaryKey = apiKeys[0];
-        const list = await fetchModelsFromStore(auth.apiBase, primaryKey, forceRefresh);
+        const list = await fetchModelsFromStore(auth.apiBase, resolveApiKey, forceRefresh);
         const hasModels = list.length > 0;
         setModelStatus({
           type: hasModels ? 'success' : 'warning',
@@ -117,7 +115,7 @@ export function SystemPage() {
       auth.apiBase,
       auth.connectionStatus,
       fetchModelsFromStore,
-      resolveApiKeysForModels,
+      resolveApiKey,
       showNotification,
       t,
     ]

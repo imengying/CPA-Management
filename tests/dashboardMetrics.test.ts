@@ -111,6 +111,18 @@ describe('provider key counts', () => {
     expect(getProviderKeyCounts({ metaApiKeys: [{ apiKey: 'fixture-meta-key' }] }).meta).toBe(1);
     expect(getProviderKeyCounts({}).meta).toBe(0);
   });
+  test('counts keys, not channels, for OpenAI-compatible providers', () => {
+    const counts = getProviderKeyCounts({
+      codexApiKeys: [{ apiKey: 'native' }],
+      openaiCompatibility: [
+        { name: 'one', baseUrl: '', apiKeyEntries: ['a', 'b', 'c'].map((apiKey) => ({ apiKey })) },
+        { name: 'two', baseUrl: '', apiKeyEntries: [] },
+      ],
+    });
+    expect(counts.openai).toBe(3);
+    expect(Object.values(counts).reduce((sum, count) => sum + count, 0)).toBe(4);
+  });
+
   test('includes native Interactions API keys in the dashboard total inputs', () => {
     const counts = getProviderKeyCounts({
       geminiApiKeys: [{ apiKey: 'gemini-key' }],
@@ -141,14 +153,20 @@ describe('providerLabel', () => {
 describe('buildTrafficWindow', () => {
   test('merges rolling buckets and derives totals from that same window', () => {
     const traffic = buildTrafficWindow([
-      [
-        { time: '10:00-10:10', success: 8, failed: 2 },
-        { time: '10:10-10:20', success: 4, failed: 0 },
-      ],
-      [
-        { time: '10:00-10:10', success: 1, failed: 1 },
-        { time: '10:10-10:20', success: 5, failed: 0 },
-      ],
+      {
+        sampledAt: 0,
+        buckets: [
+          { time: '10:00-10:10', success: 8, failed: 2 },
+          { time: '10:10-10:20', success: 4, failed: 0 },
+        ],
+      },
+      {
+        sampledAt: 0,
+        buckets: [
+          { time: '10:00-10:10', success: 1, failed: 1 },
+          { time: '10:10-10:20', success: 5, failed: 0 },
+        ],
+      },
     ]);
 
     expect(traffic).toMatchObject({
