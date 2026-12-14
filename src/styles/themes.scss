@@ -28,6 +28,8 @@
   --primary-hover: #27272a;
   --primary-active: #3f3f46;
   --primary-contrast: #ffffff;
+  --primary-solid: var(--primary-color);
+  --primary-solid-hover: var(--primary-hover);
 
   --success-color: #16a34a;
   --quota-medium-color: #d97706;
@@ -122,6 +124,8 @@
   --primary-hover: #e4e4e7;
   --primary-active: #d4d4d8;
   --primary-contrast: #18181b;
+  --primary-solid: var(--primary-color);
+  --primary-solid-hover: var(--primary-hover);
 
   --success-color: #22c55e;
   --quota-medium-color: #f59e0b;
