@@ -5,11 +5,7 @@
 import type { ThinkingLevel } from './thinkingLevels';
 import type { RuntimePolicyDraft } from './runtimePolicy';
 import type { ModelOptionsInput } from './modelOptions';
-import type {
-  NativeKeyOptions,
-  ProviderBehaviorOptions,
-  ProviderSource,
-} from '@/types/provider';
+import type { NativeKeyOptions, ProviderBehaviorOptions, ProviderSource } from '@/types/provider';
 import type { MemberModes } from '@/services/api/nativeProviderGroups';
 
 export type ProviderBrand =
@@ -38,6 +34,13 @@ export type ProviderResourceSelector =
   | { brand: 'claude'; apiKey: string; baseUrl?: string; index: number }
   | { brand: 'vertex'; apiKey: string; baseUrl?: string; index: number }
   | { brand: 'openaiCompatibility'; name: string; index: number };
+
+export interface ProviderResourceFlags {
+  cloakEnabled?: boolean;
+  claudeCodeCliProfile?: boolean;
+  websockets?: boolean;
+  protocols?: string[];
+}
 
 export interface ProviderResource {
   /** 稳定 id,用作 React key 与选中态判断 */
@@ -68,6 +71,7 @@ export interface ProviderResource {
   apiKeyEntryCount: number;
   /** 是否被禁用(各 brand 判定规则不同) */
   disabled: boolean;
+  flags: ProviderResourceFlags;
   /** 删除/更新使用的 selector */
   selector: ProviderResourceSelector;
   /** 原始 raw config,Sheet 表单初始化用 */
