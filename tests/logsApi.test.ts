@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from 'bun:test';
 import { AxiosError, AxiosHeaders, type AxiosInstance } from 'axios';
 import { apiClient } from '@/services/api/client';
-import { logsApi, responseDataToText } from '@/services/api/logs';
+import { logsApi, LogPreviewTooLargeError, responseDataToText } from '@/services/api/logs';
 import type { ApiError } from '@/types';
 import { LOGS_TIMEOUT_MS } from '@/utils/constants';
 
@@ -75,6 +75,185 @@ describe('logs domain response normalization', () => {
       }
     } finally {
       get.mockRestore();
+    }
+  });
+});
+
+describe('log downloads', () => {
+  test('preserves raw successful downloads, encoded paths, timeout and signal', async () => {
+    const response = { data: new Blob(['{"error":"this is log content"}']) };
+    const raw = spyOn(apiClient, 'getRaw').mockResolvedValue(response as never);
+    try {
+      const signal = new AbortController().signal;
+      expect(await logsApi.downloadErrorLog('a/b #.log', { signal })).toBe(response);
+      expect(raw).toHaveBeenLastCalledWith('/observability/logs/errors/a%2Fb%20%23.log', {
+        signal,
+        responseType: 'blob',
+        timeout: LOGS_TIMEOUT_MS,
+      });
+      expect(await logsApi.downloadRequestLogById('a/b', { signal })).toBe(response);
+      expect(raw).toHaveBeenLastCalledWith('/observability/logs/requests/a%2Fb', {
+        signal,
+        responseType: 'blob',
+        timeout: LOGS_TIMEOUT_MS,
+      });
+    } finally {
+      raw.mockRestore();
+    }
+  });
+
+  test('decodes Blob JSON from the actual client interceptor and emits unauthorized exactly once', async () => {
+    const instance = (apiClient as unknown as { instance: AxiosInstance }).instance;
+    const adapter = instance.defaults.adapter;
+    const windowDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'window');
+    const events: string[] = [];
+    Object.defineProperty(globalThis, 'window', {
+      configurable: true,
+      value: { dispatchEvent: (event: Event) => events.push(event.type) },
+    });
+    const body = new Blob([JSON.stringify({ error: 'unauthorized', message: 'Key rejected' })], {
+      type: 'application/json',
+    });
+    instance.defaults.adapter = async (config) => {
+      throw new AxiosError(
+        'Request failed with status code 401',
+        'ERR_BAD_REQUEST',
+        config,
+        undefined,
+        { data: body, status: 401, statusText: 'Unauthorized', headers: new AxiosHeaders(), config }
+      );
+    };
+    try {
+      const error = await logsApi.downloadErrorLog('error.log').catch((err: ApiError) => err);
+      expect(error).toMatchObject({
+        name: 'ApiError',
+        message: 'Key rejected',
+        status: 401,
+        code: 'ERR_BAD_REQUEST',
+        apiCode: 'unauthorized',
+        data: body,
+        details: body,
+      });
+      expect('response' in error).toBe(false);
+      expect(events).toEqual(['unauthorized']);
+    } finally {
+      instance.defaults.adapter = adapter;
+      if (windowDescriptor) Object.defineProperty(globalThis, 'window', windowDescriptor);
+      else Reflect.deleteProperty(globalThis, 'window');
+    }
+  });
+
+  test('preserves error identity/status and supports details-only nested JSON errors', async () => {
+    const error = Object.assign(new Error('transport fallback'), {
+      status: 404,
+      code: 'ERR_BAD_REQUEST',
+      details: new Blob(['{"error":{"code":"not_found","message":"Log missing"}}']),
+    });
+    const raw = spyOn(apiClient, 'getRaw').mockRejectedValue(error);
+    try {
+      await expect(logsApi.downloadRequestLogById('missing')).rejects.toBe(error);
+      expect(error).toMatchObject({
+        message: 'Log missing',
+        apiCode: 'not_found',
+        status: 404,
+        code: 'ERR_BAD_REQUEST',
+      });
+    } finally {
+      raw.mockRestore();
+    }
+  });
+
+  test('does not mask cancellation, network errors or unreadable/non-JSON failure bodies', async () => {
+    const unreadable = new Blob(['ignored']);
+    unreadable.text = async () => {
+      throw new Error('read failed');
+    };
+    const raw = spyOn(apiClient, 'getRaw');
+    try {
+      for (const data of [
+        undefined,
+        new Blob(['<html>Bad gateway</html>']),
+        new Blob(['']),
+        unreadable,
+      ]) {
+        const error = Object.assign(new Error('original'), { status: 502, data });
+        raw.mockRejectedValue(error);
+        await expect(logsApi.downloadErrorLog('x')).rejects.toBe(error);
+        expect(error.message).toBe('original');
+      }
+      const canceled = Object.assign(new Error('canceled'), { code: 'ERR_CANCELED' });
+      raw.mockRejectedValue(canceled);
+      await expect(logsApi.downloadErrorLog('x')).rejects.toBe(canceled);
+    } finally {
+      raw.mockRestore();
+    }
+  });
+
+  test('decodes reusable text, Blob and binary bodies', async () => {
+    const bytes = new TextEncoder().encode('日志');
+    for (const body of ['日志', new Blob([bytes]), bytes.buffer, bytes]) {
+      expect(await responseDataToText(body)).toBe('日志');
+    }
+    expect(await responseDataToText(null)).toBe('');
+    expect(await responseDataToText(undefined)).toBe('');
+    expect(await responseDataToText({ message: 'ok' })).toBe('{\n  "message": "ok"\n}');
+  });
+});
+
+describe('bounded log previews', () => {
+  const limit = 2 * 1024 * 1024;
+  const item = { name: 'fixture.log' };
+  const signal = new AbortController().signal;
+
+  test('rejects known oversize before requesting or consuming the response', async () => {
+    let canceled = false;
+    const raw = spyOn(apiClient, 'getRaw').mockResolvedValue({
+      headers: { 'content-length': String(limit + 1) },
+      data: new ReadableStream({
+        cancel() {
+          canceled = true;
+        },
+      }),
+    } as never);
+    try {
+      await expect(
+        logsApi.previewLog({ ...item, size: limit + 1 }, undefined, signal)
+      ).rejects.toBeInstanceOf(LogPreviewTooLargeError);
+      expect(raw).not.toHaveBeenCalled();
+      await expect(logsApi.previewLog(item, 'a/b', signal)).rejects.toBeInstanceOf(
+        LogPreviewTooLargeError
+      );
+      expect(raw.mock.calls[0][0]).toBe('/observability/logs/requests/a%2Fb');
+      expect(canceled).toBe(true);
+    } finally {
+      raw.mockRestore();
+    }
+  });
+
+  test('accepts exactly 2 MiB with a UTF-8 character split between chunks', async () => {
+    const text = 'x'.repeat(limit - 3) + '志';
+    const bytes = new TextEncoder().encode(text);
+    const raw = spyOn(apiClient, 'getRaw').mockResolvedValue({
+      headers: {},
+      data: new ReadableStream({
+        start(controller) {
+          controller.enqueue(bytes.subarray(0, -1));
+          controller.enqueue(bytes.subarray(-1));
+          controller.close();
+        },
+      }),
+    } as never);
+    try {
+      expect(await logsApi.previewLog(item, undefined, signal)).toBe(text);
+      const error = Object.assign(new Error('fallback'), {
+        status: 404,
+        data: new Response('{"message":"Log missing"}').body,
+      });
+      raw.mockRejectedValue(error);
+      await expect(logsApi.previewLog(item, 'missing', signal)).rejects.toBe(error);
+      expect(error.message).toBe('Log missing');
+    } finally {
+      raw.mockRestore();
     }
   });
 });
