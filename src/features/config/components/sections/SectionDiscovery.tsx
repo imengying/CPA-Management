@@ -141,17 +141,6 @@ export function SectionDiscovery({
             onChange={(discoveryAuthRequired) => onChange({ discoveryAuthRequired })}
           />
         </FieldAnchor>
-        <FieldAnchor fieldId="discoveryAdvertiseManagement">
-          <ToggleRow
-            title={t('config_management.visual.serverExtras.discoveryAdvertiseManagement.label')}
-            description={t(
-              'config_management.visual.serverExtras.discoveryAdvertiseManagement.hint'
-            )}
-            checked={values.discoveryAdvertiseManagement}
-            disabled={disabled}
-            onChange={(discoveryAdvertiseManagement) => onChange({ discoveryAdvertiseManagement })}
-          />
-        </FieldAnchor>
       </FieldStack>
     </Collapsible>
   );

@@ -11,6 +11,7 @@ import {
   FieldShell,
   FieldStack,
   InlinePill,
+  ToggleRow,
 } from '../fields/FieldPrimitives';
 import { getValidationMessage } from '../blocks/shared';
 
@@ -89,6 +90,18 @@ export function SectionStreaming({
             </FieldShell>
           </FieldAnchor>
 
+          <FieldAnchor fieldId="sendKeepaliveBeforeFt">
+            <ToggleRow
+              title={t('config_management.visual.additions.sendKeepaliveBeforeFt.label')}
+              description={t('config_management.visual.additions.sendKeepaliveBeforeFt.hint')}
+              keepDescriptionVisible={
+                values.sendKeepaliveBeforeFt && Number(values.streaming.keepaliveSeconds) <= 0
+              }
+              checked={values.sendKeepaliveBeforeFt}
+              disabled={disabled}
+              onChange={(sendKeepaliveBeforeFt) => onChange({ sendKeepaliveBeforeFt })}
+            />
+          </FieldAnchor>
           <FieldAnchor fieldId="streamingBootstrapRetries">
             <Input
               label={t('config_management.visual.sections.streaming.bootstrap_retries')}

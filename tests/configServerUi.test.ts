@@ -34,6 +34,9 @@ describe('server configuration UI', () => {
   test('keeps nine searchable anchors in connectivity without adding a tab', () => {
     expect(CONFIG_SECTION_IDS).toHaveLength(6);
     expect(extras).toHaveLength(9);
+    expect(extras.map((e) => e.yamlKeys?.join('.'))).not.toContain(
+      'server.discovery.advertise-management'
+    );
     const markup = render(createElement(SectionConnectivity, props));
     for (const entry of extras) {
       expect(entry.sectionId).toBe('connectivity');
@@ -42,15 +45,17 @@ describe('server configuration UI', () => {
       expect(markup).toContain(escapeText(translations.t(entry.labelKey)));
       if (entry.hintKey) expect(markup).toContain(escapeText(translations.t(entry.hintKey)));
       const path = entry.yamlKeys!.join('.');
-      expect(path).toMatch(/^server\.(trusted-proxies|discovery\.)/);
+      expect(path).toMatch(/^server\.(server-id|trusted-proxies|discovery\.)/);
       expect(
         searchConfigFields(path, (key) => translations.t(key)).map((e) => e.fieldId)
       ).toContain(entry.fieldId);
     }
     expect(SECTION_VALIDATION_FIELDS.connectivity).toEqual([
       'port',
+      'serverId',
       'trustedProxies',
       'discoveryServiceType',
+      'maxRequestBodyBytes',
     ]);
   });
 
@@ -61,15 +66,14 @@ describe('server configuration UI', () => {
     expect(markup).toContain(
       escapeText(translations.t('config_management.visual.serverExtras.discoveryTitle'))
     );
-    for (const entry of extras.filter((e) => e.fieldId !== 'trustedProxies')) {
+    for (const entry of extras.filter((e) => e.yamlKeys?.[1] === 'discovery')) {
       expect(markup).toContain(`id="cfg-field-${entry.fieldId}"`);
     }
     expect(DEFAULT_VISUAL_VALUES.discoveryEnabled).toBe(false);
     expect(DEFAULT_VISUAL_VALUES.discoveryAuthRequired).toBe(true);
-    expect(DEFAULT_VISUAL_VALUES.discoveryAdvertiseManagement).toBe(false);
-    const auth = markup
-      .split('id="cfg-field-discoveryAuthRequired"')[1]
-      .split('id="cfg-field-discoveryAdvertiseManagement"')[0];
+    // The backend ignores advertise-management, so no control is offered for it.
+    expect(markup).not.toContain('cfg-field-discoveryAdvertiseManagement');
+    const auth = markup.split('id="cfg-field-discoveryAuthRequired"')[1];
     expect(auth).toContain('checked=""');
     for (const input of markup.match(/<input\b[^>]*type="text"[^>]*>/g) ?? []) {
       expect(input).toContain('value=""');
@@ -104,7 +108,7 @@ describe('server configuration UI', () => {
     for (const input of inputs) {
       const id = input.match(/\bid="([^"]+)"/)?.[1];
       expect(discovery).toContain(`for="${id}"`);
-      // 服务类型没有说明文字（占位符即默认值），因此没有可关联的描述。
+      // The service type has no explanation (its placeholder is the default), so nothing to describe it.
       if (input.includes('placeholder="_ai-gateway._tcp"')) {
         expect(input).not.toContain('aria-describedby');
         continue;
@@ -114,17 +118,50 @@ describe('server configuration UI', () => {
     }
   });
 
+  test('copy decisions: security notes stay visible, the discovery prerequisites join the master switch', () => {
+    const markup = render(createElement(SectionConnectivity, props));
+    const t = (key: string) => escapeText(translations.t(`config_management.visual.${key}`));
+    const rowOf = (fieldId: string) =>
+      markup.split(`id="cfg-field-${fieldId}"`)[1].split('id="cfg-field-')[0];
+    const visibleDescription = (row: string) =>
+      row.match(/<div id="[^"]+-hint"(?: class="([^"]*)")?>/)?.[1] ?? '';
+
+    // Trusted proxies (client IP spoofing) and remote management access: visible, no InfoTip.
+    for (const [fieldId, key] of [
+      ['trustedProxies', 'serverExtras.trustedProxies.hint'],
+      ['rmAllowRemote', 'sections.remote.allow_remote_desc'],
+    ]) {
+      const row = rowOf(fieldId);
+      expect(row).toContain(t(key));
+      expect(row).not.toContain('data-info-tip');
+      expect(visibleDescription(row)).not.toContain('visually-hidden');
+    }
+
+    // The collapsible summaries carry no hint; the discovery note moved into the switch's InfoTip.
+    expect(markup).not.toContain(t('sections.tls.description'));
+    expect(markup).not.toContain(t('sections.remote.description'));
+    const summaries = markup.match(/<summary\b.*?<\/summary>/g) ?? [];
+    expect(summaries.length).toBe(3);
+    for (const summary of summaries) expect(summary).not.toContain('<button');
+    const discovery = rowOf('discoveryEnabled');
+    expect(discovery).toContain('data-info-tip');
+    expect(discovery).toContain(t('serverExtras.discoveryEnabled.hint'));
+    expect(discovery).toContain(t('serverExtras.discoveryHint'));
+    expect(visibleDescription(discovery)).toContain('visually-hidden-focusable');
+  });
+
   test('disables every input and list action in read-only mode', () => {
     const markup = render(
       createElement(SectionConnectivity, { ...props, values: populated, disabled: true })
     );
-    const controls = markup.match(/<(?:input|textarea|button)\b[^>]*>/g) ?? [];
+    const tags = markup.match(/<(?:input|textarea|button)\b[^>]*>/g) ?? [];
+    // InfoTip buttons only reveal explanations, so they stay usable in read-only mode.
+    const infoTips = tags.filter((tag) => tag.includes('data-info-tip'));
+    const controls = tags.filter((tag) => !tag.includes('data-info-tip'));
     expect(controls.length).toBeGreaterThan(10);
-    for (const control of controls) {
-      // 说明文字的 InfoTip 按钮是可访问性辅助，不是设置控件，不该被禁用。
-      if (control.includes('data-info-tip=""')) continue;
-      expect(control).toContain('disabled=""');
-    }
+    expect(infoTips.length).toBeGreaterThan(0);
+    for (const control of controls) expect(control).toContain('disabled=""');
+    for (const infoTip of infoTips) expect(infoTip).not.toContain('disabled');
   });
 
   test('renders and associates both validation errors', () => {

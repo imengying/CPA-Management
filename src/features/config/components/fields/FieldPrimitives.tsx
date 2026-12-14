@@ -24,7 +24,7 @@ export function ToggleRow({
   onChange,
 }: ToggleRowProps) {
   const visible = Boolean(description) && keepDescriptionVisible;
-  const descriptionId = useId();
+  const descriptionId = `${useId()}-hint`;
   return (
     <div className={styles.toggleRow}>
       <div className={styles.toggleCopy}>
@@ -98,23 +98,24 @@ export function FieldGroup({
   keepDescriptionVisible?: boolean;
   children: ReactNode;
 }) {
+  const Group = title ? 'section' : 'div';
   return (
-    <div className={styles.group}>
+    <Group className={styles.group}>
       {title ? (
-        <div className={styles.groupHeader}>
-          <h3 className={styles.groupTitle}>
-            {title}
+        <header className={styles.groupHeader}>
+          <div className={styles.groupTitleLine}>
+            <h3 className={styles.groupTitle}>{title}</h3>
             {description && !keepDescriptionVisible ? (
               <InfoTip content={description} label={title} />
             ) : null}
-          </h3>
+          </div>
           {description && keepDescriptionVisible ? (
             <p className={styles.groupDescription}>{description}</p>
           ) : null}
-        </div>
+        </header>
       ) : null}
       {children}
-    </div>
+    </Group>
   );
 }
 

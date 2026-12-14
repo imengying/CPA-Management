@@ -8,9 +8,11 @@ import { SectionCard } from '../SectionCard';
 import {
   Divider,
   FieldAnchor,
+  FieldControl,
   FieldGrid,
   FieldShell,
   FieldStack,
+  InlinePill,
   ToggleRow,
 } from '../fields/FieldPrimitives';
 import { ApiKeysField, HostField, PortField } from '../fields/sharedFields';
@@ -33,6 +35,16 @@ export function SectionConnectivity({
   const id = useId();
   const trustedProxiesError = getValidationMessage(t, validationErrors?.trustedProxies);
   const portError = getValidationMessage(t, validationErrors?.port);
+  const maxRequestBodyBytesError = getValidationMessage(
+    t,
+    validationErrors?.maxRequestBodyBytes
+  );
+  const isMaxRequestBodyOff =
+    !maxRequestBodyBytesError && Number(values.maxRequestBodyBytes) <= 0;
+  const serverIdError = getValidationMessage(t, validationErrors?.serverId);
+  const maxRequestBodyId = useId();
+  const maxRequestBodyHintId = `${maxRequestBodyId}-hint`;
+  const maxRequestBodyErrorId = `${maxRequestBodyId}-error`;
 
   return (
     <SectionCard
@@ -60,6 +72,17 @@ export function SectionConnectivity({
 
         <ApiKeysField values={values} disabled={disabled} onChange={onChange} />
 
+        <FieldAnchor fieldId="serverId">
+          <Input
+            label={t('config_management.visual.serverExtras.serverId.label')}
+            hint={t('config_management.visual.serverExtras.serverId.hint')}
+            value={values.serverId}
+            onChange={(e) => onChange({ serverId: e.target.value })}
+            disabled={disabled}
+            error={serverIdError}
+          />
+        </FieldAnchor>
+
         <FieldAnchor fieldId="githubToken">
           <Input
             label={t('config_management.visual.sections.server.github_token')}
@@ -70,6 +93,32 @@ export function SectionConnectivity({
             disabled={disabled}
             hint={t('config_management.visual.sections.server.github_token_hint')}
           />
+        </FieldAnchor>
+
+        <FieldAnchor fieldId="maxRequestBodyBytes">
+          <FieldShell
+            label={t('config_management.visual.additions.maxRequestBodyBytes.label')}
+            htmlFor={maxRequestBodyId}
+            hint={t('config_management.visual.additions.maxRequestBodyBytes.hint')}
+            hintId={maxRequestBodyHintId}
+            error={maxRequestBodyBytesError}
+            errorId={maxRequestBodyErrorId}
+          >
+            <FieldControl>
+              <input
+                id={maxRequestBodyId}
+                className="input"
+                type="number"
+                placeholder="0"
+                value={values.maxRequestBodyBytes}
+                onChange={(e) => onChange({ maxRequestBodyBytes: e.target.value })}
+                disabled={disabled}
+              />
+              {isMaxRequestBodyOff ? (
+                <InlinePill>{t('config_management.visual.sections.streaming.disabled')}</InlinePill>
+              ) : null}
+            </FieldControl>
+          </FieldShell>
         </FieldAnchor>
 
         <FieldAnchor fieldId="trustedProxies">
@@ -102,7 +151,6 @@ export function SectionConnectivity({
 
         <Collapsible
           label={t('config_management.visual.sections.tls.title')}
-          hint={t('config_management.visual.sections.tls.description')}
           defaultOpen={false}
         >
           <FieldStack>
@@ -145,7 +193,6 @@ export function SectionConnectivity({
 
         <Collapsible
           label={t('config_management.visual.sections.remote.title')}
-          hint={t('config_management.visual.sections.remote.description')}
           defaultOpen={false}
         >
           <FieldStack>

@@ -448,7 +448,9 @@
     "weight_strategy_note": "Yalnızca <settingsLink>Ağırlıklı Round Robin</settingsLink> Etkinken Geçerlidir.",
     "headers_hint": "Özel HTTP Üst Bilgilerini JSON Nesnesi Olarak Gir. Ör. {\"X-My-Header\": \"value\"}",
     "note_hint": "İsteğe Bağlı. Bu Kimlik Bilgisinin Amacını veya Sahibini Anlatmak için Kullanılır. Atlamak için Boş Bırak.",
-    "batch_delete_result": "Silinen: {{success}}. Silinmeyen: {{failed}}."
+    "batch_delete_result": "Silinen: {{success}}. Silinmeyen: {{failed}}.",
+    "filter_copilot": "GitHub Copilot",
+    "filter_google-ultra": "Google(SIWG)"
   },
   "antigravity_subscription": {
     "subscription_label": "Abonelik",
@@ -1440,7 +1442,11 @@
         "payload_replace_invalid_positions": "Seçili rolün tüm mesajlarını seçin veya pozitif tam sayılardan oluşan boş olmayan bir konum listesi girin. İkisini birden seçmeyin.",
         "payload_replace_invalid_paths": "En az bir boş olmayan JSON yolu girin. Yollar rol, all veya positions ile birlikte kullanılamaz.",
         "payload_replace_invalid_models": "Adı boş olmayan ve koşulları geçerli en az bir model ekleyin.",
-        "payload_replace_invalid_replacements": "En az bir geçerli değiştirme ekleyin. Düz metin kaynağı boş olamaz; düzenli ifadeler Go RE2 kullanır. Boş değiştirme metni eşleşmeyi siler."
+        "payload_replace_invalid_replacements": "En az bir geçerli değiştirme ekleyin. Düz metin kaynağı boş olamaz; düzenli ifadeler Go RE2 kullanır. Boş değiştirme metni eşleşmeyi siler.",
+        "invalid_server_id": "Tire içeren ve sıfır olmayan bir UUID girin.",
+        "invalid_oauth_error_rules": "“{{channel}}” kanalındaki {{number}} numaralı kuralın durum kodunu, eşleşmelerini ve eylemini kontrol edin.",
+        "unsafe_integer_use_source": "Bu Tam Sayı Görsel Düzenleyicinin Tam Olarak İşleyebileceği Aralığı Aşıyor. Bu Ayarı YAML Kaynak Modunda Düzenle.",
+        "invalid_catalog_source": "Bir http(s) URL'si veya Mutlak Dosya Yolu Gir"
       },
       "common": {
         "edit": "Düzenle",
@@ -1482,12 +1488,12 @@
           "label": "Kimlik Doğrulama Gereksinimini Duyur",
           "hint": "Varsayılan Açık. Yalnızca Üst Veri Yayınlanır. Gerçek API Kimlik Doğrulamasını Değiştirmez."
         },
-        "discoveryAdvertiseManagement": {
-          "label": "Yönetim Hizmetini Duyur",
-          "hint": "Varsayılan Kapalı. Yalnızca Yönetim Hizmetinin Var Olduğunu Duyurur. Uzak Erişim İzinlerini Değiştirmez."
-        },
         "discoveryTitle": "Yerel Ağ Keşfi",
-        "discoveryHint": "Çoklu Yayını Destekleyen Fiziksel Arayüzler ve Geri Döngü Olmayan Bir Dinleyici Gerekir. Docker Genellikle Host Ağı İster. Erişilebilirlik Garanti Değildir."
+        "discoveryHint": "Çoklu Yayını Destekleyen Fiziksel Arayüzler ve Geri Döngü Olmayan Bir Dinleyici Gerekir. Docker Genellikle Host Ağı İster. Erişilebilirlik Garanti Değildir.",
+        "serverId": {
+          "label": "Dağıtım kimliği",
+          "hint": "Bu dağıtımın sabit UUID değeri. Boş kaydedilirse yeni bir kimlik oluşturulur."
+        }
       },
       "additions": {
         "oauthTitle": "OAuth Sağlayıcı Davranışı",
@@ -1606,6 +1612,47 @@
         "codexLiveMediaRelayICEServers": {
           "label": "ICE Sunucuları",
           "hint": "stun:, stuns:, turn: veya turns: URL'leri Kullanan İsteğe Bağlı STUN/TURN Sunucuları. TURN Kimlik Bilgileri JSON Yapılandırma API Değerinden Çıkarılır. Kimlik Bilgisini Parola Olarak Gir ve Gizlileri Ekran Görüntülerinden ve Günlüklerden Uzak Tut."
+        },
+        "oauthErrorRules": {
+          "label": "OAuth istek hata kuralları",
+          "hint": "Her OAuth kanalı için üst sunucu hatalarını sırayla eşleştirerek başka kimlik bilgilerine geçişi ve beklemeyi yönetin.",
+          "channel": "OAuth kanalı (eklenti kanalı da girilebilir)"
+        },
+        "googleUltraClientId": "İstemci kimliği",
+        "googleUltraClientSecret": "İstemci sırrı",
+        "googleUltraClientVersion": "İstemci sürümü",
+        "googleUltraClientVersionHint": "x-goog-api-client ve User-Agent istek başlıklarında gönderilen istemci sürümü.",
+        "googleUltraHint": "Üç değerin de girilmesi gerekir. Kaydedilene kadar bu sağlayıcı için oturum açma ve istekler devre dışı kalır.",
+        "routingSessionAffinityRebindOn": {
+          "label": "Hatada Oturumu Yeniden Bağla",
+          "hint": "Yalnızca Oturum Yakınlığı Açıkken Etkilidir. Her Hata (Varsayılan): Her Kimlik Bilgisi Hatası Oturumu Yedek Kimlik Bilgisine Taşır. Kota veya Kimlik Doğrulama Hataları: Geçici Hatalar Yalnızca O İsteği Devreder, Oturum Kendi Kimlik Bilgisinde Kalır; Kota, Kimlik Doğrulama ve Model Hataları Oturumu Taşır. Asla: Bağlı Oturum Başka Kimlik Bilgisine Geçmez, Bunun Yerine Hata Döndürülür.",
+          "any": "Her Hata",
+          "quota": "Kota veya Kimlik Doğrulama Hataları",
+          "never": "Asla"
+        },
+        "routingSessionAffinityRebindOnModels": {
+          "label": "Asla Yeniden Bağlanmayan Modeller",
+          "hint": "Listelenen Modeller Yeniden Bağlama Ayarından Bağımsız Olarak Her Zaman Asla Kuralını Kullanır. Eşleştirme Büyük/Küçük Harfi ve (high) Gibi Düşünme Eklerini Yok Sayar. Yalnızca Oturum Yakınlığı Açıkken Etkilidir."
+        },
+        "maxRequestBodyBytes": {
+          "label": "En Büyük İstek Gövdesi (Bayt)",
+          "hint": "Sunucunun Kabul Ettiği En Büyük Gelen İstek Gövdesi. 0, Negatif Sayı veya Boş Alan Sınırı Kapatır."
+        },
+        "tlsHandshakeTimeoutSeconds": {
+          "label": "Yukarı Akış TLS El Sıkışma Zaman Aşımı (Saniye)",
+          "hint": "Yalnızca Claude Code ve Codex/ChatGPT için Kullanılan Yerleşik Yukarı Akış TLS İstemcisinin TLS El Sıkışmasını Sınırlar. Bağlantı Kurma, Proxy CONNECT ve Kurulmuş Akışlar Etkilenmez. 0, Negatif Sayı veya Boş Alan Kapatır."
+        },
+        "sendKeepaliveBeforeFt": {
+          "label": "İlk Token Öncesi Canlı Tutma",
+          "hint": "İlk Token Beklenirken de SSE Kalp Atışı Gönder. Yalnızca Canlı Tutma Saniyesi 0'dan Büyükken Etkilidir."
+        },
+        "modelCatalogs": {
+          "title": "Model Kataloğu Kaynakları",
+          "hint": "Her Kaynak Bir http(s) URL'si veya Arka Uç Sunucusundaki Mutlak Dosya Yoludur. Varsayılan Kataloğu Kullanmak için Boş Bırak.",
+          "general": "Genel Katalog",
+          "codex": "Codex Kataloğu",
+          "devin": "Devin Kataloğu",
+          "placeholder": "Varsayılan"
         }
       },
       "payload_replace": {
@@ -1637,7 +1684,9 @@
     "precise_save_incomplete": "Kesin Kayıt Bitmedi. Bazı Değişiklikler Uygulanmış Olabilir. Taslağın Korundu. Kalan Sunucu Farklarını Görmek için Yeniden Kaydet.",
     "concurrent_list_conflict": "Taslak Tabanından Sonra Sunucu Listesi {{path}} Değişti. Bu Değişikliklerin Üzerine Yazmamak için Kayıt Engellendi. Taslağın Korundu. Düzenlemelerini Not Et, Sonra Yapılandırmayı Yeniden Yükle ve Uzlaştır.",
     "precise_save_recovery_required": "Kayıt Sonucu Geri Okunamadı. Düzenleme Duraklatıldı. Taslak Tabanını Kurtarmak için Yeniden Kaydet veya Yapılandırmayı Yeniden Yükle.",
-    "save": "Kaydet"
+    "save": "Kaydet",
+    "unsafe_yaml_structure": "Görsel düzenleyici, diğer YAML ayarlarını etkilemeden {{path}} alanını değiştiremiyor. Taslağınız korundu. Bu değişikliği kaynak düzenleyicide yapın.",
+    "sensitive_word_comments": "{{path}} görsel modda kaydedilirse YAML yorumları silinir. Taslağınız korundu. Yorumları kaybetmeden gözden geçirip kaydetmek için kaynak düzenleyicisine geçin."
   },
   "quota_management": {
     "title": "Kota Yönetimi",
@@ -2441,7 +2490,8 @@
     "done": "Tamam",
     "error": "Bağlama Başarısız Oldu. Lütfen Yeniden Başla.",
     "unsupported": "Bu Arka Uç SIWC Bağlamayı Desteklemiyor.",
-    "expired": "Bağlama Oturumunun Süresi Doldu. Lütfen Yeniden Başla."
+    "expired": "Bağlama Oturumunun Süresi Doldu. Lütfen Yeniden Başla.",
+    "invalid": "Geçersiz"
   },
   "model_rules": {
     "section_label": "Model Kuralları",
@@ -2511,5 +2561,23 @@
     "wrongCallback": "Bu oturum açma denemesinin geri çağrı adresini yapıştırın.",
     "sign_in_hint": "Aynı hesapla burada oturum açın. Başka bir makinede veya istemcide oturum açmak bu proxy’yi güncellemez.",
     "signed_in": "Yeniden oturum açıldı"
+  },
+  "google_ultra_quota": {
+    "empty_title": "Google(SIWG) OAuth Dosyası Yok",
+    "empty_desc": "Kotayı Görmek için Google(SIWG) OAuth ile Giriş Yap.",
+    "idle": "Kotayı Sorgula",
+    "loading": "Kota Yükleniyor...",
+    "load_failed": "Kota Yüklenemedi: {{message}}"
+  },
+  "copilot_quota": {
+    "title": "GitHub Copilot Kotası",
+    "empty_title": "GitHub Copilot Kimlik Bilgisi Yok",
+    "empty_desc": "Kotayı Sormak için GitHub Copilot OAuth ile Giriş Yap veya Bir GitHub Copilot Kimlik Dosyası Yükle.",
+    "idle": "Kotayı Sorgula",
+    "loading": "GitHub Copilot Kotası Sorgulanıyor…",
+    "load_failed": "Kota Sorgulanamadı: {{message}}",
+    "remaining": "%{{percent}} Kaldı",
+    "premium": "Aylık kota",
+    "unavailable": "Kota alınamadı. Copilot kimlik bilgilerini kontrol edip tekrar deneyin."
   }
 }

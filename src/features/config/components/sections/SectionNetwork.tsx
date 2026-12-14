@@ -8,12 +8,15 @@ import type { ConfigSectionProps } from '../../types';
 import { SectionCard } from '../SectionCard';
 import {
   FieldAnchor,
+  FieldControl,
   FieldGrid,
   FieldShell,
   FieldStack,
+  InlinePill,
   ToggleRow,
 } from '../fields/FieldPrimitives';
 import { ProxyUrlField } from '../fields/sharedFields';
+import { StringListEditor } from '../blocks/StringListEditor';
 import { getValidationMessage } from '../blocks/shared';
 
 const Icon = CONFIG_TAB_ICONS.network;
@@ -29,6 +32,10 @@ export function SectionNetwork({
   const { t } = useTranslation();
   const routingStrategyLabelId = useId();
   const routingStrategyHintId = `${routingStrategyLabelId}-hint`;
+  const rebindOnLabelId = useId();
+  const rebindOnHintId = `${rebindOnLabelId}-hint`;
+  const rebindOnModelsLabelId = useId();
+  const rebindOnModelsHintId = `${rebindOnModelsLabelId}-hint`;
   const disableImageGenerationLabelId = useId();
   const disableImageGenerationHintId = `${disableImageGenerationLabelId}-hint`;
 
@@ -39,6 +46,27 @@ export function SectionNetwork({
     t,
     validationErrors?.authAutoRefreshWorkers
   );
+  const tlsHandshakeTimeoutError = getValidationMessage(
+    t,
+    validationErrors?.tlsHandshakeTimeoutSeconds
+  );
+  const isTlsHandshakeTimeoutOff =
+    !tlsHandshakeTimeoutError && Number(values.tlsHandshakeTimeoutSeconds) <= 0;
+
+  const rebindOnOptions: Array<{ value: VisualConfigValues['routingSessionAffinityRebindOn']; label: string }> = [
+    {
+      value: 'any',
+      label: t('config_management.visual.additions.routingSessionAffinityRebindOn.any'),
+    },
+    {
+      value: 'quota',
+      label: t('config_management.visual.additions.routingSessionAffinityRebindOn.quota'),
+    },
+    {
+      value: 'never',
+      label: t('config_management.visual.additions.routingSessionAffinityRebindOn.never'),
+    },
+  ];
 
   const disableImageGenerationOptions = [
     {
@@ -103,6 +131,31 @@ export function SectionNetwork({
               hint={t('config_management.visual.sections.network.max_retry_interval_hint')}
               error={maxRetryIntervalError}
             />
+          </FieldAnchor>
+          <FieldAnchor fieldId="tlsHandshakeTimeoutSeconds">
+            <FieldShell
+              label={t('config_management.visual.additions.tlsHandshakeTimeoutSeconds.label')}
+              htmlFor={`${rebindOnModelsLabelId}-tls`}
+              hint={t('config_management.visual.additions.tlsHandshakeTimeoutSeconds.hint')}
+              hintId={`${rebindOnModelsLabelId}-tls-hint`}
+              error={tlsHandshakeTimeoutError}
+              errorId={`${rebindOnModelsLabelId}-tls-error`}
+            >
+              <FieldControl>
+                <input
+                  id={`${rebindOnModelsLabelId}-tls`}
+                  className="input"
+                  type="number"
+                  placeholder="0"
+                  value={values.tlsHandshakeTimeoutSeconds}
+                  onChange={(e) => onChange({ tlsHandshakeTimeoutSeconds: e.target.value })}
+                  disabled={disabled}
+                />
+                {isTlsHandshakeTimeoutOff ? (
+                  <InlinePill>{t('config_management.visual.sections.streaming.disabled')}</InlinePill>
+                ) : null}
+              </FieldControl>
+            </FieldShell>
           </FieldAnchor>
           <FieldAnchor fieldId="authAutoRefreshWorkers">
             <Input
@@ -194,6 +247,57 @@ export function SectionNetwork({
               onChange={(e) => onChange({ routingSessionAffinityTTL: e.target.value })}
               disabled={disabled}
             />
+          </FieldAnchor>
+          <FieldAnchor fieldId="routingSessionAffinityRebindOn">
+            <FieldShell
+              label={t('config_management.visual.additions.routingSessionAffinityRebindOn.label')}
+              labelId={rebindOnLabelId}
+              hint={t('config_management.visual.additions.routingSessionAffinityRebindOn.hint')}
+              hintId={rebindOnHintId}
+            >
+              <Select
+                value={values.routingSessionAffinityRebindOn}
+                options={rebindOnOptions}
+                id={`${rebindOnLabelId}-select`}
+                disabled={disabled}
+                ariaLabelledBy={rebindOnLabelId}
+                ariaDescribedBy={rebindOnHintId}
+                onChange={(nextValue) =>
+                  onChange({
+                    routingSessionAffinityRebindOn:
+                      nextValue as VisualConfigValues['routingSessionAffinityRebindOn'],
+                  })
+                }
+              />
+            </FieldShell>
+          </FieldAnchor>
+          <FieldAnchor fieldId="routingSessionAffinityRebindOnModels">
+            <FieldShell
+              label={t('config_management.visual.additions.routingSessionAffinityRebindOnModels.label')}
+              labelId={rebindOnModelsLabelId}
+              hint={t(
+                'config_management.visual.additions.routingSessionAffinityRebindOnModels.hint'
+              )}
+              hintId={rebindOnModelsHintId}
+            >
+              <div
+                role="group"
+                aria-labelledby={rebindOnModelsLabelId}
+                aria-describedby={rebindOnModelsHintId}
+              >
+                <StringListEditor
+                  value={values.routingSessionAffinityRebindOnModels}
+                  disabled={disabled}
+                  placeholder="claude-opus-4-1"
+                  inputAriaLabel={t(
+                    'config_management.visual.additions.routingSessionAffinityRebindOnModels.label'
+                  )}
+                  onChange={(routingSessionAffinityRebindOnModels) =>
+                    onChange({ routingSessionAffinityRebindOnModels })
+                  }
+                />
+              </div>
+            </FieldShell>
           </FieldAnchor>
         </FieldGrid>
 

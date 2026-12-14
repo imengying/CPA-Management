@@ -446,7 +446,9 @@
     "weight_strategy_note": "需開啟<settingsLink>加權輪詢</settingsLink>才會生效。",
     "headers_hint": "以 JSON 物件格式輸入自訂 HTTP 請求標頭，例如：{\"X-My-Header\": \"value\"}",
     "note_hint": "選填，用於標記憑證用途或歸屬；留空則不寫入。",
-    "batch_delete_result": "已刪除：{{success}}，未刪除：{{failed}}。"
+    "batch_delete_result": "已刪除：{{success}}，未刪除：{{failed}}。",
+    "filter_copilot": "GitHub Copilot",
+    "filter_google-ultra": "Google(SIWG)"
   },
   "antigravity_subscription": {
     "subscription_label": "訂閱",
@@ -1466,7 +1468,11 @@
         "payload_replace_invalid_positions": "請選擇該角色的所有訊息，或輸入非空的正整數位置清單，兩者不可同時指定。",
         "payload_replace_invalid_paths": "請至少輸入一個非空的 JSON 路徑。路徑不可與角色、all 或 positions 同時指定。",
         "payload_replace_invalid_models": "請至少新增一個模型，模型名稱不可為空，且條件必須有效。",
-        "payload_replace_invalid_replacements": "請至少新增一項有效替換。字面值來源文字不可為空；正規表示式使用 Go RE2。替換文字為空時會刪除符合的文字。"
+        "payload_replace_invalid_replacements": "請至少新增一項有效替換。字面值來源文字不可為空；正規表示式使用 Go RE2。替換文字為空時會刪除符合的文字。",
+        "invalid_server_id": "請輸入含連字號的非零 UUID。",
+        "invalid_oauth_error_rules": "請檢查「{{channel}}」第 {{number}} 條規則的狀態碼、比對條件與動作。",
+        "unsafe_integer_use_source": "此整數超出視覺化編輯器可精確處理的範圍，請在 YAML 原始碼模式中編輯此設定。",
+        "invalid_catalog_source": "請輸入 http(s) URL 或絕對檔案路徑。"
       },
       "common": {
         "edit": "編輯",
@@ -1508,12 +1514,12 @@
           "label": "廣播驗證要求",
           "hint": "預設開啟。僅廣播中繼資料，不改變實際 API 身分驗證。"
         },
-        "discoveryAdvertiseManagement": {
-          "label": "廣播管理服務",
-          "hint": "預設關閉。僅廣播管理服務存在，不修改遠端存取權限。"
-        },
         "discoveryTitle": "區域網路探索",
-        "discoveryHint": "需要支援多播的實體網卡及非回環監聽位址。Docker 通常需使用 host 網路；不保證服務可連線。"
+        "discoveryHint": "需要支援多播的實體網卡及非回環監聽位址。Docker 通常需使用 host 網路；不保證服務可連線。",
+        "serverId": {
+          "label": "部署 ID",
+          "hint": "部署的固定 UUID。留空並儲存會產生新的 ID。"
+        }
       },
       "additions": {
         "oauthTitle": "OAuth 供應商行為",
@@ -1632,6 +1638,47 @@
         "codexLiveMediaRelayICEServers": {
           "label": "ICE 伺服器",
           "hint": "可選的 STUN/TURN 伺服器，URL 支援 stun:、stuns:、turn: 或 turns:。JSON 設定 API 不會傳回 TURN 憑證。請透過密碼欄位填寫憑證，勿將機密暴露在螢幕截圖或日誌中。"
+        },
+        "oauthErrorRules": {
+          "label": "OAuth 請求錯誤規則",
+          "hint": "依 OAuth 管道順序比對上游錯誤，決定是否重試其他憑證或進入冷卻。",
+          "channel": "OAuth 管道（可輸入插件管道名稱）"
+        },
+        "googleUltraClientId": "用戶端 ID",
+        "googleUltraClientSecret": "用戶端密鑰",
+        "googleUltraClientVersion": "用戶端版本",
+        "googleUltraClientVersionHint": "隨 x-goog-api-client 與 User-Agent 請求標頭傳送的用戶端歸屬版本。",
+        "googleUltraHint": "三項都填寫並儲存後才會啟用；缺少任一項時，此供應商的登入與請求都無法使用。",
+        "routingSessionAffinityRebindOn": {
+          "label": "工作階段重新綁定條件",
+          "hint": "僅在啟用工作階段親和性時生效。任何失敗（預設）：憑證的任何失敗都會把工作階段改綁到容錯移轉憑證。僅配額或驗證錯誤：暫時性錯誤只讓當前請求轉移，工作階段仍綁定原憑證；配額、驗證與模型錯誤才改綁。永不：已綁定的工作階段永不轉到其他憑證，直接回傳錯誤。",
+          "any": "任何失敗",
+          "quota": "僅配額或驗證錯誤",
+          "never": "永不"
+        },
+        "routingSessionAffinityRebindOnModels": {
+          "label": "永不重新綁定的模型",
+          "hint": "列出的模型一律依「永不」處理，不受重新綁定條件影響。比對時忽略大小寫與 (high) 這類思考後綴。僅在啟用工作階段親和性時生效。"
+        },
+        "maxRequestBodyBytes": {
+          "label": "請求本文上限（位元組）",
+          "hint": "服務接受的傳入請求本文最大位元組數。0、負數或留空表示不限制。"
+        },
+        "tlsHandshakeTimeoutSeconds": {
+          "label": "上游 TLS 交握逾時（秒）",
+          "hint": "僅限制內建上游 TLS 用戶端（用於 Claude Code 與 Codex/ChatGPT）的 TLS 交握。不影響建立連線、代理 CONNECT 以及已建立的串流。0、負數或留空表示關閉。"
+        },
+        "sendKeepaliveBeforeFt": {
+          "label": "首個 token 前傳送心跳",
+          "hint": "等待首個 token 時也傳送 SSE 心跳。僅當 Keepalive 秒數大於 0 時生效。"
+        },
+        "modelCatalogs": {
+          "title": "模型目錄來源",
+          "hint": "每個來源可填 http(s) URL，或後端主機上的絕對檔案路徑。留空則使用預設目錄。",
+          "general": "通用目錄",
+          "codex": "Codex 目錄",
+          "devin": "Devin 目錄",
+          "placeholder": "預設"
         }
       },
       "payload_replace": {
@@ -1663,7 +1710,9 @@
     "precise_save_incomplete": "精準儲存未完成，部分修改可能已生效。草稿已保留，請再次儲存以重新核對伺服器差異。",
     "concurrent_list_conflict": "伺服器清單 {{path}} 已在草稿基準之後發生變更。為避免覆蓋這些修改，已阻止儲存。草稿仍保留；請記下本機修改，再重新載入設定並核對合併。",
     "precise_save_recovery_required": "無法回讀儲存結果，已暫停編輯。請再次儲存以恢復草稿基準，或重新載入設定。",
-    "save": "儲存"
+    "save": "儲存",
+    "unsafe_yaml_structure": "視覺化編輯器無法在不影響其他 YAML 設定的情況下修改 {{path}}。草稿已保留，請改用原始碼編輯器完成這項修改。",
+    "sensitive_word_comments": "在視覺化模式儲存 {{path}} 會遺失 YAML 註解。草稿已保留，請切換到原始碼編輯器，核對後儲存以保留註解。"
   },
   "quota_management": {
     "title": "配額管理",
@@ -2467,7 +2516,8 @@
     "done": "完成",
     "error": "綁定失敗，請重新開始。",
     "unsupported": "目前後端不支援 SIWC 綁定。",
-    "expired": "綁定工作階段已過期，請重新開始。"
+    "expired": "綁定工作階段已過期，請重新開始。",
+    "invalid": "已失效"
   },
   "model_rules": {
     "section_label": "模型規則",
@@ -2532,5 +2582,23 @@
     "wrongCallback": "請貼上本次登入的回呼網址。",
     "sign_in_hint": "請在這裡登入同一個帳號。在其他機器或用戶端登入不會更新此代理上的憑證。",
     "signed_in": "已重新登入"
+  },
+  "copilot_quota": {
+    "title": "GitHub Copilot 配額",
+    "empty_title": "暫無 GitHub Copilot 憑證",
+    "empty_desc": "使用 GitHub Copilot OAuth 登入或上傳 GitHub Copilot 驗證檔案以查詢配額。",
+    "idle": "查詢配額",
+    "loading": "正在查詢 GitHub Copilot 配額…",
+    "load_failed": "配額查詢失敗：{{message}}",
+    "remaining": "剩餘 {{percent}}%",
+    "premium": "月配額",
+    "unavailable": "配額無法取得。請檢查 Copilot 憑證後重試。"
+  },
+  "google_ultra_quota": {
+    "empty_title": "暫無 Google(SIWG) OAuth 驗證",
+    "empty_desc": "使用 Google(SIWG) OAuth 登入後即可查看配額。",
+    "idle": "查詢配額",
+    "loading": "正在載入配額…",
+    "load_failed": "配額取得失敗：{{message}}"
   }
 }

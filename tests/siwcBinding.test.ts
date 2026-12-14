@@ -202,7 +202,7 @@ describe('SIWC binding', () => {
       const messages = JSON.parse(
         readFileSync(new URL(`../src/i18n/locales/${locale}.json`, import.meta.url), 'utf8')
       ).siwc;
-      expect(Object.keys(messages)).toHaveLength(32);
+      expect(Object.keys(messages)).toHaveLength(33);
       expect(
         Object.values(messages).every((value) => typeof value === 'string' && value.length > 0)
       ).toBe(true);

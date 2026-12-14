@@ -16,6 +16,7 @@ import {
   FieldGrid,
   FieldGroup,
   FieldGroupHeading,
+  FieldHint,
   FieldShell,
   FieldStack,
   ToggleRow,
@@ -63,6 +64,42 @@ export function SectionAdvanced({
       animateIn={animateIn}
     >
       <FieldStack>
+        {/* 系统页「更新模型目录」链接深链到 modelCatalog；这里是三个来源唯一的编辑处。 */}
+        <FieldGroup title={t('config_management.visual.additions.modelCatalogs.title')}>
+          <FieldStack>
+            <FieldHint>{t('config_management.visual.additions.modelCatalogs.hint')}</FieldHint>
+            <FieldAnchor fieldId="modelCatalog">
+              <Input
+                label={t('config_management.visual.additions.modelCatalogs.general')}
+                placeholder={t('config_management.visual.additions.modelCatalogs.placeholder')}
+                value={values.modelCatalog}
+                onChange={(e) => onChange({ modelCatalog: e.target.value })}
+                disabled={disabled}
+                error={getValidationMessage(t, validationErrors?.modelCatalog)}
+              />
+            </FieldAnchor>
+            <FieldAnchor fieldId="codexModelCatalog">
+              <Input
+                label={t('config_management.visual.additions.modelCatalogs.codex')}
+                placeholder={t('config_management.visual.additions.modelCatalogs.placeholder')}
+                value={values.codexModelCatalog}
+                onChange={(e) => onChange({ codexModelCatalog: e.target.value })}
+                disabled={disabled}
+                error={getValidationMessage(t, validationErrors?.codexModelCatalog)}
+              />
+            </FieldAnchor>
+            <FieldAnchor fieldId="devinModelCatalog">
+              <Input
+                label={t('config_management.visual.additions.modelCatalogs.devin')}
+                placeholder={t('config_management.visual.additions.modelCatalogs.placeholder')}
+                value={values.devinModelCatalog}
+                onChange={(e) => onChange({ devinModelCatalog: e.target.value })}
+                disabled={disabled}
+                error={getValidationMessage(t, validationErrors?.devinModelCatalog)}
+              />
+            </FieldAnchor>
+          </FieldStack>
+        </FieldGroup>
         <SectionOAuthBehavior
           values={values}
           validationErrors={validationErrors}

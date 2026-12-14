@@ -3,13 +3,16 @@ import { useTranslation } from 'react-i18next';
 import { Collapsible } from '@/components/ui/Collapsible';
 import { Input } from '@/components/ui/Input';
 import type { ConfigSectionProps } from '../../types';
+import { invalidOAuthRule } from '../../visualOAuthErrorRules';
 import { CodexLiveICEServersEditor } from '../blocks/CodexLiveICEServersEditor';
+import { OAuthErrorRulesEditor } from '../blocks/OAuthErrorRulesEditor';
 import { getValidationMessage } from '../blocks/shared';
 import {
   FieldAnchor,
   FieldGrid,
   FieldGroup,
   FieldHint,
+  FieldShell,
   FieldStack,
   ToggleRow,
 } from '../fields/FieldPrimitives';
@@ -23,6 +26,8 @@ export function SectionOAuthBehavior({
 }: ConfigSectionProps) {
   const { t } = useTranslation();
   const scopeId = useId();
+  const invalidRule =
+    validationErrors?.oauthErrorRules && invalidOAuthRule(values.oauthErrorRules);
   return (
     // 作用域说明（不影响 API Key 凭据）管着下面每一项，却挂不进 <summary>（不嵌可交互元素）：
     // 放在展开后的正文开头一行，并用 aria-describedby 关联到折叠组。
@@ -32,6 +37,72 @@ export function SectionOAuthBehavior({
     >
       <FieldStack>
         <FieldHint id={scopeId}>{t('config_management.visual.additions.oauthHint')}</FieldHint>
+
+        <FieldAnchor fieldId="oauthErrorRules">
+          <FieldShell
+            label={t('config_management.visual.additions.oauthErrorRules.label')}
+            labelId={`${scopeId}-oauthErrorRules-label`}
+            hint={t('config_management.visual.additions.oauthErrorRules.hint')}
+            hintId={`${scopeId}-oauthErrorRules-hint`}
+            error={
+              invalidRule
+                ? t('config_management.visual.validation.invalid_oauth_error_rules', {
+                    channel: invalidRule.channel,
+                    number: invalidRule.ruleNumber,
+                  })
+                : undefined
+            }
+            errorId={`${scopeId}-oauthErrorRules-error`}
+          >
+            <div
+              role="group"
+              aria-labelledby={`${scopeId}-oauthErrorRules-label`}
+              aria-describedby={`${scopeId}-oauthErrorRules-hint${
+                invalidRule ? ` ${scopeId}-oauthErrorRules-error` : ''
+              }`}
+            >
+              <OAuthErrorRulesEditor
+                value={values.oauthErrorRules}
+                disabled={disabled}
+                onChange={(oauthErrorRules) => onChange({ oauthErrorRules })}
+              />
+            </div>
+          </FieldShell>
+        </FieldAnchor>
+
+        <FieldGroup
+          title={t('auth_files.filter_google-ultra')}
+          description={t('config_management.visual.additions.googleUltraHint')}
+          keepDescriptionVisible
+        >
+          <FieldAnchor fieldId="googleUltraClientId">
+            <Input
+              label={t('config_management.visual.additions.googleUltraClientId')}
+              value={values.googleUltraClientId}
+              onChange={(e) => onChange({ googleUltraClientId: e.target.value })}
+              disabled={disabled}
+            />
+          </FieldAnchor>
+          <FieldAnchor fieldId="googleUltraClientSecret">
+            <Input
+              label={t('config_management.visual.additions.googleUltraClientSecret')}
+              type="password"
+              autoComplete="new-password"
+              value={values.googleUltraClientSecret}
+              onChange={(e) => onChange({ googleUltraClientSecret: e.target.value })}
+              disabled={disabled}
+            />
+          </FieldAnchor>
+          <FieldAnchor fieldId="googleUltraClientVersion">
+            <Input
+              label={t('config_management.visual.additions.googleUltraClientVersion')}
+              value={values.googleUltraClientVersion}
+              onChange={(e) => onChange({ googleUltraClientVersion: e.target.value })}
+              disabled={disabled}
+              hint={t('config_management.visual.additions.googleUltraClientVersionHint')}
+            />
+          </FieldAnchor>
+        </FieldGroup>
 
         <FieldGroup title={t('config_management.visual.additions.claudeTitle')}>
           <FieldGrid>
