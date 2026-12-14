@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { guardConfigConnection } from '@/services/api/configValue';
 import { providersApi } from '@/services/api';
 import { getErrorMessage } from '@/utils/helpers';
 import { useAuthStore, useConfigStore } from '@/stores';
@@ -12,7 +13,12 @@ import type {
   ModelAlias,
   OpenAIProviderConfig,
   ProviderKeyConfig,
+  ProviderSource,
 } from '@/types';
+import type { NativeConnectionMember, NativeProviderFamily } from '@/services/api/providers';
+import type { MemberModes } from '@/services/api/nativeProviderGroups';
+import { buildNativeSections, isNativeFamily } from './nativeSections';
+import { memberFields, type NativeConnectionFormOutput } from './nativeConnectionForm';
 import {
   claudeToResource,
   codexToResource,
@@ -28,6 +34,7 @@ import { buildRuntimePolicy } from './runtimePolicy';
 import { buildModelOptions } from './modelOptions';
 import { pickProviderBehavior } from './providerBehavior';
 import type {
+  NativeSection,
   ProviderBrand,
   ProviderEntryFormInput,
   ProviderGroup,
@@ -36,6 +43,17 @@ import type {
 } from './types';
 
 export interface UseProviderWorkbenchResult {
+  saveNativeConnection: (
+    family: NativeProviderFamily,
+    section: NativeSection | undefined,
+    draft: NativeConnectionFormOutput
+  ) => Promise<void>;
+  deleteNativeConnection: (family: NativeProviderFamily, source: ProviderSource) => Promise<void>;
+  setConnectionDisabled: (
+    family: NativeProviderFamily,
+    section: NativeSection,
+    disabled: boolean
+  ) => Promise<void>;
   connected: boolean;
   isPending: boolean;
   isFetching: boolean;
@@ -49,6 +67,7 @@ export interface UseProviderWorkbenchResult {
   deleteProvider: (resource: ProviderResource) => Promise<void>;
   toggleDisabled: (resource: ProviderResource, disabled: boolean) => Promise<void>;
   mutating: boolean;
+  refreshSnapshot: () => void;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -114,11 +133,11 @@ const buildModelAliases = (
     })
     .filter((m) => m.name);
 
-const buildProviderKeyConfig = (
+export const buildProviderKeyConfig = (
   brand: 'gemini' | 'interactions' | 'codex' | 'meta' | 'xai' | 'claude' | 'vertex',
   input: ProviderEntryFormInput,
-  existing?: ProviderKeyConfig | GeminiKeyConfig | null
-): ProviderKeyConfig | GeminiKeyConfig => {
+  existing?: ProviderKeyConfig | null
+): ProviderKeyConfig => {
   const headers = headersFromEntries(input.headers);
   const models = buildModelAliases(input.models);
   const excluded = buildExcludedModels(input.excludedModelsText, input.disabled, brand);
@@ -143,6 +162,15 @@ const buildProviderKeyConfig = (
       : {}),
     authIndex: existing?.authIndex,
     ...pickProviderBehavior(input, brand),
+    connectionPool: input.connectionPool,
+    ...(brand === 'claude' ? { nativeToolSearch: input.nativeToolSearch } : {}),
+    ...(brand === 'vertex'
+      ? {
+          interactions: input.interactions,
+          openapi: input.openapi,
+          openapiLocation: input.openapiLocation,
+        }
+      : {}),
   };
   if ((brand === 'codex' || brand === 'xai') && input.websockets !== undefined) {
     next.websockets = input.websockets;
@@ -154,7 +182,10 @@ const buildProviderKeyConfig = (
       sensitiveWords: parseTextList(input.cloak.sensitiveWordsText),
       sensitiveWordsReplace: input.cloak.sensitiveWordsReplace,
       sensitivePatternsReplace: input.cloak.sensitivePatternsReplace,
-      cacheUserId: input.cloak.cacheUserId === true,
+      cacheUserId:
+        input.cloak.cacheUserId || existing?.cloak?.cacheUserId !== undefined
+          ? input.cloak.cacheUserId
+          : undefined,
     };
   }
   if (brand === 'claude') {
@@ -163,7 +194,7 @@ const buildProviderKeyConfig = (
   return next;
 };
 
-const buildOpenAIConfig = (
+export const buildOpenAIConfig = (
   input: ProviderEntryFormInput,
   existing?: OpenAIProviderConfig | null
 ): OpenAIProviderConfig => {
@@ -171,17 +202,13 @@ const buildOpenAIConfig = (
   const models = buildModelAliases(input.models, true);
   const apiKeyEntries =
     input.apiKeyEntries
-      ?.map((entry, index) => {
-        const fallbackApiKey =
-          entry.existingApiKey?.trim() || existing?.apiKeyEntries?.[index]?.apiKey?.trim() || '';
-        return {
-          apiKey: entry.apiKey.trim() || fallbackApiKey,
-          sourceIndex: entry.sourceIndex,
-          proxyUrl: entry.proxyUrl.trim() || undefined,
-          weight: entry.weight,
-          authIndex: entry.authIndex?.trim() || undefined,
-        };
-      })
+      ?.map((entry) => ({
+        apiKey: entry.apiKey.trim() || entry.existingApiKey?.trim() || '',
+        sourceIndex: entry.sourceIndex,
+        proxyUrl: entry.proxyUrl.trim() || undefined,
+        weight: entry.weight,
+        authIndex: entry.authIndex?.trim() || undefined,
+      }))
       .filter((entry) => entry.apiKey) ?? [];
 
   return {
@@ -230,10 +257,100 @@ export function buildProviderGroups(config: Config): ProviderGroup[] {
         break;
     }
     return {
+      ...(isNativeFamily(brand) ? { nativeSections: buildNativeSections(config, brand, resources) } : {}),
       id: brand,
       resources,
     };
   });
+}
+
+/** Patch only edits made in this session onto persisted values, not the form's display defaults. */
+function applyDraftDelta<T extends object>(baseline: T, initial: T, edited: T): T {
+  const result = { ...baseline };
+  for (const key of Object.keys(edited) as (keyof T)[]) {
+    if (
+      initial[key] !== edited[key] &&
+      JSON.stringify(initial[key]) !== JSON.stringify(edited[key])
+    ) {
+      result[key] = edited[key];
+    }
+  }
+  return result;
+}
+
+function buildNativeMemberConfig(
+  family: NativeProviderFamily,
+  row: NativeConnectionFormOutput['keys'][number],
+  existing?: ProviderKeyConfig
+) {
+  const edited = buildProviderKeyConfig(family, row.input, existing);
+  if (!row.initialInput) return { config: edited };
+  const initial = buildProviderKeyConfig(family, row.initialInput, existing);
+  const config = applyDraftDelta(existing ?? { apiKey: '' }, initial, edited);
+  if (initial.cloak && edited.cloak && config.cloak !== existing?.cloak) {
+    config.cloak = applyDraftDelta(existing?.cloak ?? {}, initial.cloak, edited.cloak);
+  }
+  // Runtime policy is one intent: an explicit value equal to the inherited effective
+  // value still has to be written. Keep the converted policy and inherit flags together.
+  if (
+    row.input.runtimePolicy &&
+    JSON.stringify(row.input.runtimePolicy) !== JSON.stringify(row.initialInput.runtimePolicy)
+  ) {
+    Object.assign(
+      config,
+      buildRuntimePolicy(
+        row.input.runtimePolicy,
+        PROVIDER_DESCRIPTORS[family].supportsRequestScopedErrors
+      )
+    );
+  }
+  // The effective-value diff alone cannot express pinning the same value, an
+  // explicit empty collection, or removing an override. Carry only edited intents.
+  const fieldModes: Partial<MemberModes> = {};
+  for (const field of memberFields) {
+    const mode = row.input.memberModes?.[field];
+    if (!mode) continue;
+    const key = field === 'excludedModelsText' ? 'excludedModels' : field;
+    if (
+      mode === row.initialInput.memberModes?.[field] &&
+      JSON.stringify(edited[key]) === JSON.stringify(initial[key])
+    )
+      continue;
+    fieldModes[field] = mode;
+    Object.assign(config, { [key]: edited[key] });
+  }
+  return { config, fieldModes };
+}
+
+/** Include opaque or partner-owned keys that are intentionally absent from the native editor. */
+export function buildNativeConnectionMembers(
+  family: NativeProviderFamily,
+  section: NativeSection | undefined,
+  rows: NativeConnectionFormOutput['keys']
+): NativeConnectionMember[] {
+  const indexOf = (resource: ProviderResource) =>
+    (resource.raw as ProviderKeyConfig).source?.keyIndex;
+  const visible = new Set(section?.members.map(indexOf));
+  const members: NativeConnectionMember[] = [];
+  let cursor = 0;
+  const keepHiddenBefore = (end: number) => {
+    for (; cursor < end; cursor++) {
+      if (!visible.has(cursor)) members.push({ originalKeyIndex: cursor });
+    }
+  };
+  for (const row of rows) {
+    const existing = row.resource ? (row.resource.raw as ProviderKeyConfig) : undefined;
+    const originalKeyIndex = existing?.source?.keyIndex;
+    keepHiddenBefore(originalKeyIndex ?? section?.keyCount ?? 0);
+    members.push({
+      ...(row.unchanged && originalKeyIndex !== undefined
+        ? { originalKeyIndex }
+        : { originalKeyIndex, ...buildNativeMemberConfig(family, row, existing) }),
+      ...(row.disabled !== undefined ? { disabled: row.disabled } : {}),
+    });
+  }
+  keepHiddenBefore(section?.keyCount ?? 0);
+  return members;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -270,6 +387,10 @@ export function useProviderWorkbench(): UseProviderWorkbenchResult {
       setIsFetching(false);
     }
   }, [fetchConfig]);
+
+  const refreshSnapshot = useCallback(() => {
+    setFetchedAt(new Date().toISOString());
+  }, []);
 
   useEffect(() => {
     if (hasFetchedRef.current) return;
@@ -550,7 +671,37 @@ export function useProviderWorkbench(): UseProviderWorkbenchResult {
     [refetch]
   );
 
+  const mutateConnection = useCallback(
+    async (write: () => Promise<unknown>) => {
+      const assertConnection = guardConfigConnection();
+      setMutating(true);
+      try {
+        await write();
+        assertConnection();
+        await refetch();
+        assertConnection();
+      } finally {
+        setMutating(false);
+      }
+    },
+    [refetch]
+  );
+
   return {
+    saveNativeConnection: (family, section, draft) =>
+      mutateConnection(() =>
+        providersApi.saveNativeConnection(
+          family,
+          section?.source,
+          draft.group,
+          buildNativeConnectionMembers(family, section, draft.keys),
+          draft.allDisabled
+        )
+      ),
+    setConnectionDisabled: (family, section, disabled) =>
+      mutateConnection(() => providersApi.setNativeGroupDisabled(family, section.source, disabled)),
+    deleteNativeConnection: (family, source) =>
+      mutateConnection(() => providersApi.deleteNativeGroup(family, source)),
     connected,
     isPending,
     isFetching,
@@ -563,5 +714,6 @@ export function useProviderWorkbench(): UseProviderWorkbenchResult {
     deleteProvider,
     toggleDisabled,
     mutating,
+    refreshSnapshot,
   };
 }
