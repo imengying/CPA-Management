@@ -7,13 +7,15 @@ import { NotificationContainer } from '@/components/common/NotificationContainer
 import { ConfirmationModal } from '@/components/common/ConfirmationModal';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { ProtectedRoute } from '@/router/ProtectedRoute';
-import { useLanguageStore, useThemeStore } from '@/stores';
+import { useLanguageStore, useNotificationStore, useThemeStore } from '@/stores';
 import i18n from '@/i18n';
 
 function RootShell() {
+  // 登出/切会话时丢弃通知退出动画与确认弹窗。
+  const sessionRevision = useNotificationStore((state) => state.sessionRevision);
   return (
     <>
-      <NotificationContainer />
+      <NotificationContainer key={sessionRevision} />
       <ConfirmationModal />
       <Outlet />
       <LoginRevealVeil />

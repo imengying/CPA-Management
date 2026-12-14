@@ -59,25 +59,32 @@ describe('restorable session detection', () => {
     expect(shouldAttemptAutoLogin(true, '', 'k')).toBe(false);
   });
 
+  test('unexpected storage failures remain visible', () => {
+    const error = new TypeError('storage implementation failure');
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      get() {
+        throw error;
+      },
+    });
+    expect(() => useAuthStore.getState().hasRestorableSession()).toThrow(error);
+  });
+
   test('hasRestorableSession mirrors restoreSession without side effects', () => {
     const { hasRestorableSession } = useAuthStore.getState();
-    useAuthStore.setState({
-      apiBase: 'http://proxy.example.com',
-      managementKey: 'sk-demo',
-      rememberPassword: false,
-    });
+    useAuthStore.setState({ apiBase: 'http://proxy.example.com', managementKey: 'sk-demo' });
     expect(hasRestorableSession()).toBe(false); // 已登出 / 未记住密码：无 isLoggedIn 标记
 
-    useAuthStore.setState({ rememberPassword: true });
-    const storedBefore = new Map(values);
+    values.set('isLoggedIn', 'true');
     expect(hasRestorableSession()).toBe(true);
-    expect(values).toEqual(storedBefore);
 
     useAuthStore.setState({ managementKey: '' });
     expect(hasRestorableSession()).toBe(false);
-    expect(useAuthStore.getState().rememberPassword).toBe(true); // 只读判断，不改偏好
+    expect(values.get('isLoggedIn')).toBe('true'); // 只读判断，不改存储
   });
+});
 
+describe('login page splash contract', () => {
   test('the login page only shows the splash when it will actually auto-login', async () => {
     const source = await Bun.file('src/pages/LoginPage.tsx').text();
     expect(source).toMatch(

@@ -43,7 +43,7 @@ const credentials = {
 };
 
 describe('v8 backend login', () => {
-  test.each([401, 404, 500])('preserves HTTP %s without probing another API', async (status) => {
+  test.each([401, 500])('preserves HTTP %s without probing another API', async (status) => {
     const error = Object.assign(new Error('request failed'), { status });
     spies.push(spyOn(useConfigStore.getState(), 'fetchConfig').mockRejectedValue(error));
     const probe = spyOn(axios, 'get').mockResolvedValue({ data: {} });
@@ -51,6 +51,20 @@ describe('v8 backend login', () => {
 
     await expect(useAuthStore.getState().login(credentials)).rejects.toBe(error);
     expect(probe).not.toHaveBeenCalled();
+    expect(useAuthStore.getState().isAuthenticated).toBe(false);
+    expect(useAuthStore.getState().connectionStatus).toBe('error');
+  });
+
+  test('diagnoses a legacy v0 backend after a 404 without logging in', async () => {
+    const error = Object.assign(new Error('request failed'), { status: 404 });
+    spies.push(spyOn(useConfigStore.getState(), 'fetchConfig').mockRejectedValue(error));
+    const probe = spyOn(axios, 'get').mockResolvedValue({ data: {} });
+    spies.push(probe);
+
+    await expect(useAuthStore.getState().login(credentials)).rejects.toMatchObject({
+      name: 'LegacyBackendError',
+    });
+    expect(probe).toHaveBeenCalledTimes(1);
     expect(useAuthStore.getState().isAuthenticated).toBe(false);
     expect(useAuthStore.getState().connectionStatus).toBe('error');
   });
