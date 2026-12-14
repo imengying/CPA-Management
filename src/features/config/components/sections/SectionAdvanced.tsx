@@ -200,34 +200,36 @@ export function SectionAdvanced({
                 </FieldShell>
               </FieldGroup>
             </FieldAnchor>
-            <FieldAnchor fieldId="antigravitySensitiveWordsReplace">
-              <FieldShell
-                label={t('sensitive_replacements.literal_title')}
-                hint={t('sensitive_replacements.literal_hint')}
-              >
-                <LiteralReplacementEditor
-                  value={values.antigravitySensitiveWordsReplace}
-                  onChange={(antigravitySensitiveWordsReplace) =>
-                    onChange({ antigravitySensitiveWordsReplace })
-                  }
-                  disabled={disabled}
-                />
-              </FieldShell>
-            </FieldAnchor>
-            <FieldAnchor fieldId="antigravitySensitivePatternsReplace">
-              <FieldShell
-                label={t('sensitive_replacements.pattern_title')}
-                hint={t('sensitive_replacements.pattern_hint')}
-              >
-                <PatternReplacementEditor
-                  value={values.antigravitySensitivePatternsReplace}
-                  onChange={(antigravitySensitivePatternsReplace) =>
-                    onChange({ antigravitySensitivePatternsReplace })
-                  }
-                  disabled={disabled}
-                />
-              </FieldShell>
-            </FieldAnchor>
+            <FieldGroup title={t('sensitive_replacements.group_title')}>
+              <FieldAnchor fieldId="antigravitySensitiveWordsReplace">
+                <FieldShell
+                  label={t('sensitive_replacements.literal_title')}
+                  hint={t('sensitive_replacements.literal_hint')}
+                >
+                  <LiteralReplacementEditor
+                    value={values.antigravitySensitiveWordsReplace}
+                    onChange={(antigravitySensitiveWordsReplace) =>
+                      onChange({ antigravitySensitiveWordsReplace })
+                    }
+                    disabled={disabled}
+                  />
+                </FieldShell>
+              </FieldAnchor>
+              <FieldAnchor fieldId="antigravitySensitivePatternsReplace">
+                <FieldShell
+                  label={t('sensitive_replacements.pattern_title')}
+                  hint={t('sensitive_replacements.pattern_hint')}
+                >
+                  <PatternReplacementEditor
+                    value={values.antigravitySensitivePatternsReplace}
+                    onChange={(antigravitySensitivePatternsReplace) =>
+                      onChange({ antigravitySensitivePatternsReplace })
+                    }
+                    disabled={disabled}
+                  />
+                </FieldShell>
+              </FieldAnchor>
+            </FieldGroup>
 
             <FieldAnchor fieldId="quotaAntigravityCredits">
               <ToggleRow
@@ -303,34 +305,36 @@ export function SectionAdvanced({
                 </FieldShell>
               </FieldGroup>
             </FieldAnchor>
-            <FieldAnchor fieldId="devinSensitiveWordsReplace">
-              <FieldShell
-                label={t('sensitive_replacements.literal_title')}
-                hint={t('sensitive_replacements.literal_hint')}
-              >
-                <LiteralReplacementEditor
-                  value={values.devinSensitiveWordsReplace}
-                  onChange={(devinSensitiveWordsReplace) =>
-                    onChange({ devinSensitiveWordsReplace })
-                  }
-                  disabled={disabled}
-                />
-              </FieldShell>
-            </FieldAnchor>
-            <FieldAnchor fieldId="devinSensitivePatternsReplace">
-              <FieldShell
-                label={t('sensitive_replacements.pattern_title')}
-                hint={t('sensitive_replacements.pattern_hint')}
-              >
-                <PatternReplacementEditor
-                  value={values.devinSensitivePatternsReplace}
-                  onChange={(devinSensitivePatternsReplace) =>
-                    onChange({ devinSensitivePatternsReplace })
-                  }
-                  disabled={disabled}
-                />
-              </FieldShell>
-            </FieldAnchor>
+            <FieldGroup title={t('sensitive_replacements.group_title')}>
+              <FieldAnchor fieldId="devinSensitiveWordsReplace">
+                <FieldShell
+                  label={t('sensitive_replacements.literal_title')}
+                  hint={t('sensitive_replacements.literal_hint')}
+                >
+                  <LiteralReplacementEditor
+                    value={values.devinSensitiveWordsReplace}
+                    onChange={(devinSensitiveWordsReplace) =>
+                      onChange({ devinSensitiveWordsReplace })
+                    }
+                    disabled={disabled}
+                  />
+                </FieldShell>
+              </FieldAnchor>
+              <FieldAnchor fieldId="devinSensitivePatternsReplace">
+                <FieldShell
+                  label={t('sensitive_replacements.pattern_title')}
+                  hint={t('sensitive_replacements.pattern_hint')}
+                >
+                  <PatternReplacementEditor
+                    value={values.devinSensitivePatternsReplace}
+                    onChange={(devinSensitivePatternsReplace) =>
+                      onChange({ devinSensitivePatternsReplace })
+                    }
+                    disabled={disabled}
+                  />
+                </FieldShell>
+              </FieldAnchor>
+            </FieldGroup>
           </FieldStack>
         </Collapsible>
 
