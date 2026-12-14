@@ -9,7 +9,6 @@ import { useQuotaActions } from '@/features/quota/hooks/useQuotaActions';
 import { QUOTA_ADAPTERS, type QuotaCardState } from '@/features/quota/providers';
 import type { QuotaStore } from '@/features/quota/providers/types';
 import { getQuotaCacheKey } from '@/utils/quota/identity';
-import { resolveQuotaErrorMessage } from '@/utils/quota';
 import styles from '@/features/authFiles/components/AuthFileQuota.module.scss';
 
 type AuthFileQuotaControlProps = {
@@ -69,10 +68,6 @@ export function useAuthFileQuotaControls(props: AuthFileQuotaControlProps) {
       </Button>
     ) : undefined;
 
-  const quotaErrorMessage = adapter
-    ? resolveQuotaErrorMessage(t, quota?.errorStatus, quota?.error || t('common.unknown_error'))
-    : '';
-
   return {
     config: adapter,
     quota: quota as QuotaCardState | undefined,
@@ -81,7 +76,6 @@ export function useAuthFileQuotaControls(props: AuthFileQuotaControlProps) {
     canUseRefreshQuota: canUseQuotaAction,
     refreshQuotaForFile,
     resetQuotaAction,
-    quotaErrorMessage,
   };
 }
 

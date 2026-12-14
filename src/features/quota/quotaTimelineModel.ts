@@ -49,6 +49,7 @@ export interface TimelineResetCreditMark extends TimelineResetCredit {
 /** One credential or independent quota group's row in the chart. */
 export interface TimelineLane {
   name: string;
+  displayName: string;
   /** 独立配额池的组名；账户名另存，长账户名时两行都可见。 */
   groupName?: string;
   accountName?: string;
@@ -383,6 +384,7 @@ interface MetaWindowLike {
 
 export interface TimelineLaneInput {
   name: string;
+  displayName: string;
   provider: QuotaProviderType;
   quota: { status?: string } | undefined;
   /**
@@ -414,10 +416,11 @@ export function buildTimelineLanes(
       ...buildTimelineLane({
         ...input,
         name: JSON.stringify([input.name, group.id]),
+        displayName: `${input.displayName} · ${groupName}`,
         quota: { ...input.quota, groups: [group] } as TimelineLaneInput['quota'],
       }),
       groupName,
-      accountName: input.name,
+      accountName: input.displayName,
     };
   });
 }
@@ -433,9 +436,10 @@ export function buildTimelineLanes(
  * anchor, which lets the caller consistently decide whether the lane is useful.
  */
 export function buildTimelineLane(input: TimelineLaneInput): TimelineLane {
-  const { name, provider, quota, maxPeriodHours } = input;
+  const { name, displayName, provider, quota, maxPeriodHours } = input;
   const empty: TimelineLane = {
     name,
+    displayName,
     provider,
     anchorMs: null,
     periodHours: null,

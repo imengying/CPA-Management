@@ -493,7 +493,8 @@
     "duration_minute": "{{minutes}} dk",
     "duration_less_than_minute": "<1 dk",
     "refresh_button": "Kotayı Yenile",
-    "fetch_all": "Tümünü Getir"
+    "fetch_all": "Tümünü Getir",
+    "verify_account": "Devam etmek için hesabınızı doğrulayın."
   },
   "claude_quota": {
     "title": "Claude Kotası",
@@ -1732,7 +1733,9 @@
     "search_placeholder": "Dosya Adına veya E-postaya Göre Ara",
     "search_empty_title": "Eşleşen Hesap Yok",
     "search_empty_desc": "Başka Bir Dosya Adı veya E-posta Dene ya da Aramayı Temizle.",
-    "search_clear": "Aramayı Temizle"
+    "search_clear": "Aramayı Temizle",
+    "open_verification_link": "Doğrulama bağlantısını aç",
+    "refresh_page_quotas": "Bu Sayfadaki Kotaları Yenile"
   },
   "plugin_management": {
     "load_failed": "Eklentiler Yüklenemedi",

@@ -69,9 +69,9 @@ describe('API error status parsing', () => {
 describe('quota error messages', () => {
   const t = i18n.getFixedT('en');
 
-  test('preserves 404 details instead of treating them as an old backend', () => {
+  test('maps 404 to the backend update hint', () => {
     expect(resolveQuotaErrorMessage(t, 404, 'Quota resource not found')).toBe(
-      'Quota resource not found'
+      t('common.quota_update_required')
     );
   });
 

@@ -491,7 +491,8 @@
     "duration_minute": "{{minutes}} 分鐘",
     "duration_less_than_minute": "小於 1 分鐘",
     "refresh_button": "重新整理配額",
-    "fetch_all": "取得全部"
+    "fetch_all": "取得全部",
+    "verify_account": "請驗證帳戶以繼續。"
   },
   "claude_quota": {
     "title": "Claude 配額",
@@ -1758,7 +1759,9 @@
     "search_placeholder": "依檔案名稱或信箱搜尋",
     "search_empty_title": "沒有符合的帳號",
     "search_empty_desc": "請嘗試其他檔案名稱或信箱，或清空搜尋。",
-    "search_clear": "清空搜尋"
+    "search_clear": "清空搜尋",
+    "open_verification_link": "開啟驗證連結",
+    "refresh_page_quotas": "重新整理本頁配額"
   },
   "plugin_management": {
     "load_failed": "載入插件失敗",

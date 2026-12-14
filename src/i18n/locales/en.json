@@ -493,7 +493,8 @@
     "duration_minute": "{{minutes}}m",
     "duration_less_than_minute": "<1m",
     "refresh_button": "Refresh Quota",
-    "fetch_all": "Fetch All"
+    "fetch_all": "Fetch All",
+    "verify_account": "Verify your account to continue."
   },
   "claude_quota": {
     "title": "Claude Quota",
@@ -1732,7 +1733,9 @@
     "search_placeholder": "Search by file name or email",
     "search_empty_title": "No matching accounts",
     "search_empty_desc": "Try another file name or email, or clear the search.",
-    "search_clear": "Clear search"
+    "search_clear": "Clear search",
+    "open_verification_link": "Open verification link",
+    "refresh_page_quotas": "Refresh quotas on this page"
   },
   "plugin_management": {
     "load_failed": "Failed to load plugins",

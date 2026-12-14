@@ -493,7 +493,8 @@
     "duration_minute": "{{minutes}}p",
     "duration_less_than_minute": "<1p",
     "refresh_button": "Làm mới Quota",
-    "fetch_all": "Lấy tất cả"
+    "fetch_all": "Lấy tất cả",
+    "verify_account": "Hãy xác minh tài khoản để tiếp tục."
   },
   "claude_quota": {
     "title": "Quota Claude",
@@ -1688,7 +1689,9 @@
     "search_placeholder": "Tìm theo tên file hoặc email",
     "search_empty_title": "Không có tài khoản phù hợp",
     "search_empty_desc": "Hãy thử tên file hoặc email khác, hoặc xóa tìm kiếm.",
-    "search_clear": "Xóa tìm kiếm"
+    "search_clear": "Xóa tìm kiếm",
+    "open_verification_link": "Mở liên kết xác minh",
+    "refresh_page_quotas": "Làm mới quota trên trang này"
   },
   "plugin_management": {
     "load_failed": "Không thể tải plugin",

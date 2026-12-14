@@ -491,7 +491,8 @@
     "duration_minute": "{{minutes}} 分钟",
     "duration_less_than_minute": "小于 1 分钟",
     "refresh_button": "刷新额度",
-    "fetch_all": "获取全部"
+    "fetch_all": "获取全部",
+    "verify_account": "请验证账号以继续。"
   },
   "claude_quota": {
     "title": "Claude 额度",
@@ -1730,7 +1731,9 @@
     "search_placeholder": "按文件名或邮箱搜索",
     "search_empty_title": "没有匹配的账号",
     "search_empty_desc": "请尝试其他文件名或邮箱，或清空搜索。",
-    "search_clear": "清空搜索"
+    "search_clear": "清空搜索",
+    "open_verification_link": "打开验证链接",
+    "refresh_page_quotas": "刷新本页额度"
   },
   "plugin_management": {
     "load_failed": "加载插件失败",

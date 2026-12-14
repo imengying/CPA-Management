@@ -493,7 +493,8 @@
     "duration_minute": "{{minutes}}분",
     "duration_less_than_minute": "<1분",
     "refresh_button": "할당량 새로 고침",
-    "fetch_all": "전체 가져오기"
+    "fetch_all": "전체 가져오기",
+    "verify_account": "계속하려면 계정을 인증하세요."
   },
   "claude_quota": {
     "title": "Claude 할당량",
@@ -1732,7 +1733,9 @@
     "weekday_wed": "수",
     "weekday_thu": "목",
     "weekday_fri": "금",
-    "weekday_sat": "토"
+    "weekday_sat": "토",
+    "open_verification_link": "인증 링크 열기",
+    "refresh_page_quotas": "이 페이지의 할당량 새로 고침"
   },
   "plugin_management": {
     "load_failed": "플러그인을 불러오지 못했습니다",

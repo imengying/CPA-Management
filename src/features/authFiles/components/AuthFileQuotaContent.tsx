@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { QuotaErrorMessage } from '@/features/quota/components/QuotaErrorMessage';
 import type { AuthFileQuotaControls } from '@/features/authFiles/hooks/useAuthFileQuotaControls';
 import { bindQuotaClasses } from '@/features/quota/types';
 import styles from './AuthFileQuota.module.scss';
@@ -27,7 +28,6 @@ export function AuthFileQuotaContent({
     quotaStatus,
     canUseRefreshQuota,
     refreshQuotaForFile,
-    quotaErrorMessage,
     resetQuotaAction,
   } = controls;
 
@@ -47,11 +47,9 @@ export function AuthFileQuotaContent({
         >
           {t(`${config.i18nPrefix}.idle`)}
         </button>
-      ) : quotaStatus === 'error' ? (
+      ) : quotaStatus === 'error' && quota ? (
         <div className={styles.quotaError}>
-          {t(`${config.i18nPrefix}.load_failed`, {
-            message: quotaErrorMessage,
-          })}
+          <QuotaErrorMessage quota={quota} i18nPrefix={config.i18nPrefix} />
         </div>
       ) : quota ? (
         <config.Body quota={quota} classes={compactQuotaClasses} />

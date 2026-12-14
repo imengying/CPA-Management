@@ -70,6 +70,8 @@ export function collectQuotaRowInstants(
       return [...windows, ...balances];
     }
 
+    if (provider !== 'codex') return windows;
+
     const credits = (
       (quota as { rateLimitResetCredits?: ResetCreditLike[] }).rateLimitResetCredits ?? []
     )
@@ -93,7 +95,7 @@ export function collectQuotaRowInstants(
     return [{ rowId: XAI_WEEKLY_ROW_ID, atMs: billing.resetAtMs, kind: 'window' }];
   }
 
-  if (provider === 'antigravity' || provider === 'plugin') {
+  if (provider === 'antigravity' || provider === 'plugin' || provider === 'google-ultra') {
     const buckets = ((quota as { groups?: { buckets?: WindowLike[] }[] }).groups ?? []).flatMap(
       (group) => group.buckets ?? []
     );

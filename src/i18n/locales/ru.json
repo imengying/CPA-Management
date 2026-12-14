@@ -497,7 +497,8 @@
     "duration_minute": "{{minutes}} мин",
     "duration_less_than_minute": "<1 мин",
     "refresh_button": "Обновить квоту",
-    "fetch_all": "Получить все"
+    "fetch_all": "Получить все",
+    "verify_account": "Подтвердите аккаунт, чтобы продолжить."
   },
   "claude_quota": {
     "title": "Квота Claude",
@@ -1736,7 +1737,9 @@
     "search_placeholder": "Поиск по имени файла или почте",
     "search_empty_title": "Нет подходящих аккаунтов",
     "search_empty_desc": "Попробуйте другое имя файла или почту либо очистите поиск.",
-    "search_clear": "Очистить поиск"
+    "search_clear": "Очистить поиск",
+    "open_verification_link": "Открыть ссылку для подтверждения",
+    "refresh_page_quotas": "Обновить квоты на этой странице"
   },
   "plugin_management": {
     "load_failed": "Не удалось загрузить плагины",
