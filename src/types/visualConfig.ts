@@ -1,3 +1,7 @@
+import type { ErrorRuleDraft } from '@/features/providers/errorRules';
+
+export type OAuthChannelRules = { channel: string; rules: ErrorRuleDraft[] };
+
 export type PayloadParamValueType = 'string' | 'number' | 'boolean' | 'json';
 export type DisableImageGenerationMode = 'false' | 'true' | 'chat' | 'passthrough';
 export type RoutingStrategy = 'round-robin' | 'weighted-round-robin' | 'fill-first';
