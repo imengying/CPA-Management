@@ -1,3 +1,4 @@
+import type { ProviderFamily } from './providers';
 import type {
   ApiKeyEntry,
   CloakConfig,
@@ -7,10 +8,12 @@ import type {
   ProviderKeyConfig,
 } from '@/types';
 import type { Config } from '@/types/config';
-import type { ProviderRuntimePolicy, RequestScopedErrorRule } from '@/types/provider';
+import type { ProviderRuntimePolicy } from '@/types/provider';
 import { buildHeaderObject } from '@/utils/headers';
 import { isRecord } from '@/utils/helpers';
 import { readCredentialWeight } from '@/utils/credentialWeight';
+import { normalizeConnectionPool } from './connectionPool';
+import { normalizeErrorRule } from './errorRules';
 import { normalizeModelOptions, normalizeModelThinking } from './providerModels';
 
 const normalizeBoolean = (value: unknown): boolean | undefined =>
@@ -85,7 +88,13 @@ const normalizeExcludedModels = (input: unknown): string[] => {
   return normalized;
 };
 
-const normalizeOptionalString = (value: unknown): string | undefined => {
+const normalizePrefix = (value: unknown): string | undefined => {
+  if (value === undefined || value === null) return undefined;
+  const trimmed = String(value).trim();
+  return trimmed ? trimmed : undefined;
+};
+
+const normalizeAuthIndex = (value: unknown): string | undefined => {
   if (value === undefined || value === null) return undefined;
   const trimmed = String(value).trim();
   return trimmed ? trimmed : undefined;
@@ -100,7 +109,7 @@ const normalizeApiKeyEntry = (entry: unknown): ApiKeyEntry | null => {
 
   const proxyUrl = record?.['proxy-url'];
   const weight = readCredentialWeight(record?.weight);
-  const authIndex = normalizeOptionalString(record?.['auth-index']);
+  const authIndex = normalizeAuthIndex(record?.['auth-index']);
 
   const result: ApiKeyEntry = {
     apiKey: trimmed,
@@ -117,31 +126,30 @@ const normalizeRuntimePolicy = (record: Record<string, unknown> | null): Provide
   if (typeof retry === 'number' && Number.isSafeInteger(retry)) policy.requestRetry = retry;
   const rules = record?.['request-scoped-errors'];
   if (Array.isArray(rules)) {
-    policy.requestScopedErrors = rules.filter(isRecord).map((rule) => ({
-      ...(typeof rule.status === 'number' ? { status: rule.status } : {}),
-      ...(Array.isArray(rule.match)
-        ? { match: rule.match.filter((v): v is string => typeof v === 'string') }
-        : {}),
-      ...(Array.isArray(rule['match-regexr'])
-        ? { matchRegex: rule['match-regexr'].filter((v): v is string => typeof v === 'string') }
-        : {}),
-      ...(typeof rule.action === 'string'
-        ? { action: rule.action as RequestScopedErrorRule['action'] }
-        : {}),
-    }));
+    policy.requestScopedErrors = rules.filter(isRecord).map(normalizeErrorRule);
   }
   return policy;
 };
 
-const normalizeProviderKeyConfig = (item: unknown): ProviderKeyConfig | null => {
+const normalizeProviderKeyConfig = (
+  item: unknown,
+  allowKeyless = false
+): ProviderKeyConfig | null => {
   if (item === undefined || item === null) return null;
   const record = isRecord(item) ? item : null;
   const apiKey = record?.['api-key'] ?? (typeof item === 'string' ? item : '');
   const trimmed = String(apiKey || '').trim();
-  if (!trimmed) return null;
+  if (!trimmed && !allowKeyless) return null;
 
   const config: ProviderKeyConfig = { apiKey: trimmed, ...normalizeRuntimePolicy(record) };
+  const pool = normalizeConnectionPool(record?.['connection-pool']);
+  if (pool) config.connectionPool = pool;
+  const location = record?.['openapi-location'];
+  if (typeof location === 'string') config.openapiLocation = location.trim();
   for (const [key, wire] of [
+    ['interactions', 'interactions'],
+    ['openapi', 'openapi'],
+    ['nativeToolSearch', 'native-tool-search'],
     ['alphaSearch', 'alpha-search'],
     ['disableCodexCloaking', 'disable-codex-cloaking'],
     ['rebuildMidSystemMessage', 'rebuild-mid-system-message'],
@@ -158,7 +166,7 @@ const normalizeProviderKeyConfig = (item: unknown): ProviderKeyConfig | null => 
       config.priority = parsed;
     }
   }
-  const prefix = normalizeOptionalString(record?.prefix);
+  const prefix = normalizePrefix(record?.prefix);
   if (prefix) config.prefix = prefix;
   const baseUrl = record?.['base-url'];
   const proxyUrl = record?.['proxy-url'];
@@ -174,7 +182,7 @@ const normalizeProviderKeyConfig = (item: unknown): ProviderKeyConfig | null => 
   if (models.length) config.models = models;
   const excludedModels = normalizeExcludedModels(record?.['excluded-models']);
   if (excludedModels.length) config.excludedModels = excludedModels;
-  const authIndex = normalizeOptionalString(record?.['auth-index']);
+  const authIndex = normalizeAuthIndex(record?.['auth-index']);
   if (authIndex) config.authIndex = authIndex;
 
   const cloakRaw = record?.cloak;
@@ -202,7 +210,7 @@ const normalizeProviderKeyConfig = (item: unknown): ProviderKeyConfig | null => 
     }
     const patternsReplace = cloakRaw['sensitive-patterns-replace'];
     if (Array.isArray(patternsReplace)) {
-      // Go RE2 语法由后端校验；这里保序并逐字保留内容。
+      // Go RE2 syntax belongs to the backend; preserve order and all string contents.
       cloak.sensitivePatternsReplace = patternsReplace.flatMap((rule) =>
         isRecord(rule) && typeof rule.pattern === 'string' && typeof rule.replacement === 'string'
           ? [{ pattern: rule.pattern, replacement: rule.replacement }]
@@ -236,6 +244,8 @@ const normalizeGeminiKeyConfig = (item: unknown): GeminiKeyConfig | null => {
   if (!trimmed) return null;
 
   const config: GeminiKeyConfig = { apiKey: trimmed, ...normalizeRuntimePolicy(record) };
+  const pool = normalizeConnectionPool(record?.['connection-pool']);
+  if (pool) config.connectionPool = pool;
   const weight = readCredentialWeight(record?.weight);
   if (weight !== undefined) config.weight = weight;
   const priority = record?.priority;
@@ -245,7 +255,7 @@ const normalizeGeminiKeyConfig = (item: unknown): GeminiKeyConfig | null => {
       config.priority = parsed;
     }
   }
-  const prefix = normalizeOptionalString(record?.prefix);
+  const prefix = normalizePrefix(record?.prefix);
   if (prefix) config.prefix = prefix;
   const baseUrl = record?.['base-url'];
   if (baseUrl) config.baseUrl = String(baseUrl);
@@ -259,7 +269,7 @@ const normalizeGeminiKeyConfig = (item: unknown): GeminiKeyConfig | null => {
   if (headers) config.headers = headers;
   const excludedModels = normalizeExcludedModels(record?.['excluded-models']);
   if (excludedModels.length) config.excludedModels = excludedModels;
-  const authIndex = normalizeOptionalString(record?.['auth-index']);
+  const authIndex = normalizeAuthIndex(record?.['auth-index']);
   if (authIndex) config.authIndex = authIndex;
   return config;
 };
@@ -299,12 +309,12 @@ const normalizeOpenAIProvider = (
   if (disabled !== undefined) result.disabled = disabled;
   const disableCooling = normalizeBoolean(provider['disable-cooling']);
   if (disableCooling !== undefined) result.disableCooling = disableCooling;
-  const prefix = normalizeOptionalString(provider.prefix);
+  const prefix = normalizePrefix(provider.prefix);
   if (prefix) result.prefix = prefix;
   if (headers) result.headers = headers;
   if (models.length) result.models = models;
   if (priority !== undefined) result.priority = Number(priority);
-  const authIndex = normalizeOptionalString(provider['auth-index']);
+  const authIndex = normalizeAuthIndex(provider['auth-index']);
   if (authIndex) result.authIndex = authIndex;
   if (sourceIndex !== undefined) result.sourceIndex = sourceIndex;
   return result;
@@ -312,8 +322,10 @@ const normalizeOpenAIProvider = (
 
 const normalizeOauthExcluded = (payload: unknown): Record<string, string[]> | undefined => {
   if (!isRecord(payload)) return undefined;
+  const source = payload;
+  if (!isRecord(source)) return undefined;
   const map: Record<string, string[]> = {};
-  Object.entries(payload).forEach(([provider, models]) => {
+  Object.entries(source).forEach(([provider, models]) => {
     const key = String(provider || '').trim();
     if (!key) return;
     const normalized = normalizeExcludedModels(models);
@@ -322,12 +334,21 @@ const normalizeOauthExcluded = (payload: unknown): Record<string, string[]> | un
   return map;
 };
 
+// The backend synthesizes a native auth for each actual member, even without an API key,
+// when these families route to a configured endpoint. An empty keys list has no members.
+export const supportsEndpointOnlyKey = (family?: ProviderFamily) =>
+  family === 'gemini' ||
+  family === 'interactions' ||
+  family === 'codex' ||
+  family === 'claude' ||
+  family === 'xai';
+
 /** Resolve effective values for display only; retain the complete persisted group for writes. */
-export const normalizeProviderGroups = (groups: unknown, openai = false) => {
+export const normalizeProviderGroups = (groups: unknown, family?: ProviderFamily) => {
   if (!Array.isArray(groups)) return [];
   return groups.flatMap<ProviderKeyConfig | OpenAIProviderConfig>((group, groupIndex) => {
     if (!isRecord(group) || !Array.isArray(group.keys)) return [];
-    if (openai) {
+    if (family === 'openai-compatibility') {
       const config = normalizeOpenAIProvider(group, groupIndex);
       return config ? [{ ...config, source: { groupIndex, group, groups } }] : [];
     }
@@ -339,7 +360,14 @@ export const normalizeProviderGroups = (groups: unknown, openai = false) => {
       Object.entries(key).forEach(([field, value]) => {
         if (value !== null) effective[field] = value;
       });
-      const config = normalizeProviderKeyConfig(effective);
+      // Pool settings are edited as sparse overrides, never as a flattened group copy.
+      effective['connection-pool'] = key['connection-pool'];
+      const config = normalizeProviderKeyConfig(
+        effective,
+        supportsEndpointOnlyKey(family) &&
+          typeof group['base-url'] === 'string' &&
+          !!group['base-url'].trim()
+      );
       return config ? [{ ...config, source: { groupIndex, keyIndex, group, groups } }] : [];
     });
   });
@@ -352,6 +380,8 @@ export const normalizeConfigResponse = (raw: unknown): Config => {
     path
       .split('.')
       .reduce<unknown>((value, key) => (isRecord(value) ? value[key] : undefined), raw);
+  const serverId = at('server.server-id');
+  if (typeof serverId === 'string' && serverId.trim()) config.serverId = serverId.trim();
   config.debug = normalizeBoolean(at('observability.logs.debug'));
   config.requestLog = normalizeBoolean(at('observability.logs.request-log'));
   config.loggingToFile = normalizeBoolean(at('observability.logs.logging-to-file'));
@@ -361,6 +391,16 @@ export const normalizeConfigResponse = (raw: unknown): Config => {
   if (typeof proxy === 'string') config.proxyUrl = proxy;
   const retry = at('routing.retry.request-retry');
   if (typeof retry === 'number') config.requestRetry = retry;
+  for (const [key, field] of [
+    ['client-id', 'googleUltraClientId'],
+    ['client-secret', 'googleUltraClientSecret'],
+    ['client-version', 'googleUltraClientVersion'],
+  ] as const) {
+    const value = at(`oauth.providers.google-ultra.${key}`);
+    const normalized = value == null || typeof value === 'object' ? '' : String(value).trim();
+    if (!normalized) config.googleUltraMissingField ??= field;
+    else if (field === 'googleUltraClientVersion') config.googleUltraClientVersion = normalized;
+  }
   config.wsAuth = normalizeBoolean(at('oauth.providers.aistudio.ws-auth')) ?? true;
   config.forceModelPrefix = normalizeBoolean(at('routing.force-model-prefix'));
   const strategy = at('routing.strategy');
@@ -374,18 +414,31 @@ export const normalizeConfigResponse = (raw: unknown): Config => {
       normalizeBoolean(at('oauth.providers.antigravity.antigravity-credits')) ?? false,
   };
   config.providerGroups = isRecord(raw['api-keys']) ? raw['api-keys'] : {};
-  config.geminiApiKeys = normalizeProviderGroups(at('api-keys.gemini')) as ProviderKeyConfig[];
-  config.interactionsApiKeys = normalizeProviderGroups(
-    at('api-keys.interactions')
+  config.geminiApiKeys = normalizeProviderGroups(
+    at('api-keys.gemini'),
+    'gemini'
   ) as ProviderKeyConfig[];
-  config.codexApiKeys = normalizeProviderGroups(at('api-keys.codex')) as ProviderKeyConfig[];
-  config.metaApiKeys = normalizeProviderGroups(at('api-keys.meta')) as ProviderKeyConfig[];
-  config.xaiApiKeys = normalizeProviderGroups(at('api-keys.xai')) as ProviderKeyConfig[];
-  config.claudeApiKeys = normalizeProviderGroups(at('api-keys.claude')) as ProviderKeyConfig[];
-  config.vertexApiKeys = normalizeProviderGroups(at('api-keys.vertex')) as ProviderKeyConfig[];
+  config.interactionsApiKeys = normalizeProviderGroups(
+    at('api-keys.interactions'),
+    'interactions'
+  ) as ProviderKeyConfig[];
+  config.codexApiKeys = normalizeProviderGroups(
+    at('api-keys.codex'),
+    'codex'
+  ) as ProviderKeyConfig[];
+  config.metaApiKeys = normalizeProviderGroups(at('api-keys.meta'), 'meta') as ProviderKeyConfig[];
+  config.xaiApiKeys = normalizeProviderGroups(at('api-keys.xai'), 'xai') as ProviderKeyConfig[];
+  config.claudeApiKeys = normalizeProviderGroups(
+    at('api-keys.claude'),
+    'claude'
+  ) as ProviderKeyConfig[];
+  config.vertexApiKeys = normalizeProviderGroups(
+    at('api-keys.vertex'),
+    'vertex'
+  ) as ProviderKeyConfig[];
   config.openaiCompatibility = normalizeProviderGroups(
     at('api-keys.openai-compatibility'),
-    true
+    'openai-compatibility'
   ) as OpenAIProviderConfig[];
   config.oauthExcludedModels = normalizeOauthExcluded(at('oauth.excluded-models'));
   return config;
@@ -394,6 +447,9 @@ export const normalizeConfigResponse = (raw: unknown): Config => {
 export {
   normalizeApiKeyEntry,
   normalizeGeminiKeyConfig,
+  normalizeModelAliases,
   normalizeOpenAIProvider,
   normalizeProviderKeyConfig,
+  normalizeHeaders,
+  normalizeExcludedModels,
 };

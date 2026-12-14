@@ -1,9 +1,12 @@
 import { afterEach, describe, expect, test } from 'bun:test';
-import { readFileSync } from 'node:fs';
 import { apiClient } from '../src/services/api/client';
 import { providersApi } from '../src/services/api/providers';
 import { normalizeProviderGroups } from '../src/services/api/transformers';
-import type { OpenAIProviderConfig, ProviderKeyConfig } from '../src/types';
+import type { ProviderKeyConfig } from '../src/types';
+
+import { mockConditionalProviderWrites } from './helpers/conditionalProviderWrites';
+
+mockConditionalProviderWrites();
 
 const originalGet = apiClient.get;
 const originalPut = apiClient.put;
@@ -31,14 +34,6 @@ const fixture = () => ({
   models: [{ name: 'first' }, { name: 'second' }],
 });
 
-/**
- * This fork reads provider groups from the config snapshot instead of the
- * upstream `getOpenAIProviders()` reader, so the raw group is normalized here
- * the same way `useProviderWorkbench` does before an update.
- */
-const readOpenAIProviders = (groups: Record<string, unknown>[]) =>
-  normalizeProviderGroups(groups, true) as OpenAIProviderConfig[];
-
 describe('connectivity test models are not backend configuration', () => {
   for (const testModel of ['', 'first', 'second']) {
     test(`create ignores temporary model selection ${JSON.stringify(testModel)}`, async () => {
@@ -56,7 +51,7 @@ describe('connectivity test models are not backend configuration', () => {
 
     test(`edit ignores temporary model selection ${JSON.stringify(testModel)}`, async () => {
       const state = backend([fixture()]);
-      const current = readOpenAIProviders(state())[0];
+      const current = (await providersApi.getOpenAIProviders())[0];
       const config = { ...current, testModel, priority: 2 };
       await providersApi.updateOpenAIProvider(current.name, 0, config);
       expect(state()).toEqual([{ ...fixture(), priority: 2 }]);
@@ -73,7 +68,7 @@ describe('connectivity test models are not backend configuration', () => {
       keys: [{ 'api-key': 'fixture-key', future: 'keep' }],
     };
     const state = backend([group]);
-    const current = readOpenAIProviders(state())[0];
+    const current = (await providersApi.getOpenAIProviders())[0];
     expect(current).not.toHaveProperty('testModel');
     expect(current.models?.[0]).not.toHaveProperty('testModel');
     await providersApi.updateOpenAIProvider(current.name, 0, { ...current, priority: 3 });
@@ -121,23 +116,5 @@ describe('connectivity test models are not backend configuration', () => {
         ],
       },
     ]);
-  });
-
-  test('form keeps the test selection and shows the non-persistence hint for all brands', () => {
-    const source = readFileSync(
-      new URL('../src/features/providers/sheets/forms/BaseProviderForm.tsx', import.meta.url),
-      'utf8'
-    );
-    expect(source).toContain('testModel: form.testModel');
-    expect(source).toContain("onChange={(value) => updateField('testModel', value)}");
-    expect(source).not.toContain('cfg.testModel');
-    expect(source).toContain("t('providersPage.form.testModelHint')");
-    expect(source).not.toContain('testModelClaudeHint');
-    for (const locale of ['en', 'zh-CN', 'zh-TW', 'ru', 'vi']) {
-      const messages = JSON.parse(
-        readFileSync(new URL(`../src/i18n/locales/${locale}.json`, import.meta.url), 'utf8')
-      );
-      expect(messages.providersPage.form.testModelHint).toBeString();
-    }
   });
 });

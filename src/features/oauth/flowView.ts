@@ -1,6 +1,6 @@
 import type { ProviderFlowState } from './hooks/useOAuthFlows';
 
-export type FlowView = 'idle' | 'flow' | 'success' | 'failed';
+export type FlowView = 'idle' | 'setup' | 'flow' | 'success' | 'failed';
 
 /**
  * 对话框视图：有授权链接（或正在生成）→ 步骤视图；链接失效后的失败 → 失败视图。
@@ -10,7 +10,7 @@ export const resolveFlowView = (state: ProviderFlowState): FlowView => {
   if (state.status === 'success') return 'success';
   if (state.url || state.status === 'waiting') return 'flow';
   if (state.status === 'error') return 'failed';
-  return 'idle';
+  return state.missingConfigField ? 'setup' : 'idle';
 };
 
 /** 授权链接拆成 host + 余下部分：host 高亮，方便用户核对要去的域名。 */
