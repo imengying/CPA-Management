@@ -1941,7 +1941,12 @@
     "models_catalog_refresh_failed": "Model kataloğu güncellenemedi",
     "link_docs_desc": "Yapılandırma Dersleri ve Kılavuzlar",
     "link_webui_repo_desc": "Yönetim Merkezi Ön Uç Kaynak Kodu",
-    "link_main_repo_desc": "CLIProxyAPI Çekirdek Program Kaynak Kodu"
+    "link_main_repo_desc": "CLIProxyAPI Çekirdek Program Kaynak Kodu",
+    "copy_value": "{{value}} değerini kopyala",
+    "models_catalog_sources_link": "Katalog kaynakları",
+    "models_no_matches": "Eşleşen model yok",
+    "models_search": "Model veya takma ad ara",
+    "other_models": "Diğer"
   },
   "notification": {
     "region_label": "Bildirimler",

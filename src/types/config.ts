@@ -21,9 +21,7 @@ export interface Config {
   logsMaxTotalSizeMb?: number;
   googleUltraClientVersion?: string;
   googleUltraMissingField?:
-    | 'googleUltraClientId'
-    | 'googleUltraClientSecret'
-    | 'googleUltraClientVersion';
+    'googleUltraClientId' | 'googleUltraClientSecret' | 'googleUltraClientVersion';
   wsAuth?: boolean;
   forceModelPrefix?: boolean;
   routingStrategy?: string;
@@ -39,3 +37,25 @@ export interface Config {
   oauthExcludedModels?: Record<string, string[]>;
   raw?: Record<string, unknown>;
 }
+
+export type RawConfigSection =
+  | 'debug'
+  | 'proxy-url'
+  | 'request-retry'
+  | 'quota-exceeded'
+  | 'request-log'
+  | 'logging-to-file'
+  | 'logs-max-total-size-mb'
+  | 'ws-auth'
+  | 'force-model-prefix'
+  | 'routing/strategy'
+  | 'api-keys'
+  | 'gemini-api-key'
+  | 'interactions-api-key'
+  | 'codex-api-key'
+  | 'meta-api-key'
+  | 'xai-api-key'
+  | 'claude-api-key'
+  | 'vertex-api-key'
+  | 'openai-compatibility'
+  | 'oauth-excluded-models';

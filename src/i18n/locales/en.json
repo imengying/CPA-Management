@@ -1941,7 +1941,12 @@
     "models_catalog_refresh_failed": "Model catalog update failed",
     "link_docs_desc": "Configuration tutorials and guides",
     "link_webui_repo_desc": "Management Center frontend source code",
-    "link_main_repo_desc": "CLI Proxy API core program source code"
+    "link_main_repo_desc": "CLI Proxy API core program source code",
+    "copy_value": "Copy {{value}}",
+    "models_catalog_sources_link": "Catalog sources",
+    "models_no_matches": "No matching models",
+    "models_search": "Search models or aliases",
+    "other_models": "Other"
   },
   "notification": {
     "region_label": "Notifications",

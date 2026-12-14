@@ -1939,7 +1939,12 @@
     "models_catalog_refresh_failed": "模型目录更新失败",
     "link_docs_desc": "配置指南和使用说明",
     "link_webui_repo_desc": "管理中心前端界面源代码",
-    "link_main_repo_desc": "CLI Proxy API 核心程序源代码"
+    "link_main_repo_desc": "CLI Proxy API 核心程序源代码",
+    "copy_value": "复制 {{value}}",
+    "models_catalog_sources_link": "目录来源",
+    "models_no_matches": "没有匹配的模型",
+    "models_search": "搜索模型或别名",
+    "other_models": "其他"
   },
   "notification": {
     "region_label": "通知",

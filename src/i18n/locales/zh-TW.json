@@ -1967,7 +1967,12 @@
     "models_catalog_refresh_failed": "模型目錄更新失敗",
     "link_docs_desc": "設定指南和使用說明",
     "link_webui_repo_desc": "管理中心前端介面原始碼",
-    "link_main_repo_desc": "CLI Proxy API 核心程式原始碼"
+    "link_main_repo_desc": "CLI Proxy API 核心程式原始碼",
+    "copy_value": "複製 {{value}}",
+    "models_catalog_sources_link": "目錄來源",
+    "models_no_matches": "沒有符合的模型",
+    "models_search": "搜尋模型或別名",
+    "other_models": "其他"
   },
   "notification": {
     "region_label": "通知",

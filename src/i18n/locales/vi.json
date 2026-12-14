@@ -1897,7 +1897,12 @@
     "models_catalog_refresh_failed": "Cập nhật danh mục mô hình thất bại",
     "link_docs_desc": "Hướng dẫn và tutorial cấu hình",
     "link_webui_repo_desc": "Mã nguồn frontend Trung tâm Quản lý",
-    "link_main_repo_desc": "Mã nguồn chương trình lõi CLI Proxy API"
+    "link_main_repo_desc": "Mã nguồn chương trình lõi CLI Proxy API",
+    "copy_value": "Sao chép {{value}}",
+    "models_catalog_sources_link": "Nguồn danh mục",
+    "models_no_matches": "Không có mô hình phù hợp",
+    "models_search": "Tìm mô hình hoặc bí danh",
+    "other_models": "Khác"
   },
   "notification": {
     "request_log_updated": "Đã cập nhật cài đặt ghi log yêu cầu",

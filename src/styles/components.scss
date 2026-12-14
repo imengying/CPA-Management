@@ -630,3 +630,14 @@ textarea {
 .hint {
   color: var(--text-secondary);
 }
+
+.request-log-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-md;
+
+  .status-badge {
+    margin-bottom: 0;
+  }
+}

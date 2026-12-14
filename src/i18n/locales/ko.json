@@ -1941,7 +1941,12 @@
     "models_catalog_refresh_failed": "모델 카탈로그 업데이트 실패",
     "link_docs_desc": "설정 튜토리얼 및 가이드",
     "link_webui_repo_desc": "관리 센터 프런트엔드 소스 코드",
-    "link_main_repo_desc": "CLI Proxy API 핵심 프로그램 소스 코드"
+    "link_main_repo_desc": "CLI Proxy API 핵심 프로그램 소스 코드",
+    "copy_value": "{{value}} 복사",
+    "models_catalog_sources_link": "카탈로그 소스",
+    "models_no_matches": "일치하는 모델이 없습니다",
+    "models_search": "모델 또는 별칭 검색",
+    "other_models": "기타"
   },
   "notification": {
     "trusted_proxies_restart_required": "신뢰할 수 있는 프록시 설정이 저장되었습니다. 적용하려면 백엔드를 재시작하세요.",
