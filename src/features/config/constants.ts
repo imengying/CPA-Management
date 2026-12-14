@@ -238,3 +238,5 @@ export const configPanelDomId = (id: ConfigTabId) => `config-panel-${id}`;
 /** 配置页编辑模式与分区的 localStorage 键。 */
 export const CONFIG_MODE_STORAGE_KEY = 'config-management:tab';
 export const CONFIG_SECTION_STORAGE_KEY = 'config-management:section';
+/** 旧「简单/完整」双模式的持久化键，模式轴已删除；挂载时清理。 */
+export const LEGACY_EDITOR_MODE_STORAGE_KEY = 'config-management:editor-mode';

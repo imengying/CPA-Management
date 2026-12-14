@@ -4,6 +4,7 @@ import { apiKeysApi } from '@/services/api/apiKeys';
 import { authFilesApi } from '@/services/api/authFiles';
 import { oauthApi } from '@/services/api/oauth';
 import { pluginsApi, pluginStoreApi } from '@/services/api/plugins';
+import { configApi } from '@/services/api/config';
 import { configFileApi } from '@/services/api/configFile';
 import { logsApi } from '@/services/api/logs';
 import { versionApi } from '@/services/api/version';
@@ -29,18 +30,26 @@ const mockConfigRead = (response: unknown = snapshot()) => {
 afterEach(() => spies.splice(0).forEach((spy) => spy.mockRestore()));
 
 describe('v8 management API contracts', () => {
-  test('client keys read direct lists from the v8 access config', async () => {
+  test('client keys read direct lists and replace whole lists for update/delete', async () => {
     const get = mock('get', ['first', 'second']);
+    const put = mock('put');
     expect(await apiKeysApi.list()).toEqual(['first', 'second']);
     expect(get).toHaveBeenCalledWith('/config/access/api-keys');
+    await apiKeysApi.update(1, 'updated');
+    expect(put).toHaveBeenLastCalledWith('/config/access/api-keys', ['first', 'updated']);
+    get.mockResolvedValue(['first', 'second']);
+    await apiKeysApi.delete(0);
+    expect(put).toHaveBeenLastCalledWith('/config/access/api-keys', ['second']);
+    await expect(apiKeysApi.update(-1, 'bad')).rejects.toBeInstanceOf(RangeError);
+    expect(put).toHaveBeenCalledTimes(2);
   });
 
   test('read/modify/write operations abort after a connection change, even when switched back', async () => {
     const first = { apiBase: 'https://first.invalid', managementKey: 'fixture' };
     apiClient.setConfig(first);
     const get = mock('get');
-    const raw = mockConfigRead();
     const put = mock('put');
+    const raw = mockConfigRead();
     try {
       const switchConnection = () => {
         apiClient.setConfig({
@@ -58,6 +67,8 @@ describe('v8 management API contracts', () => {
         return snapshot();
       });
       for (const operation of [
+        () => apiKeysApi.update(0, 'new'),
+        () => apiKeysApi.delete(0),
         () => pluginsApi.patchConfig('example', { custom: 'new' }),
         () => authFilesApi.saveOauthExcludedModels('codex', ['blocked']),
         () => authFilesApi.deleteOauthModelAlias('codex'),
@@ -272,11 +283,11 @@ describe('v8 management API contracts', () => {
     }
     const put = mock('put');
     const raw = mockConfigRead({ data: {}, headers: { etag } });
-    await authFilesApi.deleteOauthModelAlias('codex');
+    await authFilesApi.saveOauthModelAlias('codex', [{ name: 'a', alias: 'b' }]);
     expect(raw).toHaveBeenCalledWith('/config');
     expect(put).toHaveBeenCalledWith(
       '/config/oauth/model-alias',
-      {},
+      { codex: [{ name: 'a', alias: 'b' }] },
       conditional
     );
     raw.mockRejectedValue({ status: 404, apiCode: 'not_found' });
@@ -362,12 +373,26 @@ describe('v8 management API contracts', () => {
     });
   });
 
-  test('operational routes and YAML retain business payloads', async () => {
+  test.each([null, '', '*', 'W/"weak"'])(
+    'YAML replacement refuses unsafe validator %j',
+    async (etag) => {
+      const put = mock('put');
+      await expect(configFileApi.saveConfigYaml('port: 3', etag)).rejects.toThrow('ETag');
+      expect(put).not.toHaveBeenCalled();
+    }
+  );
+
+  test('operational routes and YAML retain business payloads, config booleans are unwrapped', async () => {
     const get = mock('get');
     const put = mock('put');
     const post = mock('post');
-    const raw = mock('getRaw', { data: 'config: yaml' });
+    const raw = mock('getRaw', {
+      data: new TextEncoder().encode('config: yaml').buffer,
+      headers: { etag },
+    });
     const form = mock('postForm');
+    await configApi.updateRequestLog(false);
+    expect(put).toHaveBeenLastCalledWith('/config/observability/logs/request-log', false);
     await logsApi.fetchLogs({ limit: 10 });
     expect(get.mock.calls.at(-1)?.[0]).toBe('/observability/logs');
     await logsApi.fetchErrorLogs();
@@ -388,7 +413,15 @@ describe('v8 management API contracts', () => {
     expect(form.mock.calls.at(-1)?.[0]).toBe('/oauth/import?provider=vertex');
     expect(await configFileApi.fetchConfigYaml()).toBe('config: yaml');
     expect(raw.mock.calls.at(-1)?.[0]).toBe('/config.yaml');
-    await configFileApi.saveConfigYaml('config: yaml');
-    expect(put.mock.calls.at(-1)?.slice(0, 2)).toEqual(['/config.yaml', 'config: yaml']);
+    const snapshot = await configFileApi.fetchConfigYamlSnapshot();
+    expect(snapshot).toEqual({ yaml: 'config: yaml', etag, encoding: 'utf-8' });
+    await configFileApi.saveConfigYaml(snapshot.yaml, snapshot.etag);
+    expect(put).toHaveBeenLastCalledWith('/config.yaml', 'config: yaml', {
+      headers: {
+        ...conditional.headers,
+        'Content-Type': 'application/yaml',
+        Accept: 'application/json, text/plain, */*',
+      },
+    });
   });
 });
