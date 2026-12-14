@@ -1691,7 +1691,6 @@
   },
   "quota_management": {
     "title": "Quota Management",
-    "refresh_all_credentials": "Refresh all quotas",
     "sort_label": "Sort",
     "sort_default": "Default",
     "sort_soonest": "Soonest recovery",

@@ -10,12 +10,12 @@ export type QuotaHeaderProps = {
   attentionCount: number;
   refreshing: boolean;
   disableControls: boolean;
-  onRefreshAll: () => void;
+  onRefreshPage: () => void;
 };
 
 /** 额度页头部；入场顺序由页面壳的 useRevealGroup 统一编排。 */
 export function QuotaHeader(props: QuotaHeaderProps) {
-  const { totalCount, loadedCount, attentionCount, refreshing, disableControls, onRefreshAll } =
+  const { totalCount, loadedCount, attentionCount, refreshing, disableControls, onRefreshPage } =
     props;
   const { t } = useTranslation();
   // 批量结果陆续落地时，「已加载」是页面上唯一滚动的数字
@@ -49,12 +49,12 @@ export function QuotaHeader(props: QuotaHeaderProps) {
       <div className={styles.actions} data-reveal>
         <Button
           size="sm"
-          onClick={onRefreshAll}
+          onClick={onRefreshPage}
           disabled={disableControls || refreshing}
           loading={refreshing}
         >
           {!refreshing ? <IconRefreshCw size={14} /> : null}
-          {t('quota_management.refresh_all_credentials')}
+          {t('quota_management.refresh_page_quotas')}
         </Button>
       </div>
     </header>

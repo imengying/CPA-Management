@@ -1647,7 +1647,6 @@
   },
   "quota_management": {
     "title": "Quản lý Quota",
-    "refresh_all_credentials": "Làm mới mọi credential",
     "sort_label": "Sắp xếp",
     "sort_default": "Mặc định",
     "sort_soonest": "Sớm khôi phục nhất",

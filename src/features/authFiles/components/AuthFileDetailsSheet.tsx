@@ -31,6 +31,7 @@ const DERIVED_INFO_KEYS = [
   'runtimeOnly',
   'authIndex',
   'statusMessage',
+  'recovery',
   'modified',
   'projectId',
 ];

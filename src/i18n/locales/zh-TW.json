@@ -1717,7 +1717,6 @@
   },
   "quota_management": {
     "title": "配額管理",
-    "refresh_all_credentials": "重新整理全部配額",
     "sort_label": "排序",
     "sort_default": "預設",
     "sort_soonest": "最快恢復優先",

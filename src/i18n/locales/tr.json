@@ -1691,7 +1691,6 @@
   },
   "quota_management": {
     "title": "Kota Yönetimi",
-    "refresh_all_credentials": "Tüm Kimlik Bilgilerini Yenile",
     "sort_label": "Sırala",
     "sort_default": "Varsayılan",
     "sort_soonest": "En Yakın Toparlanma",

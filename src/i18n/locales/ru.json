@@ -1695,7 +1695,6 @@
   },
   "quota_management": {
     "title": "Управление квотами",
-    "refresh_all_credentials": "Обновить все квоты",
     "sort_label": "Сортировка",
     "sort_default": "По умолчанию",
     "sort_soonest": "Сначала ближайшее восстановление",
