@@ -8,6 +8,7 @@ import { useHeaderRefresh } from '@/hooks/useHeaderRefresh';
 import { formatCompactNumber, formatDateValue, formatPercent } from '@/utils/format';
 import { isRecord } from '@/utils/helpers';
 import type { Config } from '@/types';
+import { compareVersions } from '@/utils/compareVersions';
 import { useDashboardOverview } from './hooks/useDashboardOverview';
 import { Meter } from './components/Meter';
 import { Sparkline } from './components/Sparkline';
@@ -28,32 +29,6 @@ const STATUS_ACCENTS: Record<MeterTone, string> = {
 /** 大数字：六位以内用千分位，再往上压缩，避免撑破排版 */
 const formatHeadline = (value: number): string =>
   value < 100_000 ? value.toLocaleString() : formatCompactNumber(value);
-
-const parseVersionSegments = (version?: string | null) => {
-  if (!version) return null;
-  const cleaned = version.trim().replace(/^v/i, '');
-  if (!cleaned) return null;
-  const parts = cleaned
-    .split(/[^0-9]+/)
-    .filter(Boolean)
-    .map((segment) => Number.parseInt(segment, 10))
-    .filter(Number.isFinite);
-  return parts.length ? parts : null;
-};
-
-const compareVersions = (latest?: string | null, current?: string | null) => {
-  const latestParts = parseVersionSegments(latest);
-  const currentParts = parseVersionSegments(current);
-  if (!latestParts || !currentParts) return null;
-  const length = Math.max(latestParts.length, currentParts.length);
-  for (let index = 0; index < length; index += 1) {
-    const latestPart = latestParts[index] ?? 0;
-    const currentPart = currentParts[index] ?? 0;
-    if (latestPart > currentPart) return 1;
-    if (latestPart < currentPart) return -1;
-  }
-  return 0;
-};
 
 const pickVersionString = (...values: unknown[]): string => {
   for (const value of values) {

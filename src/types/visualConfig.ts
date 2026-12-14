@@ -127,7 +127,7 @@ export type PayloadFilterRule = {
   params: string[];
 };
 
-interface StreamingConfig {
+export interface StreamingConfig {
   keepaliveSeconds: string;
   bootstrapRetries: string;
   nonstreamKeepaliveInterval: string;

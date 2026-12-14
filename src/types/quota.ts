@@ -7,7 +7,7 @@ export type ThemeColors = { bg: string; text: string; border?: string };
 export type TypeColorSet = { light: ThemeColors; dark?: ThemeColors };
 export type ResolvedTheme = 'light' | 'dark';
 export type QuotaProviderType =
-  'antigravity'
+  | 'antigravity'
   | 'claude'
   | 'codex'
   | 'devin'
@@ -19,7 +19,7 @@ export type QuotaProviderType =
   | 'xai';
 
 // API payload types
-interface AntigravityQuotaSummaryBucketPayload {
+export interface AntigravityQuotaSummaryBucketPayload {
   bucketId?: string;
   bucket_id?: string;
   displayName?: string;
@@ -32,7 +32,7 @@ interface AntigravityQuotaSummaryBucketPayload {
   description?: string;
 }
 
-interface AntigravityQuotaSummaryGroupPayload {
+export interface AntigravityQuotaSummaryGroupPayload {
   displayName?: string;
   display_name?: string;
   description?: string;
@@ -64,7 +64,7 @@ export interface CodexRateLimitInfo {
   secondaryWindow?: CodexUsageWindow | null;
 }
 
-interface CodexAdditionalRateLimit {
+export interface CodexAdditionalRateLimit {
   limit_name?: string;
   limitName?: string;
   metered_feature?: string;
@@ -73,7 +73,7 @@ interface CodexAdditionalRateLimit {
   rateLimit?: CodexRateLimitInfo | null;
 }
 
-interface CodexRateLimitResetCredits {
+export interface CodexRateLimitResetCredits {
   available_count?: number | string;
   availableCount?: number | string;
   applicable_available_count?: number | string;

@@ -5,7 +5,7 @@
 
 import type { GeminiKeyConfig, ProviderKeyConfig, OpenAIProviderConfig } from './provider';
 
-interface QuotaExceededConfig {
+export interface QuotaExceededConfig {
   antigravityCredits?: boolean;
 }
 
