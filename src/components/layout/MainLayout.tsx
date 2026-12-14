@@ -17,6 +17,11 @@ import { NavLink, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
 import { PageTransition } from '@/components/common/PageTransition';
+import {
+  collectPluginProviderLogos,
+  EMPTY_PROVIDER_LOGOS,
+  PluginProviderLogos,
+} from '@/features/plugins/providerLogos';
 import { MainRoutes } from '@/router/MainRoutes';
 import { pluginsApi } from '@/services/api';
 import {
@@ -263,7 +268,12 @@ export function MainLayout() {
   } | null>(null);
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
-  const [pluginResources, setPluginResources] = useState<PluginResourceEntry[]>([]);
+  const [pluginData, setPluginData] = useState<{
+    apiBase: string;
+    resources: PluginResourceEntry[];
+    logos: ReadonlyMap<string, string>;
+  } | null>(null);
+  const pluginRequestRef = useRef(0);
   const [expandedPluginResourceIDs, setExpandedPluginResourceIDs] = useState<Set<string>>(
     () => new Set()
   );
@@ -277,6 +287,11 @@ export function MainLayout() {
 
   const isLogsPage = location.pathname.startsWith('/logs');
   const pluginUiEnabled = isPluginUiEnabled(supportsPlugin, config);
+  const currentPluginData =
+    connectionStatus === 'connected' && pluginUiEnabled && pluginData?.apiBase === apiBase
+      ? pluginData
+      : null;
+  const pluginResources = currentPluginData?.resources ?? [];
   const isPluginResourcePage = pluginUiEnabled && location.pathname.startsWith('/plugin-pages');
   const showSidebarLabels = !sidebarCollapsed || sidebarOpen;
 
@@ -410,18 +425,24 @@ export function MainLayout() {
   }, [fetchConfig]);
 
   const loadPluginResources = useCallback(async () => {
+    const requestID = ++pluginRequestRef.current;
     if (connectionStatus !== 'connected' || !pluginUiEnabled) {
-      setPluginResources([]);
+      setPluginData(null);
       return;
     }
 
     try {
       const plugins = await pluginsApi.list();
-      setPluginResources(collectPluginResourceEntries(plugins.plugins));
+      if (requestID !== pluginRequestRef.current) return;
+      setPluginData({
+        apiBase,
+        resources: collectPluginResourceEntries(plugins.plugins),
+        logos: collectPluginProviderLogos(plugins.plugins, apiBase),
+      });
     } catch {
-      setPluginResources([]);
+      if (requestID === pluginRequestRef.current) setPluginData(null);
     }
-  }, [connectionStatus, pluginUiEnabled]);
+  }, [apiBase, connectionStatus, pluginUiEnabled]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -431,6 +452,7 @@ export function MainLayout() {
     window.addEventListener(PLUGIN_RESOURCES_REFRESH_EVENT, loadPluginResources);
 
     return () => {
+      pluginRequestRef.current += 1;
       window.clearTimeout(timer);
       window.removeEventListener(PLUGIN_RESOURCES_REFRESH_EVENT, loadPluginResources);
     };
@@ -1079,12 +1101,14 @@ export function MainLayout() {
               isPluginResourcePage ? ' main-content-plugin-resource' : ''
             }`}
           >
-            <PageTransition
-              render={(location) => <MainRoutes location={location} />}
-              getRouteOrder={getRouteOrder}
-              getTransitionVariant={getTransitionVariant}
-              scrollContainerRef={contentRef}
-            />
+            <PluginProviderLogos.Provider value={currentPluginData?.logos ?? EMPTY_PROVIDER_LOGOS}>
+              <PageTransition
+                render={(location) => <MainRoutes location={location} />}
+                getRouteOrder={getRouteOrder}
+                getTransitionVariant={getTransitionVariant}
+                scrollContainerRef={contentRef}
+              />
+            </PluginProviderLogos.Provider>
           </main>
         </div>
       </div>
