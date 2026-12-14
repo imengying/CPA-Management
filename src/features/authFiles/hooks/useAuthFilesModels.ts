@@ -5,15 +5,18 @@ import { useNotificationStore } from '@/stores';
 import type { AuthFileItem } from '@/types';
 import type { AuthFileModelItem } from '@/features/authFiles/constants';
 
+type ModelsError = 'unsupported' | null;
+
 export type UseAuthFilesModelsResult = {
   modelsModalOpen: boolean;
   modelsLoading: boolean;
   modelsList: AuthFileModelItem[];
   modelsFileName: string;
   modelsFileType: string;
-  modelsError: string | null;
+  modelsError: ModelsError;
   showModels: (item: AuthFileItem) => Promise<void>;
   closeModelsModal: () => void;
+  /** 文件集变更后失效缓存；不传 names 则全部清空。 */
   invalidateModels: (names?: string[]) => void;
 };
 
@@ -26,7 +29,7 @@ export function useAuthFilesModels(): UseAuthFilesModelsResult {
   const [modelsList, setModelsList] = useState<AuthFileModelItem[]>([]);
   const [modelsFileName, setModelsFileName] = useState('');
   const [modelsFileType, setModelsFileType] = useState('');
-  const [modelsError, setModelsError] = useState<string | null>(null);
+  const [modelsError, setModelsError] = useState<ModelsError>(null);
   const modelsCacheRef = useRef<Map<string, AuthFileModelItem[]>>(new Map());
   const modelsCacheVersionRef = useRef(0);
   const modelsConnectionRef = useRef(apiClient.getConnectionRevision());
@@ -92,9 +95,12 @@ export function useAuthFilesModels(): UseAuthFilesModelsResult {
         }
       } catch (err) {
         if (!isRequestCurrent() || !isCacheCurrent()) return;
-        const errorMessage = err instanceof Error ? err.message : t('common.unknown_error');
-        setModelsError(errorMessage);
-        showNotification(`${t('notification.load_failed')}: ${errorMessage}`, 'error');
+        if (typeof err === 'object' && err !== null && 'status' in err && err.status === 404) {
+          setModelsError('unsupported');
+        } else {
+          const errorMessage = err instanceof Error ? err.message : '';
+          showNotification(`${t('notification.load_failed')}: ${errorMessage}`, 'error');
+        }
       } finally {
         if (isRequestCurrent()) setModelsLoading(false);
       }

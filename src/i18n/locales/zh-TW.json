@@ -445,7 +445,8 @@
     "sync_catalog_failed": "同步模型目錄失敗",
     "weight_strategy_note": "需開啟<settingsLink>加權輪詢</settingsLink>才會生效。",
     "headers_hint": "以 JSON 物件格式輸入自訂 HTTP 請求標頭，例如：{\"X-My-Header\": \"value\"}",
-    "note_hint": "選填，用於標記憑證用途或歸屬；留空則不寫入。"
+    "note_hint": "選填，用於標記憑證用途或歸屬；留空則不寫入。",
+    "batch_delete_result": "已刪除：{{success}}，未刪除：{{failed}}。"
   },
   "antigravity_subscription": {
     "subscription_label": "訂閱",
@@ -604,7 +605,11 @@
     "credit_overage_error_unsupported": "目前無法在此修改設定，請到 ChatGPT 設定中查看或修改。",
     "credit_overage_error_rate_limited": "請求過於頻繁，請稍後再試。",
     "credit_overage_error_failed": "無法更新此設定，請稍後再試。",
-    "credit_overage_error_unavailable": "此憑證目前無法修改該設定，請重新整理憑證資訊後再試。"
+    "credit_overage_error_unavailable": "此憑證目前無法修改該設定，請重新整理憑證資訊後再試。",
+    "reset_credit_select": "選擇重設券",
+    "reset_credit_hint": "將消耗所選重設券來重置「{{name}}」的 Codex 配額。到期時間為本地時間。",
+    "reset_credit_unavailable": "重設券已無法使用，請重新整理配額後再選擇。",
+    "reset_refresh_failed": "配額已重置，但無法讀取最新點數。請重新整理配額，不要再次兌換。"
   },
   "devin_quota": {
     "daily": "日限額",
@@ -2498,5 +2503,13 @@
     "remove_pattern": "刪除第 {{row}} 列正規規則",
     "move_up": "上移第 {{row}} 列正規規則",
     "move_down": "下移第 {{row}} 列正規規則"
+  },
+  "recovery": {
+    "sign_in": "重新登入",
+    "sign_in_required": "需要重新登入",
+    "expired_sign_in_required": "已過期，需要重新登入",
+    "wrongCallback": "請貼上本次登入的回呼網址。",
+    "sign_in_hint": "請在這裡登入同一個帳號。在其他機器或用戶端登入不會更新此代理上的憑證。",
+    "signed_in": "已重新登入"
   }
 }

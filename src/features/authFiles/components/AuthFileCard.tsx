@@ -41,6 +41,8 @@ import {
 } from '@/features/authFiles/constants';
 import { deriveAuthFileIdentity } from '@/features/authFiles/identity';
 import { AuthFileQuotaContent } from '@/features/authFiles/components/AuthFileQuotaContent';
+import { InfoTip } from '@/components/ui/Tooltip';
+import { needsRecoverySignIn, recoverySignInLabel } from '../recoveryValue';
 import { resolveAuthFileQuotaType } from '@/features/authFiles/logic';
 import type { AuthFileStatusBarData } from '@/features/authFiles/hooks/useAuthFilesStatusBarCache';
 import { useAuthFileQuotaControls } from '@/features/authFiles/hooks/useAuthFileQuotaControls';
@@ -60,6 +62,7 @@ export type AuthFileCardProps = {
   quotaFilterType: AuthFileQuotaFilter;
   statusBarCache: Map<string, AuthFileStatusBarData>;
   entranceDelayMs?: number | null;
+  onRecovery?: (file: AuthFileItem) => void;
   onShowModels: (file: AuthFileItem) => void;
   onDownload: (name: string) => void;
   onManualRefresh: (file: AuthFileItem) => void;
@@ -119,6 +122,11 @@ export function AuthFileCard(props: AuthFileCardProps) {
     statusBarDataFromRecentRequests(recentBuckets);
   const statusMessage = getAuthFileStatusMessage(file);
   const hasStatusWarning = hasAuthFileStatusWarning(file);
+  // Only the backend's sign-in verdict earns a prompt. Its technical reason (the status
+  // message) moves into the prompt's tip instead of a second warning above it.
+  const needsSignIn = needsRecoverySignIn(file.recovery);
+  const signInLabel = needsSignIn ? recoverySignInLabel(t, file.recovery) : '';
+  const showStatusWarning = Boolean(statusMessage && hasStatusWarning && !needsSignIn);
   const priorityValue = parsePriorityValue(file.priority);
   const weightValue = parsePriorityValue(file.weight);
   const noteValue = typeof file.note === 'string' ? file.note.trim() : '';
@@ -227,10 +235,29 @@ export function AuthFileCard(props: AuthFileCardProps) {
         </p>
       )}
 
-      {statusMessage && hasStatusWarning && (
+      {showStatusWarning && (
         <div className={styles.warning} title={statusMessage}>
           <IconInfo className={styles.warningIcon} size={14} />
           <span>{statusMessage}</span>
+        </div>
+      )}
+
+      {needsSignIn && (
+        <div className={styles.signIn}>
+          <span className={styles.signInStatus}>
+            <span className={styles.signInDot} aria-hidden="true" />
+            {signInLabel}
+          </span>
+          {statusMessage && <InfoTip content={statusMessage} label={signInLabel} />}
+          <button
+            type="button"
+            className={styles.signInAction}
+            disabled={disableControls || !props.onRecovery}
+            onClick={() => props.onRecovery?.(file)}
+            aria-haspopup="dialog"
+          >
+            {t('recovery.sign_in')}
+          </button>
         </div>
       )}
 

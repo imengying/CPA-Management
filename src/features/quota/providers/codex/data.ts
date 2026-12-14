@@ -27,6 +27,7 @@ import {
   normalizePlanType,
   normalizeStringValue,
   normalizeCodexResetCreditsPayload,
+  selectableResetCredits,
   parseCodexUsagePayload,
   parseOffsetSecondsToMs,
   periodHoursFromSeconds,
@@ -483,8 +484,12 @@ const createCodexRedeemRequestId = (): string => {
 
 const consumeCodexRateLimitResetCredit = async (
   file: AuthFileItem,
-  t: TFunction
+  t: TFunction,
+  creditId: string
 ): Promise<string> => {
+  if (typeof creditId !== 'string' || !creditId.trim()) {
+    throw new Error(t('codex_quota.reset_not_confirmed'));
+  }
   const rawAuthIndex = file['auth_index'] ?? file.authIndex;
   const authIndex = normalizeAuthIndex(rawAuthIndex);
   if (!authIndex) {
@@ -499,6 +504,7 @@ const consumeCodexRateLimitResetCredit = async (
     url: CODEX_RATE_LIMIT_RESET_CREDITS_CONSUME_URL,
     header: requestHeader,
     data: JSON.stringify({
+      credit_id: creditId.trim(),
       redeem_request_id: createCodexRedeemRequestId(),
     }),
   });
@@ -514,9 +520,13 @@ const consumeCodexRateLimitResetCredit = async (
   return authIndex;
 };
 
-const resetCodexQuota = async (file: AuthFileItem, t: TFunction): Promise<CodexQuotaData> => {
+const resetCodexQuota = async (
+  file: AuthFileItem,
+  t: TFunction,
+  creditId: string
+): Promise<CodexQuotaState> => {
   const assertConnection = guardConfigConnection();
-  const authIndex = await consumeCodexRateLimitResetCredit(file, t);
+  const authIndex = await consumeCodexRateLimitResetCredit(file, t, creditId);
   try {
     // 兑换成功后才清冷却；绝不能把另一个连接的冷却清掉。
     assertConnection();
@@ -527,9 +537,15 @@ const resetCodexQuota = async (file: AuthFileItem, t: TFunction): Promise<CodexQ
     }
   } catch {
     // 兑换已经发生：引导用户去既有的「清除冷却」动作，而不是再消耗一次重置。
-    throw new Error(t('codex_quota.reset_cooldown_failed'));
+    return CODEX_CONFIG.buildErrorState(t('codex_quota.reset_cooldown_failed'));
   }
-  return fetchCodexQuota(file, t);
+  try {
+    const data = await fetchCodexQuota(file, t);
+    if (!data.rateLimitResetCreditsError) return CODEX_CONFIG.buildSuccessState(data);
+  } catch {
+    // 重置券已消耗；只应重试读取。
+  }
+  return CODEX_CONFIG.buildErrorState(t('codex_quota.reset_refresh_failed'));
 };
 
 export const CODEX_CONFIG: QuotaProviderData<CodexQuotaState, CodexQuotaData> = {
@@ -538,7 +554,9 @@ export const CODEX_CONFIG: QuotaProviderData<CodexQuotaState, CodexQuotaData> = 
   filterFn: (file) => isCodexFile(file) && !isDisabledAuthFile(file),
   fetchQuota: fetchCodexQuota,
   resetQuota: resetCodexQuota,
-  canResetQuota: (quota) => (quota.rateLimitResetCreditsAvailableCount ?? 0) > 0,
+  canResetQuota: (quota) =>
+    (quota.rateLimitResetCreditsAvailableCount ?? 0) > 0 &&
+    selectableResetCredits(quota.rateLimitResetCredits ?? []).length > 0,
   storeSelector: (state) => state.codexQuota,
   storeSetter: 'setCodexQuota',
   buildLoadingState: () => ({

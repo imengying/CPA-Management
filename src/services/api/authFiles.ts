@@ -2,6 +2,7 @@
  * Auth files and OAuth excluded-model API
  */
 
+import { normalizeCredentialRecovery } from './credentialRecovery';
 import { apiClient } from './client';
 import { getConfigValue, guardConfigConnection } from './configValue';
 import { isRecord } from '@/utils/helpers';
@@ -119,17 +120,28 @@ const normalizeBatchUploadResponse = (
   payload: AuthFileBatchUploadResponse | undefined,
   requestedNames: string[]
 ): AuthFileBatchUploadResult => {
+  // The v8 single-file handler acknowledges success without a file list.
+  if (
+    requestedNames.length === 1 &&
+    payload?.status === 'ok' &&
+    payload.uploaded === undefined &&
+    payload.files === undefined &&
+    payload.failed === undefined
+  ) {
+    return { status: 'ok', uploaded: 1, files: requestedNames, failed: [] };
+  }
   const failed = normalizeBatchFailures(payload?.failed);
-  const filesFromPayload = normalizeBatchFileNames(payload?.files);
-  // Backend single-file success path returns only {status:"ok"} (auth_files.go:680).
-  // Derive count + names from the request when no failures and counts are absent.
-  const inferFromRequest = payload?.uploaded === undefined && failed.length === 0;
-  return {
-    status: payload?.status ?? (failed.length > 0 ? 'partial' : 'ok'),
-    uploaded: payload?.uploaded ?? (inferFromRequest ? requestedNames.length : 0),
-    files: filesFromPayload.length ? filesFromPayload : inferFromRequest ? [...requestedNames] : [],
-    failed,
-  };
+  if (
+    !payload ||
+    payload.status !== (failed.length ? 'partial' : 'ok') ||
+    !Array.isArray(payload.files) ||
+    !payload.files.every((name) => typeof name === 'string') ||
+    payload.uploaded !== payload.files.length ||
+    payload.uploaded + failed.length !== requestedNames.length
+  ) {
+    throw new TypeError('Invalid credential upload receipt');
+  }
+  return { status: payload.status, uploaded: payload.uploaded, files: payload.files, failed };
 };
 
 const normalizeBatchDeleteResponse = (
@@ -138,12 +150,27 @@ const normalizeBatchDeleteResponse = (
 ): AuthFileBatchDeleteResult => {
   const failed = normalizeBatchFailures(payload?.failed);
   const filesFromPayload = normalizeBatchFileNames(payload?.files);
-  // Backend single-name delete returns only {status:"ok"} (auth_files.go:794).
-  const inferFromRequest = payload?.deleted === undefined && failed.length === 0;
+  // Only the single-name endpoint confirms success without returning names or a count.
+  const singleOk =
+    requestedNames.length === 1 &&
+    payload?.status === 'ok' &&
+    payload.deleted === undefined &&
+    payload.files === undefined &&
+    failed.length === 0;
+  const requested = new Set(requestedNames);
+  const failedNames = new Set(failed.map((item) => item.name));
+  const confirmed = filesFromPayload.filter(
+    (name) => requested.has(name) && !failedNames.has(name)
+  );
+  const files = singleOk
+    ? [...requestedNames]
+    : payload?.deleted === filesFromPayload.length
+      ? confirmed
+      : [];
   return {
     status: payload?.status ?? (failed.length > 0 ? 'partial' : 'ok'),
-    deleted: payload?.deleted ?? (inferFromRequest ? requestedNames.length : 0),
-    files: filesFromPayload.length ? filesFromPayload : inferFromRequest ? [...requestedNames] : [],
+    deleted: files.length,
+    files,
     failed,
   };
 };
@@ -175,16 +202,6 @@ const readDateField = (entry: AuthFileEntry): number => {
   }
 
   return 0;
-};
-
-const readBooleanField = (value: unknown): boolean | undefined => {
-  if (typeof value === 'boolean') return value;
-  if (typeof value === 'string') {
-    const normalized = value.trim().toLowerCase();
-    if (normalized === 'true' || normalized === '1') return true;
-    if (normalized === 'false' || normalized === '0') return false;
-  }
-  return undefined;
 };
 
 const isRuntimeOnlyEntry = (entry: AuthFileEntry): boolean => entry['runtime_only'] === true;
@@ -256,8 +273,18 @@ const readIntegerField = (value: unknown): number | undefined => {
 const readRuntimeOnlyField = (entry: AuthFileEntry): boolean => {
   const raw = entry['runtime_only'] ?? entry.runtimeOnly;
   if (typeof raw === 'boolean') return raw;
-  if (typeof raw !== 'string') return false;
-  return raw.trim().toLowerCase() === 'true';
+  if (typeof raw === 'string') return raw.trim().toLowerCase() === 'true';
+  return false;
+};
+
+const readBooleanField = (value: unknown): boolean | undefined => {
+  if (typeof value === 'boolean') return value;
+  if (typeof value === 'string') {
+    const normalized = value.trim().toLowerCase();
+    if (normalized === 'true' || normalized === '1') return true;
+    if (normalized === 'false' || normalized === '0') return false;
+  }
+  return undefined;
 };
 
 /**
@@ -275,31 +302,41 @@ const normalizeAuthFileEntry = (
   const statusMessage = readTextField(entry, 'status_message') || declaredStatusMessage;
   const note = readTextField(entry, 'note');
   const email = readTextField(entry, 'email');
-  // account/account_type are intentionally excluded: API-key credentials may expose the key there.
+  // Never normalize account/account_type: API-key credentials expose secrets there.
   const projectId = readTextField(entry, 'project_id');
   const modified = readDateField(entry);
+  const priority = readIntegerField(entry['priority']);
+  const weight = readIntegerField(entry['weight']);
+  const supportsQuota = readBooleanField(entry['supports_quota'] ?? entry.supportsQuota);
+  const quotaProvider =
+    readTextField(entry, 'quota_provider') || readTextField(entry, 'quotaProvider');
+  const quotaPluginId =
+    readTextField(entry, 'quota_plugin_id') || readTextField(entry, 'quotaPluginId');
 
   return {
     ...entry,
+    recovery: normalizeCredentialRecovery(entry),
     siwcBindSupported: entry.siwc_bind_supported === true,
     useSiwc: entry.use_siwc === true,
     siwcBound: entry.siwc_bound === true,
+    siwcStatus:
+      entry.siwc_status === 'off' || entry.siwc_status === 'valid' || entry.siwc_status === 'invalid'
+        ? entry.siwc_status
+        : undefined,
     siwcExpiresAt: readTextField(entry, 'siwc_expires_at') || undefined,
     cooldownSnapshot: normalizeAuthFileCooldowns(entry.cooldowns, observedAt, receivedAtMs),
-    supportsQuota: readBooleanField(entry.supports_quota ?? entry.supportsQuota),
-    quotaProvider:
-      readTextField(entry, 'quota_provider') || readTextField(entry, 'quotaProvider') || undefined,
-    quotaPluginId:
-      readTextField(entry, 'quota_plugin_id') || readTextField(entry, 'quotaPluginId') || undefined,
     runtimeOnly: readRuntimeOnlyField(entry),
     authIndex: normalizeRecentRequestAuthIndex(entry['auth_index'] ?? entry.authIndex),
+    ...(supportsQuota !== undefined ? { supportsQuota } : {}),
+    ...(quotaProvider ? { quotaProvider } : {}),
+    quotaPluginId: quotaPluginId || undefined,
     recentRequests: normalizeRecentRequestBuckets(entry.recent_requests ?? entry.recentRequests),
     successCount: normalizeUsageTotal(entry.success),
     failureCount: normalizeUsageTotal(entry.failed),
     ...(statusMessage ? { statusMessage } : {}),
     ...(modified > 0 ? { modified } : {}),
-    priority: readIntegerField(entry['priority']),
-    weight: readIntegerField(entry['weight']),
+    priority,
+    weight,
     ...(note ? { note } : {}),
     ...(email ? { email } : {}),
     ...(projectId ? { projectId } : {}),
@@ -310,19 +347,20 @@ export const normalizeAuthFilesResponse = (
   payload: AuthFilesResponse,
   receivedAtMs = Date.now()
 ): AuthFilesResponse => {
-  const observedAt = normalizeCooldownTimestamp(payload?.observed_at);
-  const files = Array.isArray(payload?.files) ? payload.files : [];
+  if (!Array.isArray(payload?.files)) throw new TypeError('Invalid credential list response');
+  const observedAt = normalizeCooldownTimestamp(payload.observed_at);
+  const files = payload.files;
   const grouped = new Map<string, AuthFileEntry[]>();
 
   files.forEach((entry) => {
-    const name = readTextField(entry, 'name');
-    const key = name
-      ? getQuotaCacheKey({
-          ...entry,
-          name,
-          authIndex: normalizeRecentRequestAuthIndex(entry['auth_index'] ?? entry.authIndex),
-        })
-      : JSON.stringify(entry);
+    if (!isRecord(entry) || typeof entry.name !== 'string' || !entry.name.trim()) {
+      throw new TypeError('Invalid credential list entry');
+    }
+    const key = getQuotaCacheKey({
+      ...entry,
+      name: entry.name.trim(),
+      authIndex: normalizeRecentRequestAuthIndex(entry['auth_index'] ?? entry.authIndex),
+    });
     const bucket = grouped.get(key);
     if (bucket) {
       bucket.push(entry);
@@ -415,6 +453,9 @@ export const normalizeOauthModelAlias = (
         const forceMappingValue = entry['force-mapping'] ?? entry.forceMapping;
         const normalizedEntry: OAuthModelAliasEntry = { name, alias };
         if (fork) normalizedEntry.fork = true;
+        const displayName = entry['display-name'] ?? entry.displayName;
+        if (typeof displayName === 'string') normalizedEntry.displayName = displayName;
+        if (typeof entry.openapi === 'boolean') normalizedEntry.openapi = entry.openapi;
         if (typeof forceMappingValue === 'boolean') {
           normalizedEntry.forceMapping = forceMappingValue;
         }
@@ -446,6 +487,8 @@ export const serializeOauthModelAliases = (
       alias: entry.alias,
     };
     if (entry.fork) payload.fork = true;
+    if (entry.displayName !== undefined) payload['display-name'] = entry.displayName;
+    if (entry.openapi !== undefined) payload.openapi = entry.openapi;
     if (typeof entry.forceMapping === 'boolean') {
       payload['force-mapping'] = entry.forceMapping;
     }
@@ -478,13 +521,27 @@ function queueOauthMapWrite(path: string, write: () => Promise<void>): Promise<v
   return pending;
 }
 
-async function updateOauthProviderMap(path: string, provider: string, value?: unknown) {
+async function updateOauthProviderMap(
+  field: 'model-alias' | 'excluded-models',
+  provider: string,
+  value?: unknown
+) {
+  const path = `/config/oauth/${field}`;
   const key = normalizeOAuthProviderKey(provider);
   if (!key) throw new Error('Invalid OAuth provider');
   return queueOauthMapWrite(path, async () => {
     const assertConnection = guardConfigConnection();
-    const current = await getConfigValue<unknown>(path, {});
+    // A missing subpath returns 404 without an ETag. Read both the map and the
+    // version from the same root snapshot, including when creating the first entry.
+    const client = apiClient.captureConnection();
+    const { data, headers } = await client.getRaw('/config');
     assertConnection();
+    const etag: unknown = headers.etag;
+    if (typeof etag !== 'string' || !etag.trim()) throw new Error('Missing config ETag');
+    if (!isRecord(data) || (data.oauth != null && !isRecord(data.oauth))) {
+      throw new Error('Invalid OAuth configuration');
+    }
+    const current: unknown = data.oauth?.[field];
     if (current != null && !isRecord(current)) throw new Error('Invalid OAuth configuration map');
     // v8 reads preserve YAML key spelling. The UI groups normalized providers, so
     // remove every spelling of this provider, preserving unrelated entries verbatim.
@@ -499,7 +556,8 @@ async function updateOauthProviderMap(path: string, provider: string, value?: un
         writable: true,
       });
     }
-    await apiClient.put(path, next);
+    await client.put(path, next, { headers: { 'If-Match': etag } });
+    assertConnection();
   });
 }
 
@@ -606,8 +664,6 @@ export const authFilesApi = {
 
   deleteFile: (name: string) => authFilesApi.deleteFiles([name]),
 
-  deleteAll: () => apiClient.delete('/credentials', { params: { all: true } }),
-
   download: async (name: string): Promise<Blob> => {
     const response = await apiClient.getRaw(
       `/credentials/download?name=${encodeURIComponent(name)}`,
@@ -630,12 +686,17 @@ export const authFilesApi = {
   },
 
   saveOauthExcludedModels: (provider: string, models: string[]) =>
-    updateOauthProviderMap(OAUTH_EXCLUDED_MODELS_ENDPOINT, provider, models),
+    updateOauthProviderMap('excluded-models', provider, models),
 
   deleteOauthExcludedEntry: (provider: string) =>
-    updateOauthProviderMap(OAUTH_EXCLUDED_MODELS_ENDPOINT, provider),
+    updateOauthProviderMap('excluded-models', provider),
 
-  // OAuth 模型别名
+  replaceOauthExcludedModels: (map: Record<string, string[]>) =>
+    queueOauthMapWrite(OAUTH_EXCLUDED_MODELS_ENDPOINT, async () => {
+      await apiClient.put(OAUTH_EXCLUDED_MODELS_ENDPOINT, normalizeOauthExcludedModels(map));
+    }),
+
+  // OAuth model aliases
   async getOauthModelAlias(): Promise<Record<string, OAuthModelAliasEntry[]>> {
     const data = await getConfigValue(OAUTH_MODEL_ALIAS_ENDPOINT, {});
     return normalizeOauthModelAlias(data);
@@ -646,14 +707,14 @@ export const authFilesApi = {
     const normalizedAliases =
       normalizeOauthModelAlias({ [normalizedChannel]: aliases })[normalizedChannel] ?? [];
     await updateOauthProviderMap(
-      OAUTH_MODEL_ALIAS_ENDPOINT,
+      'model-alias',
       normalizedChannel,
       serializeOauthModelAliases(normalizedAliases)
     );
   },
 
   deleteOauthModelAlias: (channel: string) =>
-    updateOauthProviderMap(OAUTH_MODEL_ALIAS_ENDPOINT, channel),
+    updateOauthProviderMap('model-alias', channel),
 
   // Get models supported by the credential
   async getModelsForAuthFile(
@@ -662,7 +723,7 @@ export const authFilesApi = {
     const data = await apiClient.get<Record<string, unknown>>(
       `/credentials/models?name=${encodeURIComponent(name)}`
     );
-    const models = data.models;
+    const models = data.models ?? data['models'];
     return Array.isArray(models)
       ? (models as { id: string; display_name?: string; type?: string; owned_by?: string }[])
       : [];
@@ -677,7 +738,7 @@ export const authFilesApi = {
     const data = await apiClient.get<Record<string, unknown>>(
       `/routing/model-definitions/${encodeURIComponent(normalizedChannel)}`
     );
-    const models = data.models;
+    const models = data.models ?? data['models'];
     return Array.isArray(models)
       ? (models as { id: string; display_name?: string; type?: string; owned_by?: string }[])
       : [];

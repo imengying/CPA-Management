@@ -4,8 +4,9 @@ import {
   buildTabCounts,
   canRefreshQuotaAfterList,
   classifyQuotaFiles,
-  filterEntriesBySearch,
   filterEntriesByTab,
+  filterEntriesBySearch,
+  isQuotaRefreshDisabled,
   paginate,
   resolveQuotaProviderType,
   sortQuotaEntries,
@@ -40,6 +41,7 @@ describe('refresh-all list handoff', () => {
 describe('resolveQuotaProviderType', () => {
   test('maps provider aliases and rejects unsupported or disabled files', () => {
     expect(resolveQuotaProviderType(file('a', 'grok'))).toBe('xai');
+    expect(resolveQuotaProviderType(file('a', 'copilot'))).toBe('copilot');
     expect(resolveQuotaProviderType(file('a', 'antigravity'))).toBe('antigravity');
     expect(resolveQuotaProviderType(file('a', 'gemini'))).toBeNull();
     expect(resolveQuotaProviderType(file('a', 'claude', { disabled: true }))).toBeNull();
@@ -78,7 +80,9 @@ describe('buildTabCounts', () => {
       xai: 1,
       kimi: 1,
       devin: 0,
+      'google-ultra': 0,
       meta: 0,
+      copilot: 0,
       plugin: 0,
     });
   });
@@ -122,7 +126,6 @@ describe('filterEntriesBySearch', () => {
     expect(filterEntriesBySearch(entries, '')).toBe(entries);
     expect(filterEntriesBySearch(entries, '   ')).toBe(entries);
     expect(filterEntriesBySearch(entries, 'missing')).toEqual([]);
-    // account 里可能是 API key，不能作为匹配面（否则可被试探命中）。
     expect(filterEntriesBySearch(entries, 'secret-api-key')).toEqual([]);
   });
 
@@ -149,6 +152,13 @@ describe('filterEntriesBySearch', () => {
     expect(paginate(filterEntriesBySearch(all, 'missing'), 1, QUOTA_PAGE_SIZE).pageItems).toEqual(
       []
     );
+  });
+});
+
+describe('isQuotaRefreshDisabled', () => {
+  test('blocks a single-card refresh while the same quota is resetting', () => {
+    expect(isQuotaRefreshDisabled(true, false, true)).toBe(true);
+    expect(isQuotaRefreshDisabled(true, false, false)).toBe(false);
   });
 });
 
@@ -181,37 +191,74 @@ describe('paginate', () => {
 
 describe('sortQuotaEntries', () => {
   const entries = classifyQuotaFiles(FILES);
-  const names = (items: QuotaFileEntry[]) => items.map((entry) => entry.file.name);
+  const byName = (list: QuotaFileEntry[]) => list.map((entry) => entry.file.name);
+
+  /** Recovery instants keyed by file name; anything absent resolves to null. */
   const resolver = (instants: Record<string, number>) => (entry: QuotaFileEntry) =>
     instants[entry.file.name] ?? null;
 
-  test('preserves default order without mutating the input', () => {
+  test('default mode preserves order but returns a new array', () => {
     const sorted = sortQuotaEntries(entries, 'default', () => 1);
-    expect(names(sorted)).toEqual(names(entries));
+    expect(byName(sorted)).toEqual(byName(entries));
     expect(sorted).not.toBe(entries);
   });
 
-  test('orders loaded credentials by recovery time and sinks unresolved entries', () => {
+  test('orders loaded credentials by how soon they recover, across providers', () => {
+    const sorted = sortQuotaEntries(
+      entries,
+      'soonest',
+      resolver({
+        'codex-a.json': 300,
+        'claude-a.json': 100,
+        'kimi-a.json': 200,
+        'codex-b.json': 400,
+        'grok-a.json': 50,
+      })
+    );
+    expect(byName(sorted)).toEqual([
+      'grok-a.json',
+      'claude-a.json',
+      'kimi-a.json',
+      'codex-a.json',
+      'codex-b.json',
+    ]);
+  });
+
+  test('sinks credentials with no instant, keeping their provider-grouped order', () => {
+    // Loading is click-to-fetch, so an unloaded tail is the normal case.
     const sorted = sortQuotaEntries(
       entries,
       'soonest',
       resolver({ 'codex-b.json': 200, 'kimi-a.json': 100 })
     );
-    expect(names(sorted)).toEqual([
+    expect(byName(sorted)).toEqual([
       'kimi-a.json',
       'codex-b.json',
+      // unresolved tail, in the order classifyQuotaFiles produced
       'claude-a.json',
       'codex-a.json',
       'grok-a.json',
     ]);
   });
 
-  test('keeps equal or unresolved entries stable and sorts before pagination', () => {
-    expect(names(sortQuotaEntries(entries, 'soonest', () => null))).toEqual(names(entries));
-    expect(names(sortQuotaEntries(entries, 'soonest', () => 500))).toEqual(names(entries));
+  test('leaves the order untouched when nothing has loaded', () => {
+    expect(byName(sortQuotaEntries(entries, 'soonest', () => null))).toEqual(byName(entries));
+  });
 
-    const last = entries.at(-1)?.file.name;
-    if (!last) throw new Error('expected fixture entries');
+  test('breaks ties on the original position, so equal instants stay stable', () => {
+    const sorted = sortQuotaEntries(entries, 'soonest', () => 500);
+    expect(byName(sorted)).toEqual(byName(entries));
+  });
+
+  test('does not mutate the input', () => {
+    const input = [...entries];
+    sortQuotaEntries(input, 'soonest', resolver({ 'codex-b.json': 1 }));
+    expect(input).toEqual(entries);
+  });
+
+  test('sorts before paginating, so the globally soonest lands on page one', () => {
+    // Last in the default order, first to recover.
+    const last = entries[entries.length - 1].file.name;
     const sorted = sortQuotaEntries(entries, 'soonest', resolver({ [last]: 1 }));
     expect(paginate(sorted, 1, 2).pageItems[0].file.name).toBe(last);
   });

@@ -7,7 +7,16 @@ export type ThemeColors = { bg: string; text: string; border?: string };
 export type TypeColorSet = { light: ThemeColors; dark?: ThemeColors };
 export type ResolvedTheme = 'light' | 'dark';
 export type QuotaProviderType =
-  'antigravity' | 'claude' | 'codex' | 'devin' | 'kimi' | 'xai' | 'meta' | 'plugin';
+  'antigravity'
+  | 'claude'
+  | 'codex'
+  | 'devin'
+  | 'kimi'
+  | 'copilot'
+  | 'meta'
+  | 'google-ultra'
+  | 'plugin'
+  | 'xai';
 
 // API payload types
 interface AntigravityQuotaSummaryBucketPayload {
@@ -262,6 +271,7 @@ export interface AntigravityQuotaBucket {
 }
 
 export interface AntigravityQuotaState {
+  validation?: { url?: string };
   status: 'idle' | 'loading' | 'success' | 'error';
   groups: AntigravityQuotaGroup[];
   subscription?: AntigravityQuotaSubscription | null;
@@ -296,6 +306,10 @@ export interface PluginQuotaMetric {
 
 export interface PluginQuotaState extends AntigravityQuotaState {
   summary: PluginQuotaMetric[];
+}
+
+export interface GoogleUltraQuotaState extends AntigravityQuotaState {
+  modelErrors?: string[];
 }
 
 export interface CodexQuotaWindow {
@@ -345,6 +359,20 @@ export interface DevinQuotaData {
 
 export interface DevinQuotaState extends DevinQuotaData {
   status: 'idle' | 'loading' | 'success' | 'error';
+  error?: string;
+  errorStatus?: number;
+}
+
+/** Premium-request quota observation, never the credential-bearing response. */
+export interface CopilotQuotaData {
+  remaining: number | null;
+  entitlement: number | null;
+  percentRemaining: number;
+}
+
+export interface CopilotQuotaState {
+  status: 'idle' | 'loading' | 'success' | 'error';
+  data?: CopilotQuotaData;
   error?: string;
   errorStatus?: number;
 }

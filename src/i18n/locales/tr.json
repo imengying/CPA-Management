@@ -447,7 +447,8 @@
     "sync_catalog_failed": "Model kataloğu eşitlenemedi",
     "weight_strategy_note": "Yalnızca <settingsLink>Ağırlıklı Round Robin</settingsLink> Etkinken Geçerlidir.",
     "headers_hint": "Özel HTTP Üst Bilgilerini JSON Nesnesi Olarak Gir. Ör. {\"X-My-Header\": \"value\"}",
-    "note_hint": "İsteğe Bağlı. Bu Kimlik Bilgisinin Amacını veya Sahibini Anlatmak için Kullanılır. Atlamak için Boş Bırak."
+    "note_hint": "İsteğe Bağlı. Bu Kimlik Bilgisinin Amacını veya Sahibini Anlatmak için Kullanılır. Atlamak için Boş Bırak.",
+    "batch_delete_result": "Silinen: {{success}}. Silinmeyen: {{failed}}."
   },
   "antigravity_subscription": {
     "subscription_label": "Abonelik",
@@ -606,7 +607,11 @@
     "credit_overage_error_unsupported": "Bu ayar şu anda buradan değiştirilemiyor. ChatGPT ayarlarından görüntüleyin veya değiştirin.",
     "credit_overage_error_rate_limited": "Çok Fazla İstek. Daha Sonra Yeniden Dene.",
     "credit_overage_error_failed": "Ayar güncellenemedi. Daha sonra tekrar deneyin.",
-    "credit_overage_error_unavailable": "Bu kimlik bilgisi şu anda ayarı değiştiremiyor. Bilgilerini yenileyip tekrar deneyin."
+    "credit_overage_error_unavailable": "Bu kimlik bilgisi şu anda ayarı değiştiremiyor. Bilgilerini yenileyip tekrar deneyin.",
+    "reset_credit_select": "Manuel sıfırlama seçin",
+    "reset_credit_hint": "Seçilen manuel sıfırlama, “{{name}}” için Codex kotasını sıfırlamak üzere kullanılır. Sona erme saatleri yereldir.",
+    "reset_credit_unavailable": "Bu manuel sıfırlama artık kullanılamıyor. Yeniden denemeden önce kotayı yenileyin.",
+    "reset_refresh_failed": "Kota sıfırlandı ancak güncel bakiye okunamadı. Kotayı yenileyin; bir sıfırlama hakkı daha kullanmayın."
   },
   "devin_quota": {
     "daily": "Günlük Sınır",
@@ -2477,5 +2482,13 @@
     "remove_pattern": "{{row}}. regex satırını sil",
     "move_up": "{{row}}. regex satırını yukarı taşı",
     "move_down": "{{row}}. regex satırını aşağı taşı"
+  },
+  "recovery": {
+    "sign_in": "Yeniden oturum aç",
+    "sign_in_required": "Oturum açmak gerekiyor",
+    "expired_sign_in_required": "Süre doldu; yeniden oturum açın",
+    "wrongCallback": "Bu oturum açma denemesinin geri çağrı adresini yapıştırın.",
+    "sign_in_hint": "Aynı hesapla burada oturum açın. Başka bir makinede veya istemcide oturum açmak bu proxy’yi güncellemez.",
+    "signed_in": "Yeniden oturum açıldı"
   }
 }

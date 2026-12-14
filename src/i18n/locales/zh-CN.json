@@ -445,7 +445,8 @@
     "sync_catalog_failed": "同步模型目录失败",
     "weight_strategy_note": "需开启<settingsLink>加权轮询</settingsLink>才会生效。",
     "headers_hint": "以 JSON 对象格式输入自定义 HTTP 请求头，例如：{\"X-My-Header\": \"value\"}",
-    "note_hint": "可选，用于标记凭证用途或归属；留空则不写入。"
+    "note_hint": "可选，用于标记凭证用途或归属；留空则不写入。",
+    "batch_delete_result": "已删除：{{success}}，未删除：{{failed}}。"
   },
   "antigravity_subscription": {
     "subscription_label": "订阅",
@@ -604,7 +605,11 @@
     "credit_overage_error_unsupported": "暂时无法在此修改设置，请到 ChatGPT 设置中查看或修改。",
     "credit_overage_error_rate_limited": "请求过于频繁，请稍后再试。",
     "credit_overage_error_failed": "未能更新此设置，请稍后重试。",
-    "credit_overage_error_unavailable": "此凭证暂时无法修改该设置，请刷新凭证信息后重试。"
+    "credit_overage_error_unavailable": "此凭证暂时无法修改该设置，请刷新凭证信息后重试。",
+    "reset_credit_select": "选择重置券",
+    "reset_credit_hint": "将消耗所选重置券来重置 \"{{name}}\" 的 Codex 额度。到期时间为本地时间。",
+    "reset_credit_unavailable": "重置券已不可用，请刷新额度后重新选择。",
+    "reset_refresh_failed": "额度已重置，但未能读取最新积分。请刷新额度，不要再次兑换。"
   },
   "devin_quota": {
     "daily": "日限额",
@@ -2470,5 +2475,13 @@
     "remove_pattern": "删除第 {{row}} 行正则规则",
     "move_up": "上移第 {{row}} 行正则规则",
     "move_down": "下移第 {{row}} 行正则规则"
+  },
+  "recovery": {
+    "sign_in": "重新登录",
+    "sign_in_required": "需要重新登录",
+    "expired_sign_in_required": "已过期，需要重新登录",
+    "wrongCallback": "请粘贴本次登录的回调地址。",
+    "sign_in_hint": "请在这里登录同一个账号。在其他机器或客户端登录不会更新此代理上的凭证。",
+    "signed_in": "已重新登录"
   }
 }

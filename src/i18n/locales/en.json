@@ -447,7 +447,8 @@
     "sync_catalog_failed": "Failed to sync model catalog",
     "weight_strategy_note": "Takes effect only with <settingsLink>weighted round robin</settingsLink> enabled.",
     "headers_hint": "Enter custom HTTP headers as a JSON object, e.g., {\"X-My-Header\": \"value\"}",
-    "note_hint": "Optional. Used to describe the purpose or owner of this credential; leave empty to omit."
+    "note_hint": "Optional. Used to describe the purpose or owner of this credential; leave empty to omit.",
+    "batch_delete_result": "Deleted: {{success}}. Not deleted: {{failed}}."
   },
   "antigravity_subscription": {
     "subscription_label": "Subscription",
@@ -606,7 +607,11 @@
     "credit_overage_error_unsupported": "This setting cannot be changed here right now. View or change it in ChatGPT settings.",
     "credit_overage_error_rate_limited": "Too many requests. Try again later.",
     "credit_overage_error_failed": "Could not update the setting. Try again later.",
-    "credit_overage_error_unavailable": "This credential cannot change the setting right now. Refresh its information and try again."
+    "credit_overage_error_unavailable": "This credential cannot change the setting right now. Refresh its information and try again.",
+    "reset_credit_select": "Choose a manual reset",
+    "reset_credit_hint": "Consumes the selected manual reset to reset the Codex quota for \"{{name}}\". Expiry times are local.",
+    "reset_credit_unavailable": "This manual reset is no longer available. Refresh the quota before trying again.",
+    "reset_refresh_failed": "Quota was reset, but the updated balance could not be read. Refresh the quota; do not redeem another reset."
   },
   "devin_quota": {
     "daily": "Daily limit",
@@ -2477,5 +2482,13 @@
     "remove_pattern": "Remove regex row {{row}}",
     "move_up": "Move regex row {{row}} up",
     "move_down": "Move regex row {{row}} down"
+  },
+  "recovery": {
+    "sign_in": "Sign in again",
+    "sign_in_required": "Sign-in required",
+    "expired_sign_in_required": "Expired; sign in again",
+    "wrongCallback": "Paste the callback URL from this sign-in attempt.",
+    "sign_in_hint": "Sign in with the same account here. Signing in on another machine or client does not update this proxy.",
+    "signed_in": "Signed in again"
   }
 }
