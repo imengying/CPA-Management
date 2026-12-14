@@ -6,7 +6,7 @@ A single-file Web UI (React + TypeScript) for operating and troubleshooting the 
 
 **Main Project**: https://github.com/router-for-me/CLIProxyAPI<br>
 **Original WebUI Repository**: https://github.com/router-for-me/Cli-Proxy-API-Management-Center<br>
-**Upstream Feature Sync (excluding ads and promotions)**: [v1.28.3](https://github.com/router-for-me/Cli-Proxy-API-Management-Center/releases/tag/v1.28.3)<br>
+**Upstream Feature Sync (excluding ads and promotions)**: [v1.29.7](https://github.com/router-for-me/Cli-Proxy-API-Management-Center/releases/tag/v1.29.7)<br>
 **Supported Version**: CLIProxyAPI 8.0.0 or later
 
 After the service starts, access the Web UI via `/management.html` on the API port.
@@ -101,7 +101,19 @@ New in the v1.28.3 sync:
 - **Login proxy**: built-in and plugin OAuth logins accept an http/https/socks5 proxy for the current session only.
 - **Model catalog sync**: refresh the backend's shared model catalog from the auth files page or system page.
 
-This sync also excludes upstream sponsor cards, referral links and campaign advertising.
+New in the v1.29.7 sync:
+
+- **Config panel**: TLS handshake timeout, inbound request body limit, session rebind policy and model exceptions, SSE keepalive before first token, model catalogs (models.catalog / codex-catalog / devin-catalog), deployment ID, Google(SIWC) OAuth client settings and OAuth request-scoped error rules (Copilot/Vertex, etc.).
+- **Providers**: GitHub Copilot (device-code OAuth and quota) and Google(SIWC) providers; Vertex request-scoped errors, model OpenAPI overrides, native connection pools and Claude native tool search.
+- **Quota**: Copilot and Google(SIWC) quota cards; Antigravity verification links; distinct 403/404 error handling; independent quota-pool timeline labels; Codex reset-credit redemption with explicit selection.
+- **Auth Files**: session-bound credential recovery and verification, batch delete and upload receipt validation, SIWC credential status, connection-revision guarded writes.
+- **Logs**: bounded, cancellable log previews (2 MiB streaming cap), filter and selector cache optimizations.
+- **Routing**: session rebind policy, native key identity and ETag-checked saves, draft protection during board refresh.
+- **Dashboard / System**: traffic buckets aligned by sample time, OpenAI-compatible key counting; System page model search/copy, version check, and request-log toggle via 7 taps on the version.
+- **Config document**: source saves bound to YAML ETag (If-Match), multi-document stream suffixes and original line endings preserved.
+- **Safety & storage**: connection/ETag guarded writes for config, providers and auth files; session notifications and prompts cleared on logout; manual login still works when browser storage is denied.
+
+This sync also excludes upstream sponsor cards, referral links and campaign advertising (including promotional fennoAI/qiniuCloud/aiCodeMirror/kimi providers and quick-connect).
 
 Saved login credentials from the old storage format are cleared on upgrade, following upstream behavior. Sign in again with the management key. The new format no longer depends on the browser version and remains reversible obfuscation.
 

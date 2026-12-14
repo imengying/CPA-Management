@@ -6,7 +6,7 @@
 
 **主项目**: https://github.com/router-for-me/CLIProxyAPI<br>
 **原版WebUI 仓库**: https://github.com/router-for-me/Cli-Proxy-API-Management-Center<br>
-**上游功能同步版本（不含广告与推广）**: [v1.28.3](https://github.com/router-for-me/Cli-Proxy-API-Management-Center/releases/tag/v1.28.3)<br>
+**上游功能同步版本（不含广告与推广）**: [v1.29.7](https://github.com/router-for-me/Cli-Proxy-API-Management-Center/releases/tag/v1.29.7)<br>
 **支持版本**: CLIProxyAPI 8.0.0 及以上
 
 服务运行后，通过 API 端口上的 `/management.html` 访问 Web UI。
@@ -101,7 +101,19 @@ bun run build
 - **登录代理**：OAuth 登录可指定 http/https/socks5 代理，仅存于本次会话。
 - **模型目录同步**：认证文件页与系统页可刷新后端共享的模型目录。
 
-本次同步也排除了上游的赞助商卡片、推广注册链接与活动广告等内容。
+同步到 v1.29.7 后新增：
+
+- **配置面板**：新增 TLS 握手超时、入站请求体上限、会话重绑定策略与模型例外、SSE 首 token 前保活、模型目录（models.catalog / codex-catalog / devin-catalog）与部署 ID、Google(SIWC) OAuth 客户端配置及 OAuth 请求级错误规则（Copilot/Vertex 等）。
+- **提供商**：支持 GitHub Copilot（设备码 OAuth 与配额）与 Google(SIWC) 提供商；Vertex 支持请求级错误规则、模型 OpenAPI 覆盖、原生连接池与 Claude 原生工具搜索配置。
+- **配额管理**：Copilot 与 Google(SIWC) 配额卡片；Antigravity 校验链接保留；错误提示区分 403/404；时间线独立配额池标签；Codex 重置券按选择核销。
+- **认证文件**：会话级凭据恢复与验证、批量删除与上传回执校验、SIWC 凭据状态、连接修订守卫写入。
+- **日志**：有界且可取消的日志预览（2 MiB 上限流式读取）、筛选与选择器缓存优化。
+- **路由**：会话重绑定策略配置、原生密钥身份与 ETag 校验保存、刷新期间占用草稿防护。
+- **仪表盘 / 系统页**：流量桶按采样时间对齐、OpenAI 兼容按密钥计数；系统页模型搜索复制、版本检查与从「版本」连点 7 次打开请求日志开关。
+- **配置文档**：源码保存绑定 YAML ETag（If-Match）、保留多文档尾段与原始换行符。
+- **安全与存储**：配置/提供商/认证文件写入按连接与 ETag 校验；登出清空会话通知与确认弹窗；浏览器拒绝存储时仍可手动登录。
+
+本次同步也排除了上游的赞助商卡片、推广注册链接与活动广告等内容（包括 fennoAI/qiniuCloud/aiCodeMirror/kimi 等推广提供商与快捷接入）。
 
 升级到此版本后，旧版保存的登录凭据会按上游策略清除，需要重新输入管理密钥。新的本地存储格式不再依赖浏览器版本；它仍是可逆混淆。
 
