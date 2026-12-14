@@ -1997,10 +1997,6 @@
       "vertex": "Vertex",
       "openaiCompatibility": "Tương thích OpenAI",
       "meta": "Muse (Meta)",
-      "claudeApi": "ClaudeAPI",
-      "code0": "Code0",
-      "lmuAI": "LMU AI (Linhmou AI)",
-      "infistar": "Infistar",
       "kimi": "Kimi"
     },
     "table": {
@@ -2117,8 +2113,6 @@
       "fingerprintProfileHint": "Mặc định giữ nguyên prompt và header của phía gọi, hoặc chọn sử dụng dấu vân tay yêu cầu của Claude Code CLI.",
       "headers": "Header",
       "disableCoolingHint": "Chỉ tắt cửa sổ cooldown thất bại cho credential hoặc provider này",
-      "experimentalCchSigning": "Ký CCH thử nghiệm",
-      "experimentalCchSigningHint": "Ký body /v1/messages Claude đã cloak cuối cùng bằng CCH",
       "baseUrlRequiredHint": "Bắt buộc với provider này",
       "disabledHint": "Gateway sẽ không dùng mục đã tắt"
     },
