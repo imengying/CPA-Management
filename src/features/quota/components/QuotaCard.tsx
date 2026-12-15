@@ -25,7 +25,7 @@ import { useClaudeResetGrants } from '../providers/claude/ClaudeResetGrants';
 import { ClaudeResetGrantDialog } from '../providers/claude/ClaudeResetGrantDialog';
 import { ClaudeResetGrantDetails } from '../providers/claude/ClaudeResetGrantDetails';
 import { hasClaudeUsageData } from '../providers/claude/data';
-import type { QuotaFileEntry } from '../logic';
+import { isQuotaRefreshDisabled, type QuotaFileEntry } from '../logic';
 import { CodexCreditOverageDialog } from '../providers/codex/CodexCreditOverageDialog';
 import { CodexCreditOverageRow } from '../providers/codex/CodexCreditOverageRow';
 import { useCodexCreditOverage } from '../providers/codex/useCodexCreditOverage';
@@ -88,7 +88,7 @@ export function QuotaCard(props: QuotaCardProps) {
   const claudeReset = useClaudeResetGrants(
     file,
     entry.type === 'claude' && status !== 'idle',
-    !canRefresh || loading || resetting,
+    isQuotaRefreshDisabled(canRefresh, loading, resetting),
     quota,
     onRefresh
   );
@@ -119,7 +119,7 @@ export function QuotaCard(props: QuotaCardProps) {
   const creditOverage = useCodexCreditOverage(
     file,
     entry.type === 'codex' ? (quota as CodexQuotaState | undefined) : undefined,
-    !canRefresh || loading || resetting
+    isQuotaRefreshDisabled(canRefresh, loading, resetting)
   );
   const codexAfterPlan = creditOverage.visible ? (
     <CodexCreditOverageRow
@@ -247,7 +247,7 @@ export function QuotaCard(props: QuotaCardProps) {
               type="button"
               className={styles.actionPill}
               onClick={onReset}
-              disabled={!canRefresh || loading || resetting}
+              disabled={isQuotaRefreshDisabled(canRefresh, loading, resetting)}
               title={t('codex_quota.reset_button')}
             >
               <IconRefreshCw size={13} className={resetting ? styles.spinning : undefined} />
@@ -258,7 +258,7 @@ export function QuotaCard(props: QuotaCardProps) {
             type="button"
             className={styles.actionPill}
             onClick={onRefresh}
-            disabled={!canRefresh || loading || resetting || claudeReset.busy}
+            disabled={isQuotaRefreshDisabled(canRefresh, loading, resetting) || claudeReset.busy}
             title={t('auth_files.quota_refresh_hint')}
           >
             <IconRefreshCw size={13} className={loading ? styles.spinning : undefined} />
