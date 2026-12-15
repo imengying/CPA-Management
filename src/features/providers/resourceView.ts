@@ -47,4 +47,3 @@ export interface ResourceUsage {
   failure: number;
   statusData: StatusBarData;
 }
-

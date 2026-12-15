@@ -253,8 +253,6 @@ export function IconLoader2({ size = 20, ...props }: IconProps) {
   );
 }
 
-
-
 export function IconChevronUp({ size = 20, ...props }: IconProps) {
   return (
     <svg {...baseSvgProps} width={size} height={size} {...props}>
