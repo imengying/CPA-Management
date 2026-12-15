@@ -27,12 +27,6 @@
   color: var(--text-primary);
 }
 
-.labelHint {
-  font-size: 11px;
-  color: var(--muted-foreground);
-  font-weight: 400;
-}
-
 .input,
 .textarea {
   width: 100%;
@@ -495,11 +489,6 @@
   }
 }
 
-.discoveryItemExisting {
-  background: var(--muted);
-  color: var(--muted-foreground);
-}
-
 .discoveryName {
   font-family: $font-mono;
   font-size: 12px;
@@ -517,15 +506,6 @@
   font-size: 11px;
   color: var(--muted-foreground);
   word-break: break-all;
-}
-
-.discoveryAddedTag {
-  font-size: 11px;
-  color: var(--muted-foreground);
-  padding: 2px 8px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--card);
 }
 
 .discoveryFooter {

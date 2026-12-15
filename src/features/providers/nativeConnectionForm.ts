@@ -6,9 +6,8 @@ import {
   type MemberModes,
 } from '@/services/api/nativeProviderGroups';
 import { isRecord } from '@/utils/helpers';
-import type { NativeProviderFamily } from '@/services/api/providers';
 import { normalizeConnectionPool } from '@/services/api/connectionPool';
-import { buildNativeGroupSettings, readNativeGroupSettings } from './nativeGroupSettings';
+import { readNativeGroupSettings } from './nativeGroupSettings';
 import type { ProviderEntryFormInput, ProviderResource } from './types';
 
 export interface NativeConnectionFormOutput {
@@ -117,23 +116,6 @@ export function setMemberMode(
   };
 }
 
-/** Both probe surfaces resolve the exact same member against the live group draft. */
-export function memberProbeSettings(shared: ProviderEntryFormInput, row?: MemberRowDraft) {
-  const effective = <K extends 'proxyUrl' | 'headers' | 'models'>(field: K) =>
-    row?.input.memberModes && row.input.memberModes[field] !== 'inherit'
-      ? row.input[field]
-      : shared[field];
-  return {
-    probeApiKey:
-      row?.input.apiKey.trim() ||
-      (row?.resource?.raw as ProviderKeyConfig | undefined)?.apiKey ||
-      '',
-    probeProxyUrl: effective('proxyUrl'),
-    probeHeaders: effective('headers'),
-    probeModels: effective('models'),
-  };
-}
-
 export function readSharedForm(
   group: Record<string, unknown>,
   defaults: ProviderEntryFormInput
@@ -159,40 +141,4 @@ export function readSharedForm(
       .filter((rule) => rule.trim() !== '*')
       .join('\n'),
   };
-}
-
-/** Only project controls the user changed; untouched raw defaults can contain future metadata. */
-export function buildSharedSettings(
-  family: NativeProviderFamily,
-  group: Record<string, unknown>,
-  initial: ProviderEntryFormInput,
-  form: ProviderEntryFormInput
-) {
-  const draft = readNativeGroupSettings(group);
-  for (const field of ['name', 'baseUrl', 'prefix', 'proxyUrl'] as const)
-    draft[field] = form[field];
-  if (form.priority !== initial.priority) draft.priority = String(form.priority ?? '');
-  if (form.headers !== initial.headers)
-    draft.headers = JSON.stringify(
-      Object.fromEntries(
-        form.headers
-          .filter((entry) => entry.key.trim())
-          .map((entry) => [entry.key.trim(), entry.value])
-      )
-    );
-  if (form.models !== initial.models)
-    draft.models = form.models.filter((entry) => entry.name.trim() || entry.alias?.trim());
-  if (form.disabled !== initial.disabled || form.excludedModelsText !== initial.excludedModelsText)
-    draft.excludedModels = [form.excludedModelsText, form.disabled ? '*' : '']
-      .filter(Boolean)
-      .join('\n');
-  if (form.runtimePolicy) draft.policy = form.runtimePolicy;
-  if (form.connectionPool !== initial.connectionPool) {
-    const pool = form.connectionPool;
-    draft.poolPresent = !!pool;
-    draft.poolEnabled = String(pool?.enabled ?? '');
-    draft.poolTimeout = pool?.idleConnTimeout ?? '';
-    draft.poolLimit = String(pool?.maxIdleConnsPerHost ?? '');
-  }
-  return buildNativeGroupSettings(group, draft, family);
 }

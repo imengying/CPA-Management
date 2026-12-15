@@ -139,29 +139,6 @@
   color: var(--text-secondary);
 }
 
-.signUpPrompt {
-  color: var(--text-tertiary);
-}
-
-.inlineLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  margin-left: 2px;
-  font-weight: 600;
-  color: var(--text-primary);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--text-primary) 30%, transparent);
-  text-underline-offset: 3px;
-  border-radius: 4px;
-  transition: text-decoration-color var(--dur-hover, 200ms) var(--ease-out-strong, ease-out);
-
-  &:focus-visible {
-    outline: 2px solid var(--primary-color);
-    outline-offset: 2px;
-  }
-}
-
 .alert {
   padding: 10px 12px;
   border-radius: 10px;
@@ -466,10 +443,6 @@
   .ghost:hover:not(:disabled) {
     background: var(--bg-tertiary);
     color: var(--text-primary);
-  }
-
-  .inlineLink:hover {
-    text-decoration-color: currentColor;
   }
 }
 
