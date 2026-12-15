@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { pluginStoreApi } from '@/services/api';
 import { useAuthStore, useConfigStore, useNotificationStore } from '@/stores';
-import { getErrorMessage, isRecord } from '@/utils/helpers';
+import { getErrorMessage, getErrorStatus, isRecord } from '@/utils/helpers';
 import type { PluginStoreEntry, PluginStoreResponse } from '@/types';
 import { isOfficialPlugin, notifyPluginResourcesChanged } from '../pluginResources';
 import { waitForPluginStoreState } from '../pluginPolling';
@@ -20,9 +20,6 @@ interface SessionTag {
 }
 
 type Tagged<T> = SessionTag & { value: T };
-
-const getErrorStatus = (error: unknown): number | undefined =>
-  isRecord(error) && typeof error.status === 'number' ? error.status : undefined;
 
 const getErrorDetailMessage = (error: unknown): string => {
   if (!isRecord(error) || !isRecord(error.details)) return '';

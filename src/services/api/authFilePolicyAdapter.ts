@@ -1,4 +1,5 @@
 import type { RequestScopedErrorRule } from '@/types/provider';
+import { isRecord } from '@/utils/helpers';
 
 const rawRule = Symbol('credentialRawRule');
 type PreservedRule = RequestScopedErrorRule & { [rawRule]?: Record<string, unknown> };
@@ -11,8 +12,6 @@ export interface CredentialAliasDraft {
   forceMapping?: boolean;
   original?: Record<string, unknown>;
 }
-const object = (value: unknown): value is Record<string, unknown> =>
-  value !== null && typeof value === 'object' && !Array.isArray(value);
 export const readCredentialPolicyValue = (json: Record<string, unknown>, key: string): unknown =>
   Object.prototype.hasOwnProperty.call(json, key) ? json[key] : json[key.replace(/_/g, '-')];
 
@@ -23,7 +22,7 @@ export function readCredentialAliases(value: unknown): CredentialAliasDraft[] | 
   const rows: CredentialAliasDraft[] = [];
   for (const row of value) {
     if (
-      !object(row) ||
+      !isRecord(row) ||
       typeof row.name !== 'string' ||
       typeof row.alias !== 'string' ||
       (row.fork !== undefined && typeof row.fork !== 'boolean') ||
@@ -61,7 +60,7 @@ export function readCredentialRules(value: unknown): RequestScopedErrorRule[] | 
   const rows: RequestScopedErrorRule[] = [];
   for (const row of value) {
     if (
-      !object(row) ||
+      !isRecord(row) ||
       (row.status !== undefined && typeof row.status !== 'number') ||
       (row.action !== undefined && typeof row.action !== 'string') ||
       [row.match, row['match-regexr']].some(

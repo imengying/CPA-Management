@@ -8,6 +8,7 @@ import {
   splitConfigStream,
 } from './configYaml';
 import { apiClient } from './client';
+import { isRecord } from '@/utils/helpers';
 
 export interface ConfigPatchPlan {
   patch: Record<string, unknown>;
@@ -15,9 +16,6 @@ export interface ConfigPatchPlan {
   /** Explicit empty maps require PUT at that map, since DELETE prunes empty ancestors. */
   emptyMaps?: string[][];
 }
-
-const isMap = (value: unknown): value is Record<string, unknown> =>
-  value !== null && typeof value === 'object' && !Array.isArray(value);
 
 // Null-prototype records preserve literal keys such as __proto__ and constructor.
 const hasOwn = (value: object, key: string): boolean =>
@@ -70,7 +68,7 @@ function parseConfig(source: string): Record<string, unknown> {
     }
   }
   const result = convert(doc.toJS({ mapAsMap: true, maxAliasCount: 100 }), []);
-  if (!isMap(result)) throw new Error('Configuration root must be a map');
+  if (!isRecord(result)) throw new Error('Configuration root must be a map');
   return result;
 }
 
@@ -79,7 +77,7 @@ function equal(a: unknown, b: unknown): boolean {
   if (Array.isArray(a) && Array.isArray(b)) {
     return a.length === b.length && a.every((value, index) => equal(value, b[index]));
   }
-  if (isMap(a) && isMap(b)) {
+  if (isRecord(a) && isRecord(b)) {
     return (
       Object.keys(a).length === Object.keys(b).length &&
       Object.keys(a).every((key) => hasOwn(b, key) && equal(a[key], b[key]))
@@ -114,7 +112,7 @@ export function buildConfigPatch(beforeYaml: string, afterYaml: string): ConfigP
   const deletions: string[][] = [];
   const emptyMaps: string[][] = [];
   function remove(value: unknown, path: string[]): void {
-    if (isMap(value) && Object.keys(value).length) {
+    if (isRecord(value) && Object.keys(value).length) {
       for (const key of Object.keys(value)) remove(value[key], [...path, key]);
     } else {
       fieldUrl(path);
@@ -128,7 +126,7 @@ export function buildConfigPatch(beforeYaml: string, afterYaml: string): ConfigP
     }
     for (const key of Object.keys(next)) {
       if (hasOwn(old, key) && equal(old[key], next[key])) continue;
-      if (hasOwn(old, key) && isMap(old[key]) && isMap(next[key])) {
+      if (hasOwn(old, key) && isRecord(old[key]) && isRecord(next[key])) {
         if (Object.keys(next[key]).length === 0) {
           // This is an intentional reset of the entire map, not deletion of the map.
           const target = [...path, key];
@@ -170,12 +168,12 @@ export class ConfigDraftConflictError extends Error {
 
 /** A v8 JSON PATCH replaces the entire sequence. Only block comments that the draft retains. */
 function assertSensitiveWordCommentsPreserved(patch: Record<string, unknown>, yaml: string) {
-  const providers = isMap(patch.oauth) ? patch.oauth.providers : undefined;
-  if (!isMap(providers)) return;
+  const providers = isRecord(patch.oauth) ? patch.oauth.providers : undefined;
+  if (!isRecord(providers)) return;
   let doc: ReturnType<typeof parseDocument> | undefined;
   for (const provider of ['antigravity', 'devin']) {
     const changes = providers[provider];
-    if (!isMap(changes) || !Array.isArray(changes['sensitive-words'])) continue;
+    if (!isRecord(changes) || !Array.isArray(changes['sensitive-words'])) continue;
     const path = ['oauth', 'providers', provider, 'sensitive-words'];
     doc ??= parseDocument(splitConfigStream(yaml).first);
     const seq = doc.getIn(path, true);
@@ -202,7 +200,7 @@ export function assertConfigListsUnchanged(
   const latest = parseConfig(latestYaml);
   const readPath = (root: unknown, path: readonly string[]): unknown =>
     path.reduce<unknown>(
-      (value, key) => (isMap(value) && hasOwn(value, key) ? value[key] : undefined),
+      (value, key) => (isRecord(value) && hasOwn(value, key) ? value[key] : undefined),
       root
     );
   const check = (old: unknown, desired: unknown, current: unknown, path: readonly string[]) => {
@@ -213,8 +211,8 @@ export function assertConfigListsUnchanged(
       return;
     }
     const keys = new Set([
-      ...Object.keys(isMap(old) ? old : {}),
-      ...Object.keys(isMap(desired) ? desired : {}),
+      ...Object.keys(isRecord(old) ? old : {}),
+      ...Object.keys(isRecord(desired) ? desired : {}),
     ]);
     for (const key of keys) {
       const nextPath = [...path, key];
@@ -256,7 +254,7 @@ export function rebaseConfigDraft(
     for (const [key, value] of Object.entries(patch)) {
       const path = [...parent, key];
       ensureParents(path);
-      if (isMap(value)) {
+      if (isRecord(value)) {
         if (!isYamlMap(doc.getIn(path, true))) doc.setIn(path, doc.createNode({}));
         merge(value, path);
       } else {

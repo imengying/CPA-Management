@@ -1,3 +1,5 @@
+import { isRecord } from '@/utils/helpers';
+
 export const THINKING_LEVELS = [
   'none',
   'minimal',
@@ -22,9 +24,6 @@ const SERIALIZED_LEVEL_ORDER: readonly ThinkingLevel[] = [
   'none',
   'auto',
 ];
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  value !== null && typeof value === 'object' && !Array.isArray(value);
 
 export const readThinkingLevels = (value: unknown): ThinkingLevel[] => {
   if (!isRecord(value)) return [];

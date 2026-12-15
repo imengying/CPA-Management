@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore, useConfigStore, useNotificationStore } from '@/stores';
 import { oauthApi, pluginsApi } from '@/services/api';
-import { getErrorMessage, isRecord } from '@/utils/helpers';
+import { getErrorMessage, getErrorStatus } from '@/utils/helpers';
 import { notifyAuthFilesChanged } from '@/features/authFiles/authFilesEvents';
 import { createOAuthAttempts, type OAuthAttempt } from '../oauthAttempts';
 import { validateDevinCallback } from '../devinOAuth';
@@ -49,11 +49,6 @@ const POLL_INTERVAL_MS = 3000;
 
 const getAuthKey = (provider: string, suffix: string) =>
   `auth_login.${provider.replace('-', '_')}_${suffix}`;
-
-function getErrorStatus(error: unknown): number | undefined {
-  if (!isRecord(error)) return undefined;
-  return typeof error.status === 'number' ? error.status : undefined;
-}
 
 /** 已启用且声明 OAuth 能力的插件 → 追加到内置提供商之后。 */
 export function usePluginOAuthProviders(apiBase: string) {
