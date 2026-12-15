@@ -58,21 +58,15 @@
     "more_info": "Thêm thông tin",
     "more_info_about": "Thêm thông tin về {{label}}"
   },
-  "title": {
-    "login": "Trung tâm Quản lý CLI Proxy API",
-    "abbr": "CPAMC"
-  },
+  "title": {},
   "splash": {
     "title": "CLI Proxy API",
     "subtitle": "Trung tâm Quản lý"
   },
   "login": {
-    "subtitle": "Vui lòng nhập thông tin kết nối để truy cập giao diện quản lý",
     "connection_current": "URL hiện tại",
-    "connection_auto_hint": "Hệ thống sẽ tự động dùng URL hiện tại để kết nối",
     "custom_connection_label": "URL kết nối tùy chỉnh",
     "custom_connection_placeholder": "Ví dụ: https://example.com:8317",
-    "custom_connection_hint": "Mặc định dùng URL hiện tại. Ghi đè tại đây nếu cần.",
     "remember_password_label": "Ghi nhớ mật khẩu",
     "management_key_label": "Key quản lý",
     "management_key_placeholder": "Nhập key quản lý",
@@ -89,10 +83,6 @@
     "error_server": "Backend gặp lỗi khi xử lý yêu cầu quản lý, hãy kiểm tra log máy chủ",
     "error_cors": "Yêu cầu cross-origin bị chặn, vui lòng kiểm tra cấu hình máy chủ",
     "error_ssl": "Xác minh chứng chỉ SSL/TLS thất bại",
-    "connection_title": "Địa chỉ kết nối",
-    "use_current_address": "Dùng URL hiện tại",
-    "connect_button": "Kết nối",
-    "error_title": "Đăng nhập thất bại",
     "show_key": "Hiện key",
     "hide_key": "Ẩn key",
     "connection_edit": "Thay đổi",
@@ -103,12 +93,7 @@
     "refresh_all": "Làm mới tất cả",
     "logout": "Đăng xuất"
   },
-  "connection": {
-    "status": "Trạng thái kết nối:",
-    "title": "Thông tin kết nối",
-    "server_address": "Địa chỉ máy chủ:",
-    "management_key": "Khóa quản trị:"
-  },
+  "connection": {},
   "nav": {
     "dashboard": "Bảng điều khiển",
     "ai_providers": "AI Provider",
@@ -210,11 +195,6 @@
     "stat_success_hint": "Trên {{total}} yêu cầu trong cửa sổ"
   },
   "basic_settings": {
-    "debug_enable": "Bật chế độ Debug",
-    "proxy_url_label": "URL Proxy:",
-    "retry_count_label": "Số lần thử lại:",
-    "logging_to_file_enable": "Bật ghi log ra file",
-    "ws_auth_enable": "Yêu cầu xác thực cho /ws/*",
     "routing_strategy_round_robin": "round-robin (luân phiên)",
     "routing_strategy_weighted_round_robin": "weighted-round-robin (luân phiên có trọng số)",
     "routing_strategy_fill_first": "fill-first (ưu tiên lấp đầy)",
@@ -248,32 +228,12 @@
     "manual_refresh_failed": "Không thể yêu cầu làm mới credential cho \"{{name}}\": {{message}}",
     "delete_button": "Xóa",
     "delete_confirm": "Bạn có chắc muốn xóa file",
-    "delete_all_confirm": "Bạn có chắc muốn xóa tất cả file xác thực? Thao tác này không thể hoàn tác!",
-    "delete_filtered_confirm": "Bạn có chắc muốn xóa tất cả file xác thực {{type}}? Thao tác này không thể hoàn tác!",
-    "delete_problem_button": "Xóa file có vấn đề",
-    "delete_problem_button_with_type": "Xóa file {{type}} có vấn đề",
-    "delete_problem_confirm": "Bạn có chắc muốn xóa tất cả file xác thực có vấn đề? Thao tác này không thể hoàn tác!",
-    "delete_problem_filtered_confirm": "Bạn có chắc muốn xóa tất cả file xác thực {{type}} có vấn đề? Thao tác này không thể hoàn tác!",
     "delete_filtered_result_button": "Xóa kết quả đã lọc",
-    "delete_filtered_result_confirm": "Bạn có chắc muốn xóa các file xác thực trong kết quả lọc hiện tại? Thao tác này không thể hoàn tác!",
     "upload_error_json": "Chỉ chấp nhận file JSON",
     "upload_error_size": "Kích thước file không được vượt quá {{maxSize}}",
     "upload_success": "Tải file lên thành công",
     "download_success": "Tải file xuống thành công",
     "delete_success": "Xóa file thành công",
-    "delete_all_success": "Đã xóa thành công",
-    "delete_filtered_success": "Đã xóa thành công {{count}} file xác thực {{type}}",
-    "delete_filtered_partial": "Hoàn tất xóa file xác thực {{type}}: {{success}} thành công, {{failed}} thất bại",
-    "delete_filtered_none": "Không có file xác thực nào xóa được trong bộ lọc hiện tại ({{type}})",
-    "delete_problem_success": "Đã xóa thành công {{count}} file xác thực có vấn đề",
-    "delete_problem_filtered_success": "Đã xóa thành công {{count}} file xác thực {{type}} có vấn đề",
-    "delete_problem_partial": "Hoàn tất xóa file xác thực có vấn đề: {{success}} thành công, {{failed}} thất bại",
-    "delete_problem_filtered_partial": "Hoàn tất xóa file xác thực {{type}} có vấn đề: {{success}} thành công, {{failed}} thất bại",
-    "delete_problem_none": "Không có file xác thực có vấn đề nào xóa được trong bộ lọc hiện tại",
-    "delete_problem_filtered_none": "Không có file xác thực {{type}} có vấn đề nào xóa được trong bộ lọc hiện tại",
-    "delete_filtered_result_success": "Đã xóa thành công {{count}} file xác thực từ kết quả lọc",
-    "delete_filtered_result_partial": "Hoàn tất xóa kết quả lọc: {{success}} thành công, {{failed}} thất bại",
-    "delete_filtered_result_none": "Không có file xác thực nào xóa được trong kết quả lọc hiện tại",
     "pagination_prev": "Trước",
     "pagination_next": "Sau",
     "pagination_info": "Trang {{current}} / {{total}} · {{count}} file",
@@ -317,11 +277,9 @@
     "status_disabled_success": "\"{{name}}\" đã được tắt",
     "batch_status_success": "Đã cập nhật thành công {{count}} file",
     "batch_status_partial": "{{success}} đã cập nhật, {{failed}} thất bại",
-    "batch_delete_title": "Xóa các file đã chọn",
     "batch_delete_confirm": "Bạn có chắc muốn xóa {{count}} file?",
     "batch_selected": "Đã chọn {{count}}",
     "batch_toolbar_label": "Hành động hàng loạt",
-    "batch_select_all": "Chọn tất cả",
     "batch_select_page": "Chọn trang này",
     "batch_select_filtered": "Chọn đã lọc",
     "batch_invert_page": "Đảo lựa chọn trang",
@@ -368,8 +326,6 @@
     "quota_refresh_success": "Đã làm mới quota cho \"{{name}}\"",
     "quota_refresh_failed": "Không thể làm mới quota cho \"{{name}}\": {{message}}",
     "card_select": "Chọn credential {{name}}",
-    "card_toggle": "Bật credential {{name}}",
-    "card_requests": "Yêu cầu",
     "cooldown_unknown": "Trạng thái cooldown không xác định",
     "cooldown_models_one": "{{count}} model đang cooldown",
     "cooldown_models_other": "{{count}} model đang cooldown",
@@ -435,10 +391,7 @@
     "policy_aliases_invalid": "Nhập tên model và bí danh không để trống cho mỗi hàng mới hoặc đã chỉnh sửa.",
     "policy_rules_invalid": "Hoàn thành mỗi quy tắc đã chỉnh sửa với mã trạng thái dương, một hành động và ít nhất một điều kiện khớp không để trống.",
     "delete_title": "Xóa tệp",
-    "delete_all_title": "Xóa tất cả tệp",
     "filter_iflow": "iFlow",
-    "models_unsupported": "Phiên bản hiện tại không hỗ trợ tính năng này",
-    "models_unsupported_desc": "Vui lòng cập nhật CLI Proxy API lên phiên bản mới nhất và thử lại",
     "use_siwc_label": "Sử dụng SIWC (use_siwc)",
     "use_siwc_hint": "Sử dụng thông tin xác thực SIWC đã liên kết khi bật. Tắt chỉ vô hiệu hóa SIWC và giữ nguyên dữ liệu liên kết. Hoàn tất liên kết trước khi bật.",
     "sync_catalog_button": "Đồng bộ danh mục mô hình",
@@ -446,8 +399,6 @@
     "sync_catalog_unchanged": "Đã đồng bộ danh mục mô hình. Không có thay đổi.",
     "sync_catalog_failed": "Không thể đồng bộ danh mục mô hình",
     "weight_strategy_note": "Chỉ có hiệu lực khi bật <settingsLink>round robin có trọng số</settingsLink>.",
-    "headers_hint": "Nhập header HTTP tùy chỉnh dưới dạng đối tượng JSON, ví dụ {\"X-My-Header\": \"value\"}",
-    "note_hint": "Tùy chọn. Dùng để mô tả mục đích hoặc chủ sở hữu của credential này; để trống nếu không cần.",
     "batch_delete_result": "Đã xóa: {{success}}. Chưa xóa: {{failed}}.",
     "filter_google-ultra": "Google(SIWG)",
     "filter_copilot": "GitHub Copilot"
@@ -457,14 +408,7 @@
     "plan_free": "Miễn phí",
     "plan_pro": "Pro",
     "plan_ultra": "Ultra",
-    "plan_ultra_lite": "Ultra Lite",
-    "subscription_label": "Gói đăng ký",
-    "plan_badge": "Gói {{plan}}",
-    "loading_short": "Gói...",
-    "error_badge": "Lỗi gói",
-    "load_failed": "Kiểm tra gói đăng ký thất bại: {{message}}",
-    "missing_auth_index": "Tệp xác thực thiếu auth_index",
-    "empty_data": "Không có dữ liệu gói đăng ký"
+    "plan_ultra_lite": "Ultra Lite"
   },
   "antigravity_quota": {
     "title": "Quota Antigravity",
@@ -545,11 +489,7 @@
     "loading": "Đang tải quota...",
     "load_failed": "Không thể tải quota: {{message}}",
     "missing_auth_index": "File xác thực thiếu auth_index",
-    "missing_account_id": "Credential Codex thiếu ID tài khoản ChatGPT",
     "empty_windows": "Chưa có dữ liệu quota",
-    "no_access": "Credential này không có quyền truy cập Codex (gói: free).",
-    "refresh_button": "Làm mới Quota",
-    "fetch_all": "Lấy tất cả",
     "primary_window": "Giới hạn 5 giờ",
     "secondary_window": "Giới hạn tuần",
     "team_secondary_window": "Giới hạn tháng",
@@ -568,7 +508,6 @@
     "reset_credits_invalid_payload": "Phản hồi thời hạn đặt lại thủ công không hợp lệ",
     "reset_button": "Đặt lại quota",
     "reset_confirm_title": "Đặt lại quota Codex",
-    "reset_confirm_message": "Thao tác này sẽ dùng 1 lượt đặt lại thủ công để đặt lại quota Codex cho \"{{name}}\". Tiếp tục?",
     "reset_confirm_button": "Đặt lại quota",
     "reset_not_confirmed": "Chưa xác nhận đặt lại quota thành công. Hãy làm mới quota trước khi thử lại.",
     "reset_cooldown_failed": "Quota đã được đặt lại nhưng không thể xóa thời gian chờ của gateway. Trên kết nối ban đầu, hãy dùng chức năng xóa thời gian chờ ở trang tệp xác thực; không sử dụng thêm lượt đặt lại.",
@@ -625,8 +564,6 @@
     "load_failed": "Không thể tải quota: {{message}}",
     "missing_auth_index": "File xác thực thiếu auth_index",
     "empty_data": "Chưa có dữ liệu quota",
-    "refresh_button": "Làm mới Quota",
-    "fetch_all": "Lấy tất cả",
     "weekly_limit": "Giới hạn tuần",
     "limit_window": "Giới hạn {{duration}}",
     "limit_index": "Giới hạn #{{index}}",
@@ -694,17 +631,6 @@
     "save_failed": "Không thể cập nhật vô hiệu hóa model",
     "no_models": "Chưa cấu hình model bị vô hiệu hóa nào",
     "list_empty_all": "Chưa có model nào bị vô hiệu hóa. Chọn một provider để bắt đầu.",
-    "refresh": "Làm mới",
-    "refreshing": "Đang làm mới...",
-    "provider_auto": "Theo bộ lọc hiện tại",
-    "saving": "Đang lưu...",
-    "deleting": "Đang xóa...",
-    "list_empty_filtered": "Không có mục bị vô hiệu hóa trong phạm vi này; nhấn “Thêm vô hiệu hóa” để thêm.",
-    "disconnected": "Kết nối tới máy chủ để xem vô hiệu hóa model",
-    "load_failed": "Tải vô hiệu hóa model thất bại",
-    "scope_all": "Phạm vi: Tất cả provider",
-    "scope_provider": "Phạm vi: {{provider}}",
-    "delete_title": "Xóa vô hiệu hóa model",
     "upgrade_required": "Phiên bản CPA hiện tại không hỗ trợ vô hiệu hóa model OAuth. Vui lòng nâng cấp.",
     "upgrade_required_title": "Vui lòng nâng cấp CLI Proxy API",
     "upgrade_required_desc": "Phiên bản máy chủ hiện tại không hỗ trợ lấy danh sách vô hiệu hóa model OAuth. Vui lòng nâng cấp lên phiên bản CPA (CLI Proxy API) mới nhất và thử lại."
@@ -785,8 +711,6 @@
     "mapping_row": "Ánh xạ bí danh {{number}}",
     "remove_mapping": "Xóa ánh xạ bí danh {{number}}",
     "view_mode": "Chế độ xem",
-    "delete_title": "Xóa bí danh model",
-    "model_source_unavailable": "Danh sách model của provider này không khả dụng. Bạn vẫn có thể nhập model thủ công.",
     "model_source_unsupported": "Phiên bản CPA hiện tại không hỗ trợ lấy danh sách model (vẫn có thể nhập thủ công).",
     "upgrade_required": "Tính năng này yêu cầu phiên bản CLI Proxy API (CPA) mới hơn. Vui lòng nâng cấp.",
     "upgrade_required_title": "Vui lòng nâng cấp CLI Proxy API",
@@ -1063,14 +987,7 @@
     "wrap_lines": "Tự động xuống dòng dài",
     "clear_confirm_title": "Xóa log",
     "title": "Trình xem Log",
-    "download_button": "Tải Log xuống",
-    "request_log_download_title": "Tải xuống Log yêu cầu",
-    "request_log_download_confirm": "Tải xuống log yêu cầu của ID {{id}}?",
     "clear_confirm": "Bạn có chắc muốn xóa toàn bộ log? Thao tác này không thể hoàn tác!",
-    "auto_refresh": "Tự động làm mới",
-    "load_more_hint": "Cuộn lên để tải thêm",
-    "filter_panel_expand": "Mở bộ lọc cấu trúc",
-    "filter_panel_collapse": "Thu gọn bộ lọc cấu trúc",
     "buffer_evicted": "Các bản ghi log cũ hơn đã bị xóa khỏi cache và không thể tìm kiếm tại đây"
   },
   "config_management": {
@@ -1646,7 +1563,6 @@
     "sensitive_word_comments": "Lưu {{path}} ở chế độ trực quan sẽ làm mất chú thích YAML. Bản nháp vẫn được giữ. Hãy chuyển sang trình chỉnh sửa mã nguồn để kiểm tra và lưu cả chú thích."
   },
   "quota_management": {
-    "title": "Quản lý Quota",
     "sort_label": "Sắp xếp",
     "sort_default": "Mặc định",
     "sort_soonest": "Sớm khôi phục nhất",
@@ -1720,9 +1636,6 @@
     "config_fields": "Trường cấu hình",
     "no_config_fields": "Plugin này không khai báo trường cấu hình trực quan.",
     "select_placeholder": "Chọn",
-    "array_item_placeholder": "Nhập phần tử mảng",
-    "add_array_item": "Thêm phần tử mảng",
-    "remove_array_item": "Xóa phần tử mảng",
     "delete_plugin": "Xóa",
     "delete_confirm_title": "Xóa plugin",
     "delete_confirm_message": "Xóa {{name}} ({{id}})? Thao tác này sẽ xóa file plugin cục bộ và cấu hình đã lưu.",
@@ -1742,10 +1655,6 @@
     "expected_array": "Nhập mảng JSON",
     "expected_object": "Nhập đối tượng JSON",
     "invalid_enum": "Chọn một trong các giá trị enum đã khai báo",
-    "version_label": "Phiên bản",
-    "author_label": "Tác giả",
-    "path_label": "Đường dẫn",
-    "open_resource": "Mở tài nguyên",
     "title": "Plugin",
     "global_on": "Plugin đang bật",
     "global_off": "Plugin đã tắt",
@@ -1854,8 +1763,7 @@
     "not_found": "Không tìm thấy trang plugin",
     "not_found_desc": "Trang plugin này không được khai báo trong danh sách plugin backend hiện tại.",
     "empty_src": "URL trang plugin trống",
-    "empty_src_desc": "Menu plugin này không cung cấp URL trang nhúng được.",
-    "title": "Trang plugin"
+    "empty_src_desc": "Menu plugin này không cung cấp URL trang nhúng được."
   },
   "system_info": {
     "models_title": "Model khả dụng",
@@ -1878,17 +1786,6 @@
     "clear_login_desc": "Xóa dữ liệu đăng nhập đã lưu cục bộ và đăng xuất.",
     "clear_login_button": "Xóa dữ liệu đăng nhập",
     "clear_login_confirm": "Xóa dữ liệu đăng nhập cục bộ và đăng xuất ngay?",
-    "last_update_label": "Cập nhật lần cuối:",
-    "cache_data": "Dữ liệu cache",
-    "real_time_data": "Dữ liệu thời gian thực",
-    "not_loaded": "Chưa tải",
-    "seconds_ago": "giây trước",
-    "version_check_title": "Kiểm tra cập nhật",
-    "version_check_desc": "Gọi endpoint /latest-version để so sánh với phiên bản máy chủ và xem có bản cập nhật không.",
-    "version_current_label": "Phiên bản hiện tại",
-    "version_latest_label": "Phiên bản mới nhất",
-    "version_check_idle": "Nhấn để kiểm tra cập nhật",
-    "version_checking": "Đang kiểm tra phiên bản mới nhất...",
     "title": "Thông tin Trung tâm Quản lý",
     "about_title": "Trung tâm Quản lý CLI Proxy API",
     "models_refresh_button": "Làm mới danh sách",
@@ -1897,9 +1794,6 @@
     "models_catalog_refresh_hint": "Cập nhật danh mục mô hình dùng chung cho mọi người để lấy thông tin mô hình mới nhất.",
     "models_catalog_refresh_success": "Đã cập nhật danh mục mô hình.",
     "models_catalog_refresh_failed": "Cập nhật danh mục mô hình thất bại",
-    "link_docs_desc": "Hướng dẫn và tutorial cấu hình",
-    "link_webui_repo_desc": "Mã nguồn frontend Trung tâm Quản lý",
-    "link_main_repo_desc": "Mã nguồn chương trình lõi CLI Proxy API",
     "copy_value": "Sao chép {{value}}",
     "models_catalog_sources_link": "Nguồn danh mục",
     "models_no_matches": "Không có mô hình phù hợp",
@@ -1926,9 +1820,7 @@
     "type_info": "Thông tin",
     "type_warning": "Cảnh báo",
     "type_error": "Lỗi",
-    "load_failed": "Tải thất bại",
-    "save_failed": "Lưu thất bại",
-    "add_failed": "Thêm thất bại"
+    "load_failed": "Tải thất bại"
   },
   "language": {
     "switch": "Ngôn ngữ",
@@ -1944,30 +1836,22 @@
     "switch": "Giao diện",
     "light": "Giấy len",
     "dark": "Tối",
-    "auto": "Theo hệ thống",
-    "switch_to_light": "Chuyển sang chế độ sáng",
-    "switch_to_dark": "Chuyển sang chế độ tối",
-    "white": "Trắng tinh"
+    "auto": "Theo hệ thống"
   },
   "sidebar": {
     "toggle_expand": "Mở rộng thanh bên",
     "toggle_collapse": "Thu gọn thanh bên",
     "expand": "Mở rộng",
-    "collapse": "Thu gọn",
-    "auth_files_count": "File xác thực: {{count}}"
+    "collapse": "Thu gọn"
   },
   "footer": {
     "api_version": "Phiên bản CLI Proxy API",
     "build_date": "Thời gian build",
-    "version": "Phiên bản giao diện quản lý",
-    "author": "Tác giả"
+    "version": "Phiên bản giao diện quản lý"
   },
   "providersPage": {
     "header": {
-      "title": "AI Provider",
-      "activeResources": "{{active}}/{{total}} tài nguyên đang hoạt động",
-      "providerFamilies": "{{count}} nhóm provider",
-      "updatedAt": "Cập nhật {{time}}"
+      "activeResources": "{{active}}/{{total}} tài nguyên đang hoạt động"
     },
     "actions": {
       "refresh": "Làm mới",
@@ -1980,13 +1864,11 @@
       "save": "Lưu",
       "create": "Tạo",
       "enable": "Bật",
-      "disable": "Tắt",
-      "clear": "Xóa"
+      "disable": "Tắt"
     },
     "categories": {
       "title": "Provider",
-      "activeCount": "{{active}}/{{total}} đang hoạt động",
-      "quickFill": "Điền nhanh"
+      "activeCount": "{{active}}/{{total}} đang hoạt động"
     },
     "providerNames": {
       "gemini": "Gemini",
@@ -2005,19 +1887,11 @@
       "models": "Model/Header",
       "status": "Trạng thái",
       "actions": "Hành động",
-      "metrics": {
-        "models": "Model",
-        "keys": "Key",
-        "headers": "Header"
-      },
+      "metrics": {},
       "empty": "Chưa có tài nguyên nào. Nhấn {{action}} để bắt đầu.",
       "filterPlaceholder": "Tìm key, URL, tiền tố…",
       "recentSuccess": "Yêu cầu gần nhất",
       "enabled": "Đã bật",
-      "prefix": "Tiền tố",
-      "websocketsTag": "WebSocket",
-      "cloakTag": "Cloak",
-      "cliProfileTag": "Hồ sơ CLI",
       "description": "Quản lý tài nguyên trong {{route}}"
     },
     "status": {
@@ -2078,7 +1952,6 @@
       "addApiKeyEntry": "Thêm mục key",
       "showApiKey": "Hiện API key",
       "hideApiKey": "Ẩn API key",
-      "disableCooling": "Tắt cooling",
       "modelImage": "Cho phép endpoint ảnh",
       "modelImageHint": "Cho phép model này trên /v1/images/generations và /v1/images/edits",
       "showAllEntries": "Hiện tất cả ({{count}})",
@@ -2111,10 +1984,7 @@
       "fingerprintProfileDefault": "Mặc định (do phía gọi kiểm soát)",
       "fingerprintProfileClaudeCodeCli": "Claude Code CLI",
       "fingerprintProfileHint": "Mặc định giữ nguyên prompt và header của phía gọi, hoặc chọn sử dụng dấu vân tay yêu cầu của Claude Code CLI.",
-      "headers": "Header",
-      "disableCoolingHint": "Chỉ tắt cửa sổ cooldown thất bại cho credential hoặc provider này",
-      "baseUrlRequiredHint": "Bắt buộc với provider này",
-      "disabledHint": "Gateway sẽ không dùng mục đã tắt"
+      "headers": "Header"
     },
     "delete": {
       "title": "Xóa tài nguyên",
@@ -2155,7 +2025,6 @@
       "selectAll": "Chọn kết quả tìm kiếm",
       "clearAll": "Bỏ chọn kết quả tìm kiếm",
       "selectedCount": "{{selected}} / {{total}}",
-      "alreadyAdded": "Đã thêm",
       "close": "Đóng",
       "apply": "Áp dụng ({{count}})",
       "applyChanges": "Áp dụng (+{{added}} / −{{removed}})",
@@ -2262,9 +2131,7 @@
         "continue-and-cooldown": "Tiếp tục và cooldown"
       }
     },
-    "modelCatalog": {
-      "notLoaded": "Chưa tải"
-    }
+    "modelCatalog": {}
   },
   "devin_quota": {
     "daily": "Giới hạn ngày",

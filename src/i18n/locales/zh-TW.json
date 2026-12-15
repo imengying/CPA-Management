@@ -58,30 +58,20 @@
     "more_info": "更多說明",
     "more_info_about": "關於「{{label}}」的說明"
   },
-  "title": {
-    "login": "CPA Manager",
-    "abbr": "CPAMC"
-  },
+  "title": {},
   "splash": {
     "title": "CPA Manager",
     "subtitle": "管理中心"
   },
   "login": {
-    "subtitle": "連線至 CLI Proxy API v8 或更新版本",
-    "connection_title": "連線位址",
     "connection_current": "目前位址",
-    "connection_auto_hint": "系統將自動使用目前存取位址進行連線",
     "custom_connection_label": "自訂連線位址",
     "custom_connection_placeholder": "例如: https://example.com:8317",
-    "custom_connection_hint": "預設使用目前存取位址，若需要可手動輸入其他位址。",
-    "use_current_address": "使用目前位址",
     "remember_password_label": "記住密碼",
     "management_key_label": "管理金鑰",
     "management_key_placeholder": "請輸入管理金鑰",
-    "connect_button": "連線",
     "submit_button": "登入",
     "submitting": "連線中...",
-    "error_title": "登入失敗",
     "error_backend_detail": "後端返回",
     "error_required": "請填寫完整的連線資訊",
     "error_invalid": "連線失敗，請檢查服務位址、管理介面和管理金鑰",
@@ -103,12 +93,7 @@
     "refresh_all": "全部重新整理",
     "logout": "登出"
   },
-  "connection": {
-    "title": "連線資訊",
-    "server_address": "伺服器位址:",
-    "management_key": "管理金鑰:",
-    "status": "連線狀態:"
-  },
+  "connection": {},
   "nav": {
     "dashboard": "儀表板",
     "ai_providers": "AI 供應商",
@@ -210,11 +195,6 @@
     "stat_success_hint": "視窗內共 {{total}} 次請求"
   },
   "basic_settings": {
-    "debug_enable": "啟用除錯模式",
-    "proxy_url_label": "代理 URL:",
-    "retry_count_label": "重試次數:",
-    "logging_to_file_enable": "啟用記錄到檔案",
-    "ws_auth_enable": "啟用 /ws/* 驗證",
     "routing_strategy_round_robin": "round-robin（輪詢）",
     "routing_strategy_weighted_round_robin": "weighted-round-robin（加權輪詢）",
     "routing_strategy_fill_first": "fill-first（優先填充）",
@@ -240,8 +220,6 @@
     "file_size": "大小",
     "file_modified": "修改時間",
     "card_select": "選取驗證檔案 {{name}}",
-    "card_toggle": "啟用驗證檔案 {{name}}",
-    "card_requests": "請求記錄",
     "cooldown_unknown": "冷卻狀態未知",
     "cooldown_models": "{{count}} 個模型冷卻",
     "cooldown_credential": "憑證級冷卻",
@@ -279,32 +257,12 @@
     "manual_refresh_failed": "提交「{{name}}」的憑證重新整理請求失敗：{{message}}",
     "delete_button": "刪除",
     "delete_confirm": "確定要刪除檔案",
-    "delete_all_confirm": "確定要刪除所有驗證檔案嗎？此操作無法還原！",
-    "delete_filtered_confirm": "確定要刪除篩選出的 {{type}} 驗證檔案嗎？此操作無法還原！",
-    "delete_problem_button": "刪除問題憑證",
-    "delete_problem_button_with_type": "刪除 {{type}} 問題憑證",
-    "delete_problem_confirm": "確定要刪除所有有問題的驗證檔案嗎？此操作無法還原！",
-    "delete_problem_filtered_confirm": "確定要刪除篩選出的有問題的 {{type}} 驗證檔案嗎？此操作無法還原！",
     "delete_filtered_result_button": "刪除篩選結果",
-    "delete_filtered_result_confirm": "確定要刪除目前篩選結果中的驗證檔案嗎？此操作無法還原！",
     "upload_error_json": "只能上傳 JSON 檔案",
     "upload_error_size": "檔案大小不能超過 {{maxSize}}",
     "upload_success": "檔案上傳成功",
     "download_success": "檔案下載成功",
     "delete_success": "檔案刪除成功",
-    "delete_all_success": "成功刪除",
-    "delete_filtered_success": "成功刪除 {{count}} 個 {{type}} 驗證檔案",
-    "delete_filtered_partial": "{{type}} 驗證檔案刪除完成，成功 {{success}} 個，失敗 {{failed}} 個",
-    "delete_filtered_none": "目前篩選類型（{{type}}）下沒有可刪除的驗證檔案",
-    "delete_problem_success": "成功刪除 {{count}} 個有問題的驗證檔案",
-    "delete_problem_filtered_success": "成功刪除 {{count}} 個有問題的 {{type}} 驗證檔案",
-    "delete_problem_partial": "有問題驗證檔案刪除完成，成功 {{success}} 個，失敗 {{failed}} 個",
-    "delete_problem_filtered_partial": "有問題的 {{type}} 驗證檔案刪除完成，成功 {{success}} 個，失敗 {{failed}} 個",
-    "delete_problem_none": "目前沒有可刪除的有問題驗證檔案",
-    "delete_problem_filtered_none": "目前篩選類型（{{type}}）下沒有可刪除的有問題驗證檔案",
-    "delete_filtered_result_success": "成功刪除 {{count}} 個篩選結果中的驗證檔案",
-    "delete_filtered_result_partial": "篩選結果刪除完成，成功 {{success}} 個，失敗 {{failed}} 個",
-    "delete_filtered_result_none": "目前篩選結果中沒有可刪除的驗證檔案",
     "pagination_prev": "上一頁",
     "pagination_next": "下一頁",
     "pagination_info": "第 {{current}} / {{total}} 頁 · 共 {{count}} 個檔案",
@@ -350,10 +308,8 @@
     "status_disabled_success": "已停用「{{name}}」",
     "batch_status_success": "已成功更新 {{count}} 個檔案",
     "batch_status_partial": "成功 {{success}} 個，失敗 {{failed}} 個",
-    "batch_delete_title": "刪除已選檔案",
     "batch_delete_confirm": "確定要刪除 {{count}} 個檔案嗎？",
     "batch_selected": "已選 {{count}} 項",
-    "batch_select_all": "全選",
     "batch_select_page": "全選目前頁",
     "batch_select_filtered": "全選篩選結果",
     "batch_invert_page": "反選目前頁",
@@ -400,7 +356,6 @@
     "quota_refresh_success": "已重新整理「{{name}}」的配額",
     "quota_refresh_failed": "重新整理「{{name}}」的配額失敗：{{message}}",
     "delete_title": "刪除檔案",
-    "delete_all_title": "刪除全部檔案",
     "weight_tooltip": "預設值為 1；小於或等於 0 時不參與加權調度；最大值為 1,000,000。填入後開啟加權輪詢設定即可生效。",
     "cooldown_reset_button": "清除冷卻",
     "cooldown_reset_hint": "清除此憑證的本機路由冷卻狀態",
@@ -435,8 +390,6 @@
     "policy_aliases_invalid": "請為每個新增或修改的列填寫非空模型名稱和別名。",
     "policy_rules_invalid": "請為每條修改的規則填寫正整數狀態碼、動作和至少一個非空比對條件。",
     "filter_iflow": "iFlow",
-    "models_unsupported": "目前版本不支援此功能",
-    "models_unsupported_desc": "請更新 CLI Proxy API 到最新版本後重試",
     "use_siwc_label": "使用 SIWC（use_siwc）",
     "use_siwc_hint": "啟用後使用已綁定的 SIWC 憑證。關閉僅停用 SIWC，不會刪除綁定資料；啟用前請先完成綁定。",
     "sync_catalog_button": "同步模型目錄",
@@ -444,20 +397,11 @@
     "sync_catalog_unchanged": "模型目錄同步成功，無變更。",
     "sync_catalog_failed": "同步模型目錄失敗",
     "weight_strategy_note": "需開啟<settingsLink>加權輪詢</settingsLink>才會生效。",
-    "headers_hint": "以 JSON 物件格式輸入自訂 HTTP 請求標頭，例如：{\"X-My-Header\": \"value\"}",
-    "note_hint": "選填，用於標記憑證用途或歸屬；留空則不寫入。",
     "batch_delete_result": "已刪除：{{success}}，未刪除：{{failed}}。",
     "filter_copilot": "GitHub Copilot",
     "filter_google-ultra": "Google(SIWG)"
   },
   "antigravity_subscription": {
-    "subscription_label": "訂閱",
-    "plan_badge": "方案 {{plan}}",
-    "loading_short": "方案...",
-    "error_badge": "方案錯誤",
-    "load_failed": "訂閱狀態取得失敗：{{message}}",
-    "missing_auth_index": "驗證檔案缺少 auth_index",
-    "empty_data": "暫無訂閱資料",
     "plan_unknown": "未知",
     "plan_free": "Free",
     "plan_pro": "Pro",
@@ -543,11 +487,7 @@
     "loading": "正在載入配額...",
     "load_failed": "配額取得失敗：{{message}}",
     "missing_auth_index": "驗證檔案缺少 auth_index",
-    "missing_account_id": "Codex 憑證缺少 ChatGPT 帳號 ID",
     "empty_windows": "暫無配額資料",
-    "no_access": "該憑證已無 Codex 存取權限（free）。",
-    "refresh_button": "重新整理配額",
-    "fetch_all": "取得全部",
     "primary_window": "5 小時限額",
     "secondary_window": "週限額",
     "team_secondary_window": "月度限額",
@@ -566,7 +506,6 @@
     "reset_credits_invalid_payload": "主動重置過期時間回應格式無效",
     "reset_button": "重置配額",
     "reset_confirm_title": "重置 Codex 配額",
-    "reset_confirm_message": "將消耗 1 次主動重置次數來重置「{{name}}」的 Codex 配額。是否繼續？",
     "reset_confirm_button": "確認重置",
     "reset_success": "已重置「{{name}}」的 Codex 配額",
     "reset_failed": "重置「{{name}}」的 Codex 配額失敗：{{message}}",
@@ -667,8 +606,6 @@
     "load_failed": "配額取得失敗：{{message}}",
     "missing_auth_index": "驗證檔案缺少 auth_index",
     "empty_data": "暫無配額資料",
-    "refresh_button": "重新整理配額",
-    "fetch_all": "取得全部",
     "weekly_limit": "週限額",
     "limit_window": "{{duration}} 限額",
     "limit_index": "限額 #{{index}}",
@@ -731,22 +668,11 @@
   },
   "oauth_excluded": {
     "title": "OAuth 模型停用",
-    "refresh": "重新整理",
-    "refreshing": "重新整理中...",
-    "provider_auto": "跟隨目前篩選",
     "models_label": "停用的模型",
-    "saving": "正在儲存...",
     "save_success": "模型停用已更新",
     "save_failed": "更新模型停用失敗",
-    "deleting": "正在刪除...",
     "no_models": "未設定停用模型",
     "list_empty_all": "暫無任何模型停用，選擇一個供應商開始設定。",
-    "list_empty_filtered": "目前篩選下沒有停用項，點擊「新增停用」新增。",
-    "disconnected": "請先連線伺服器以查看模型停用",
-    "load_failed": "載入模型停用失敗",
-    "scope_all": "目前範圍：全域（顯示所有供應商）",
-    "scope_provider": "目前範圍：{{provider}}",
-    "delete_title": "刪除模型停用",
     "upgrade_required": "目前 CPA 版本不支援 OAuth 模型停用，請升級 CPA 版本",
     "upgrade_required_title": "需要升級 CPA 版本",
     "upgrade_required_desc": "目前伺服器版本不支援取得 OAuth 模型停用功能，請升級到最新版本的 CPA（CLI Proxy API）後重試。"
@@ -825,8 +751,6 @@
     "view_mode": "檢視模式",
     "view_mode_diagram": "圖譜",
     "view_mode_list": "清單",
-    "delete_title": "刪除模型別名",
-    "model_source_unavailable": "暫時無法取得此提供商的模型清單，仍可手動輸入。",
     "mapping_row": "別名對應 {{number}}",
     "remove_mapping": "刪除第 {{number}} 條別名對應",
     "model_source_unsupported": "目前 CPA 版本不支援取得模型清單（仍可手動輸入）。",
@@ -1106,14 +1030,7 @@
     "wrap_lines": "長日誌自動換行",
     "buffer_evicted": "較早記錄已移出快取，無法在此檢索",
     "title": "記錄檢視",
-    "download_button": "下載記錄",
-    "request_log_download_title": "下載封包",
-    "request_log_download_confirm": "是否要下載 id 為 {{id}} 的封包？",
-    "clear_confirm": "確定要清空所有記錄嗎？此操作無法還原！",
-    "auto_refresh": "自動重新整理",
-    "load_more_hint": "向上滾動載入更多",
-    "filter_panel_expand": "展開結構化篩選",
-    "filter_panel_collapse": "收起結構化篩選"
+    "clear_confirm": "確定要清空所有記錄嗎？此操作無法還原！"
   },
   "config_management": {
     "title": "設定面板",
@@ -1688,7 +1605,6 @@
     "sensitive_word_comments": "在視覺化模式儲存 {{path}} 會遺失 YAML 註解。草稿已保留，請切換到原始碼編輯器，核對後儲存以保留註解。"
   },
   "quota_management": {
-    "title": "配額管理",
     "sort_label": "排序",
     "sort_default": "預設",
     "sort_soonest": "最快恢復優先",
@@ -1752,11 +1668,7 @@
     "oauth": "OAuth",
     "status_effective": "生效中",
     "status_inactive": "未生效",
-    "version_label": "版本",
-    "author_label": "作者",
-    "path_label": "路徑",
     "edit_config": "編輯設定",
-    "open_resource": "開啟資源",
     "open_repository": "開啟倉庫",
     "config_title": "設定 {{name}}",
     "base_settings": "基礎設定",
@@ -1766,9 +1678,6 @@
     "config_fields": "設定欄位",
     "no_config_fields": "該插件沒有宣告可視化設定欄位。",
     "select_placeholder": "請選擇",
-    "array_item_placeholder": "輸入陣列項目",
-    "add_array_item": "新增陣列項目",
-    "remove_array_item": "刪除陣列項目",
     "delete_plugin": "刪除",
     "delete_confirm_title": "刪除插件",
     "delete_confirm_message": "確定刪除 {{name}}（{{id}}）嗎？這會移除本機插件檔案和已儲存設定。",
@@ -1890,7 +1799,6 @@
     "gate_step3_action": "安裝此插件"
   },
   "plugin_resource": {
-    "title": "插件頁面",
     "page_count": "{{count}} 個頁面",
     "load_failed": "載入插件頁面失敗",
     "unavailable": "插件頁面不可用",
@@ -1900,24 +1808,13 @@
     "empty_src_desc": "此插件選單未提供可嵌入的頁面位址。"
   },
   "system_info": {
-    "last_update_label": "最後更新:",
-    "cache_data": "快取資料",
-    "real_time_data": "即時資料",
-    "not_loaded": "未載入",
-    "seconds_ago": "秒前",
     "models_title": "可用模型清單",
     "models_desc": "點選「重新整理清單」查看最新可用模型；找不到新模型時，可嘗試「更新模型目錄」。",
     "models_loading": "正在載入可用模型...",
     "models_empty": "目前沒有可用模型",
     "models_error": "取得模型清單失敗",
     "models_count": "可用模型 {{count}} 個",
-    "version_check_title": "版本檢查",
-    "version_check_desc": "呼叫 /latest-version 介面比對伺服器版本，提示是否有可用更新。",
-    "version_current_label": "目前版本",
-    "version_latest_label": "最新版本",
     "version_check_button": "檢查更新",
-    "version_check_idle": "點擊檢查更新",
-    "version_checking": "正在檢查最新版本...",
     "version_update_available": "有新版本可用：{{version}}",
     "version_is_latest": "目前已是最新版本",
     "version_check_error": "檢查更新失敗",
@@ -1939,9 +1836,6 @@
     "models_catalog_refresh_hint": "更新所有使用者共用的模型目錄，取得最新模型資訊。",
     "models_catalog_refresh_success": "模型目錄更新完成。",
     "models_catalog_refresh_failed": "模型目錄更新失敗",
-    "link_docs_desc": "設定指南和使用說明",
-    "link_webui_repo_desc": "管理中心前端介面原始碼",
-    "link_main_repo_desc": "CLI Proxy API 核心程式原始碼",
     "copy_value": "複製 {{value}}",
     "models_catalog_sources_link": "目錄來源",
     "models_no_matches": "沒有符合的模型",
@@ -1960,7 +1854,6 @@
     "connection_required": "請先建立連線",
     "refresh_failed": "重新整理失敗",
     "load_failed": "載入失敗",
-    "save_failed": "儲存失敗",
     "update_failed": "更新失敗",
     "delete_failed": "刪除失敗",
     "upload_failed": "上傳失敗",
@@ -1969,8 +1862,7 @@
     "commercial_mode_restart_required": "商業模式開關已變更，請重啟服務後生效",
     "copy_failed": "複製失敗",
     "link_copied": "已複製",
-    "trusted_proxies_restart_required": "可信任代理設定已儲存，重新啟動後端後生效。",
-    "add_failed": "新增失敗"
+    "trusted_proxies_restart_required": "可信任代理設定已儲存，重新啟動後端後生效。"
   },
   "language": {
     "switch": "語言",
@@ -1986,30 +1878,22 @@
     "switch": "主題",
     "light": "淺色",
     "dark": "深色",
-    "switch_to_light": "切換到淺色模式",
-    "switch_to_dark": "切換到深色模式",
-    "auto": "跟隨系統",
-    "white": "純白"
+    "auto": "跟隨系統"
   },
   "sidebar": {
     "toggle_expand": "展開側邊欄",
     "toggle_collapse": "收起側邊欄",
     "expand": "展開",
-    "collapse": "收起",
-    "auth_files_count": "驗證檔案：{{count}} 個"
+    "collapse": "收起"
   },
   "footer": {
     "api_version": "CLI Proxy API 版本",
     "build_date": "建置時間",
-    "version": "管理面板版本",
-    "author": "作者"
+    "version": "管理面板版本"
   },
   "providersPage": {
     "header": {
-      "title": "AI 提供商",
-      "activeResources": "{{active}}/{{total}} 個活躍資源",
-      "providerFamilies": "{{count}} 個提供商家族",
-      "updatedAt": "更新於 {{time}}"
+      "activeResources": "{{active}}/{{total}} 個活躍資源"
     },
     "actions": {
       "refresh": "重新整理",
@@ -2018,7 +1902,6 @@
       "edit": "編輯",
       "view": "檢視",
       "delete": "刪除",
-      "clear": "清空",
       "cancel": "取消",
       "save": "儲存",
       "create": "建立",
@@ -2027,8 +1910,7 @@
     },
     "categories": {
       "title": "提供商",
-      "activeCount": "{{active}}/{{total}} 活躍",
-      "quickFill": "快速接入"
+      "activeCount": "{{active}}/{{total}} 活躍"
     },
     "providerNames": {
       "meta": "Muse (Meta)",
@@ -2049,17 +1931,9 @@
       "status": "狀態",
       "enabled": "啟用",
       "actions": "操作",
-      "metrics": {
-        "models": "模型",
-        "keys": "金鑰",
-        "headers": "請求標頭"
-      },
+      "metrics": {},
       "empty": "尚未新增設定,點擊{{action}}開始。",
       "filterPlaceholder": "搜尋金鑰、位址、模型…",
-      "prefix": "前綴",
-      "websocketsTag": "WebSockets",
-      "cloakTag": "Cloak",
-      "cliProfileTag": "CLI 指紋",
       "description": "在 {{route}} 下管理資源"
     },
     "status": {
@@ -2120,7 +1994,6 @@
       "addApiKeyEntry": "新增金鑰條目",
       "showApiKey": "顯示金鑰",
       "hideApiKey": "隱藏金鑰",
-      "disableCooling": "停用冷卻調度",
       "modelImage": "允許圖片端點",
       "modelImageHint": "允許該模型用於 /v1/images/generations 和 /v1/images/edits",
       "showAllEntries": "顯示全部（{{count}}）",
@@ -2153,10 +2026,7 @@
         "weightInteger": "調度權重必須是整數",
         "weightMax": "調度權重不能超過 {{max}}"
       },
-      "testModelHint": "僅用於連通性測試,不會被儲存",
-      "disableCoolingHint": "僅對目前憑證或提供商停用失敗後的冷卻視窗",
-      "baseUrlRequiredHint": "此提供商需要填寫服務位址",
-      "disabledHint": "停用後不會被閘道使用"
+      "testModelHint": "僅用於連通性測試,不會被儲存"
     },
     "delete": {
       "title": "刪除資源",
@@ -2197,7 +2067,6 @@
       "selectAll": "選取搜尋結果",
       "clearAll": "取消選取搜尋結果",
       "selectedCount": "{{selected}} / {{total}}",
-      "alreadyAdded": "已新增",
       "close": "關閉",
       "apply": "套用 ({{count}})",
       "applyChanges": "套用 (+{{added}} / −{{removed}})",
@@ -2304,9 +2173,7 @@
         "continue-and-cooldown": "繼續並冷卻"
       }
     },
-    "modelCatalog": {
-      "notLoaded": "未載入"
-    }
+    "modelCatalog": {}
   },
   "claude_reset": {
     "expiry_title": "主動重置過期時間（{{timezone}}）",

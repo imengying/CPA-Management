@@ -58,30 +58,20 @@
     "more_info": "Daha fazla bilgi",
     "more_info_about": "{{label}} hakkında bilgi"
   },
-  "title": {
-    "login": "CLIProxyAPI Yönetim Merkezi",
-    "abbr": "CPAMC"
-  },
+  "title": {},
   "splash": {
     "title": "CLIProxyAPI",
     "subtitle": "Yönetim Merkezi"
   },
   "login": {
-    "subtitle": "CLI Proxy API v8 veya sonraki bir sürüme bağlanın",
-    "connection_title": "Bağlantı Adresi",
     "connection_current": "Geçerli URL",
-    "connection_auto_hint": "Sistem Bağlantı için Geçerli URL Değerini Otomatik Kullanır",
     "custom_connection_label": "Özel Bağlantı URL'si",
     "custom_connection_placeholder": "Örnek: https://example.com:8317",
-    "custom_connection_hint": "Varsayılan Olarak Geçerli URL Kullanılır. Gerekirse Buradan Değiştir.",
-    "use_current_address": "Geçerli URL’yi Kullan",
     "remember_password_label": "Parolayı Hatırla",
     "management_key_label": "Yönetim Anahtarı",
     "management_key_placeholder": "Yönetim Anahtarını Gir",
-    "connect_button": "Bağlan",
     "submit_button": "Giriş",
     "submitting": "Bağlanıyor...",
-    "error_title": "Giriş Başarısız",
     "error_backend_detail": "Arka Uç Yanıtı",
     "error_required": "Lütfen Bağlantı Bilgilerini Eksiksiz Doldur",
     "error_invalid": "Bağlantı Başarısız. Sunucu Adresini, Management API Değerini ve Yönetim Anahtarını Kontrol Et",
@@ -103,12 +93,7 @@
     "refresh_all": "Tümünü Yenile",
     "logout": "Çıkış"
   },
-  "connection": {
-    "title": "Bağlantı Bilgileri",
-    "server_address": "Sunucu Adresi:",
-    "management_key": "Yönetim Anahtarı:",
-    "status": "Bağlantı Durumu:"
-  },
+  "connection": {},
   "nav": {
     "dashboard": "Pano",
     "ai_providers": "AI Sağlayıcıları",
@@ -210,11 +195,6 @@
     "stat_success_hint": "Penceredeki {{total}} İstek Genelinde"
   },
   "basic_settings": {
-    "debug_enable": "Hata Ayıklama Modunu Etkinleştir",
-    "proxy_url_label": "Proxy URL:",
-    "retry_count_label": "Yeniden Deneme Sayısı:",
-    "logging_to_file_enable": "Dosyaya Günlük Tutmayı Etkinleştir",
-    "ws_auth_enable": "/ws/* için Kimlik Doğrulama İste",
     "routing_strategy_round_robin": "Round-Robin (Döngü)",
     "routing_strategy_weighted_round_robin": "Weighted-Round-Robin (Ağırlıklı Döngü)",
     "routing_strategy_fill_first": "Fill-First (Önceliklendir)",
@@ -240,8 +220,6 @@
     "file_size": "Boyut",
     "file_modified": "Değiştirilme",
     "card_select": "{{name}} Kimlik Bilgisini Seç",
-    "card_toggle": "{{name}} Kimlik Bilgisini Etkinleştir",
-    "card_requests": "İstekler",
     "cooldown_unknown": "Soğuma Durumu Bilinmiyor",
     "cooldown_models_one": "{{count}} Model Soğuyor",
     "cooldown_models_other": "{{count}} Model Soğuyor",
@@ -281,32 +259,12 @@
     "manual_refresh_failed": "“{{name}}” için Kimlik Bilgisi Yenilemesi İstenemedi: {{message}}",
     "delete_button": "Sil",
     "delete_confirm": "Dosyayı Silmek İstediğinden Emin Misin",
-    "delete_all_confirm": "Tüm Kimlik Dosyalarını Silmek İstediğinden Emin Misin? Bu İşlem Geri Alınamaz!",
-    "delete_filtered_confirm": "Tüm {{type}} Kimlik Dosyalarını Silmek İstediğinden Emin Misin? Bu İşlem Geri Alınamaz!",
-    "delete_problem_button": "Sorunlu Dosyaları Sil",
-    "delete_problem_button_with_type": "Sorunlu {{type}} Dosyalarını Sil",
-    "delete_problem_confirm": "Tüm Sorunlu Kimlik Dosyalarını Silmek İstediğinden Emin Misin? Bu İşlem Geri Alınamaz!",
-    "delete_problem_filtered_confirm": "Tüm Sorunlu {{type}} Kimlik Dosyalarını Silmek İstediğinden Emin Misin? Bu İşlem Geri Alınamaz!",
     "delete_filtered_result_button": "Süzülmüş Sonuçları Sil",
-    "delete_filtered_result_confirm": "Geçerli Süzülmüş Sonuçlardaki Kimlik Dosyalarını Silmek İstediğinden Emin Misin? Bu İşlem Geri Alınamaz!",
     "upload_error_json": "Yalnızca JSON Dosyalarına İzin Verilir",
     "upload_error_size": "Dosya Boyutu {{maxSize}} Değerini Aşamaz",
     "upload_success": "Dosya Başarıyla Yüklendi",
     "download_success": "Dosya Başarıyla İndirildi",
     "delete_success": "Dosya Başarıyla Silindi",
-    "delete_all_success": "Başarıyla Silindi",
-    "delete_filtered_success": "{{count}} {{type}} Kimlik Dosyası Başarıyla Silindi",
-    "delete_filtered_partial": "{{type}} Kimlik Dosyası Silme Bitti: {{success}} Başarılı, {{failed}} Başarısız",
-    "delete_filtered_none": "Geçerli Süzgeçte Silinebilir Kimlik Dosyası Yok ({{type}})",
-    "delete_problem_success": "{{count}} Sorunlu Kimlik Dosyası Başarıyla Silindi",
-    "delete_problem_filtered_success": "{{count}} Sorunlu {{type}} Kimlik Dosyası Başarıyla Silindi",
-    "delete_problem_partial": "Sorunlu Kimlik Dosyası Silme Bitti: {{success}} Başarılı, {{failed}} Başarısız",
-    "delete_problem_filtered_partial": "Sorunlu {{type}} Kimlik Dosyası Silme Bitti: {{success}} Başarılı, {{failed}} Başarısız",
-    "delete_problem_none": "Geçerli Süzgeçte Silinebilir Sorunlu Kimlik Dosyası Yok",
-    "delete_problem_filtered_none": "Geçerli Süzgeçte Silinebilir Sorunlu {{type}} Kimlik Dosyası Yok",
-    "delete_filtered_result_success": "Süzülmüş Sonuçlardan {{count}} Kimlik Dosyası Başarıyla Silindi",
-    "delete_filtered_result_partial": "Süzülmüş Sonuç Silme Bitti: {{success}} Başarılı, {{failed}} Başarısız",
-    "delete_filtered_result_none": "Geçerli Süzülmüş Sonuçlarda Silinebilir Kimlik Dosyası Yok",
     "pagination_prev": "Önceki",
     "pagination_next": "Sonraki",
     "pagination_info": "Sayfa {{current}} / {{total}} · {{count}} Dosya",
@@ -352,10 +310,8 @@
     "status_disabled_success": "“{{name}}” Devre Dışı Bırakıldı",
     "batch_status_success": "{{count}} Dosya Başarıyla Güncellendi",
     "batch_status_partial": "{{success}} Güncellendi, {{failed}} Başarısız",
-    "batch_delete_title": "Seçili Dosyaları Sil",
     "batch_delete_confirm": "{{count}} Dosyayı Silmek İstediğinden Emin Misin?",
     "batch_selected": "{{count}} Seçili",
-    "batch_select_all": "Tümünü Seç",
     "batch_select_page": "Sayfayı Seç",
     "batch_select_filtered": "Süzülmüşleri Seç",
     "batch_invert_page": "Sayfa Seçimini Ters Çevir",
@@ -402,7 +358,6 @@
     "quota_refresh_success": "“{{name}}” için Kota Yenilendi",
     "quota_refresh_failed": "“{{name}}” için Kota Yenilenemedi: {{message}}",
     "delete_title": "Dosyayı Sil",
-    "delete_all_title": "Tüm Dosyaları Sil",
     "weight_tooltip": "Varsayılan 1. 0 veya Altındaki Değerler Bu Kimlik Bilgisini Ağırlıklı Zamanlamanın Dışında Bırakır. Üst Sınır 1.000.000. Değer Girdikten Sonra Etki Etmesi için Ağırlıklı Round Robin Etkinleştir.",
     "cooldown_reset_button": "Soğumayı Temizle",
     "cooldown_reset_hint": "Bu Kimlik Bilgisinin Yerel Yönlendirme Soğumasını Temizle",
@@ -437,8 +392,6 @@
     "policy_aliases_invalid": "Her Yeni veya Düzenlenen Satır için Boş Olmayan Bir Model Adı ve Takma Ad Gir.",
     "policy_rules_invalid": "Düzenlenen Her Kuralı Pozitif Bir Durum, Bir Eylem ve En Az Bir Boş Olmayan Eşleşme Koşuluyla Tamamla.",
     "filter_iflow": "iFlow",
-    "models_unsupported": "Bu Özellik Geçerli Sürümde Desteklenmiyor",
-    "models_unsupported_desc": "CLIProxyAPI Sürümünü En Sona Güncelle ve Yeniden Dene",
     "use_siwc_label": "SIWC Kullan (use_siwc)",
     "use_siwc_hint": "Etkinleştirildiğinde Bağlı SIWC Kimlik Bilgisini Kullanır. Kapatmak Yalnızca SIWC'yi Devre Dışı Bırakır ve Bağlama Verilerini Korur. Etkinleştirmeden Önce Bağlamayı Tamamla.",
     "sync_catalog_button": "Model kataloğunu eşitle",
@@ -446,20 +399,11 @@
     "sync_catalog_unchanged": "Model kataloğu eşitlendi. Değişiklik yok.",
     "sync_catalog_failed": "Model kataloğu eşitlenemedi",
     "weight_strategy_note": "Yalnızca <settingsLink>Ağırlıklı Round Robin</settingsLink> Etkinken Geçerlidir.",
-    "headers_hint": "Özel HTTP Üst Bilgilerini JSON Nesnesi Olarak Gir. Ör. {\"X-My-Header\": \"value\"}",
-    "note_hint": "İsteğe Bağlı. Bu Kimlik Bilgisinin Amacını veya Sahibini Anlatmak için Kullanılır. Atlamak için Boş Bırak.",
     "batch_delete_result": "Silinen: {{success}}. Silinmeyen: {{failed}}.",
     "filter_copilot": "GitHub Copilot",
     "filter_google-ultra": "Google(SIWG)"
   },
   "antigravity_subscription": {
-    "subscription_label": "Abonelik",
-    "plan_badge": "Plan {{plan}}",
-    "loading_short": "Plan...",
-    "error_badge": "Plan hatası",
-    "load_failed": "Abonelik kontrolü başarısız: {{message}}",
-    "missing_auth_index": "Kimlik doğrulama dosyasında auth_index eksik",
-    "empty_data": "Abonelik verisi yok",
     "plan_unknown": "Bilinmiyor",
     "plan_free": "Ücretsiz",
     "plan_pro": "Pro",
@@ -545,11 +489,7 @@
     "loading": "Kota Yükleniyor...",
     "load_failed": "Kota Yüklenemedi: {{message}}",
     "missing_auth_index": "Kimlik Dosyasında auth_index Eksik",
-    "missing_account_id": "Codex Kimlik Bilgisinde ChatGPT Hesap Kimliği Eksik",
     "empty_windows": "Kullanılabilir Kota Verisi Yok",
-    "no_access": "Bu Kimlik Bilgisinin Codex Erişimi Yok (Plan: Ücretsiz).",
-    "refresh_button": "Kotayı Yenile",
-    "fetch_all": "Tümünü Getir",
     "primary_window": "5 Saatlik Sınır",
     "secondary_window": "Haftalık Sınır",
     "team_secondary_window": "Aylık Sınır",
@@ -568,7 +508,6 @@
     "reset_credits_invalid_payload": "Geçersiz Elle Sıfırlama Bitiş Yanıtı",
     "reset_button": "Kotayı Sıfırla",
     "reset_confirm_title": "Codex Kotasını Sıfırla",
-    "reset_confirm_message": "“{{name}}” için Codex Kotasını Sıfırlamak üzere 1 Elle Sıfırlama Tüketilir. Devam Edilsin Mi?",
     "reset_confirm_button": "Kotayı Sıfırla",
     "reset_success": "“{{name}}” için Codex Kotası Sıfırlandı",
     "reset_failed": "“{{name}}” için Codex Kotası Sıfırlanamadı: {{message}}",
@@ -669,8 +608,6 @@
     "load_failed": "Kota Yüklenemedi: {{message}}",
     "missing_auth_index": "Kimlik Dosyasında auth_index Eksik",
     "empty_data": "Kullanılabilir Kota Verisi Yok",
-    "refresh_button": "Kotayı Yenile",
-    "fetch_all": "Tümünü Getir",
     "weekly_limit": "Haftalık Sınır",
     "limit_window": "{{duration}} Sınırı",
     "limit_index": "Sınır #{{index}}",
@@ -733,22 +670,11 @@
   },
   "oauth_excluded": {
     "title": "OAuth Model Devre Dışı Bırakma",
-    "refresh": "Yenile",
-    "refreshing": "Yenileniyor...",
-    "provider_auto": "Geçerli filtreyi izle",
     "models_label": "Devre Dışı Bırakılacak Modeller",
-    "saving": "Kaydediliyor...",
     "save_success": "Model Devre Dışı Bırakma Güncellendi",
     "save_failed": "Model Devre Dışı Bırakma Güncellenemedi",
-    "deleting": "Siliniyor...",
     "no_models": "Yapılandırılmış Devre Dışı Model Yok",
     "list_empty_all": "Henüz Devre Dışı Model Yok. Başlamak için Bir Sağlayıcı Seç.",
-    "list_empty_filtered": "Bu kapsamda devre dışı bırakılan öğe yok; eklemek için “Devre Dışı Bırakma Ekle”ye tıklayın.",
-    "disconnected": "Model devre dışı bırakma ayarlarını görmek için sunucuya bağlanın",
-    "load_failed": "Model devre dışı bırakma ayarları yüklenemedi",
-    "scope_all": "Kapsam: Tüm sağlayıcılar",
-    "scope_provider": "Kapsam: {{provider}}",
-    "delete_title": "Model Devre Dışı Bırakma Ayarını Sil",
     "upgrade_required": "Geçerli CPA Sürümü OAuth Model Devre Dışı Bırakmayı Desteklemiyor. Lütfen Yükselt.",
     "upgrade_required_title": "Lütfen CLIProxyAPI Sürümünü Yükselt",
     "upgrade_required_desc": "Geçerli Sunucu Sürümü OAuth Model Devre Dışı Bırakmayı Getirmeyi Desteklemiyor. En Son CPA (CLIProxyAPI) Sürümüne Yükselt ve Yeniden Dene."
@@ -827,8 +753,6 @@
     "view_mode": "Görünüm modu",
     "view_mode_diagram": "Diyagram",
     "view_mode_list": "Liste",
-    "delete_title": "Model Takma Adlarını Sil",
-    "model_source_unavailable": "Bu sağlayıcının model listesi kullanılamıyor. Modelleri elle girebilirsiniz.",
     "mapping_row": "Takma Ad Eşlemesi {{number}}",
     "remove_mapping": "Takma Ad Eşlemesi {{number}} Sil",
     "model_source_unsupported": "Geçerli CPA Sürümü Model Listelerini Getirmeyi Desteklemiyor (Elle Giriş Yine Çalışır).",
@@ -1108,14 +1032,7 @@
     "wrap_lines": "Uzun Satırları Sar",
     "buffer_evicted": "Eski Günlükler Önbellekten Kaldırıldı ve Burada Aranamaz",
     "title": "Günlük Görüntüleyici",
-    "download_button": "Günlükleri İndir",
-    "request_log_download_title": "İstek Günlüğünü İndir",
-    "request_log_download_confirm": "{{id}} Kimliği için İstek Günlüğü İndirilsin Mi?",
-    "clear_confirm": "Tüm Günlükleri Temizlemek İstediğinden Emin Misin? Bu Eylem Geri Alınamaz!",
-    "auto_refresh": "Otomatik Yenile",
-    "load_more_hint": "Daha Fazla Yüklemek için Yukarı Kaydır",
-    "filter_panel_expand": "Yapılandırılmış Süzgeçleri Genişlet",
-    "filter_panel_collapse": "Yapılandırılmış Süzgeçleri Daralt"
+    "clear_confirm": "Tüm Günlükleri Temizlemek İstediğinden Emin Misin? Bu Eylem Geri Alınamaz!"
   },
   "config_management": {
     "title": "Yapılandırma Paneli",
@@ -1690,7 +1607,6 @@
     "sensitive_word_comments": "{{path}} görsel modda kaydedilirse YAML yorumları silinir. Taslağınız korundu. Yorumları kaybetmeden gözden geçirip kaydetmek için kaynak düzenleyicisine geçin."
   },
   "quota_management": {
-    "title": "Kota Yönetimi",
     "sort_label": "Sırala",
     "sort_default": "Varsayılan",
     "sort_soonest": "En Yakın Toparlanma",
@@ -1754,11 +1670,7 @@
     "oauth": "OAuth",
     "status_effective": "Geçerli",
     "status_inactive": "Etkin Değil",
-    "version_label": "Sürüm",
-    "author_label": "Yazar",
-    "path_label": "Yol",
     "edit_config": "Yapılandırmayı Düzenle",
-    "open_resource": "Kaynağı aç",
     "open_repository": "Depoyu Aç",
     "config_title": "{{name}} Yapılandır",
     "base_settings": "Temel Ayarlar",
@@ -1768,9 +1680,6 @@
     "config_fields": "Yapılandırma Alanları",
     "no_config_fields": "Bu Eklenti Görsel Yapılandırma Alanı Bildirmiyor.",
     "select_placeholder": "Seç",
-    "array_item_placeholder": "Dizi Öğesi Gir",
-    "add_array_item": "Dizi Öğesi Ekle",
-    "remove_array_item": "Dizi Öğesini Kaldır",
     "delete_plugin": "Sil",
     "delete_confirm_title": "Eklentiyi Sil",
     "delete_confirm_message": "{{name}} ({{id}}) Silinsin Mi? Bu, Yerel Eklenti Dosyasını ve Kayıtlı Yapılandırmayı Kaldırır.",
@@ -1892,7 +1801,6 @@
     "gate_step3_action": "Bu Eklentiyi Kur"
   },
   "plugin_resource": {
-    "title": "Eklenti Sayfası",
     "page_count": "{{count}} Sayfa",
     "load_failed": "Eklenti Sayfası Yüklenemedi",
     "unavailable": "Eklenti Sayfası Kullanılamaz",
@@ -1902,24 +1810,13 @@
     "empty_src_desc": "Bu Eklenti Menüsü Gömülebilir Bir Sayfa URL'si Sağlamıyor."
   },
   "system_info": {
-    "last_update_label": "Son Güncelleme:",
-    "cache_data": "Önbellekteki Veriler",
-    "real_time_data": "Gerçek Zamanlı Veriler",
-    "not_loaded": "Yüklenmedi",
-    "seconds_ago": "saniye önce",
     "models_title": "Kullanılabilir Modeller",
     "models_desc": "“Listeyi yenile”ye tıklayarak güncel kullanılabilir modelleri görüntüleyin. Yeni bir model görünmüyorsa “Model kataloğunu güncelle”yi deneyin.",
     "models_loading": "Kullanılabilir Modeller Yükleniyor...",
     "models_empty": "Henüz kullanılabilir model yok.",
     "models_error": "Model Listesi Yüklenemedi",
     "models_count": "{{count}} Kullanılabilir Model",
-    "version_check_title": "Güncelleme Kontrolü",
-    "version_check_desc": "Sunucu sürümüyle karşılaştırmak ve güncelleme olup olmadığını görmek için /latest-version uç noktasını sorgular.",
-    "version_current_label": "Geçerli sürüm",
-    "version_latest_label": "En son sürüm",
     "version_check_button": "Güncellemeleri Kontrol Et",
-    "version_check_idle": "Güncellemeleri kontrol etmek için tıklayın",
-    "version_checking": "En son sürüm kontrol ediliyor...",
     "version_update_available": "Bir Güncelleme Var: {{version}}",
     "version_is_latest": "En Son Sürümdesin",
     "version_check_error": "Güncelleme Kontrolü Başarısız",
@@ -1941,9 +1838,6 @@
     "models_catalog_refresh_hint": "En son model bilgilerini almak için tüm kullanıcıların paylaştığı model kataloğunu güncelleyin.",
     "models_catalog_refresh_success": "Model kataloğu güncellendi.",
     "models_catalog_refresh_failed": "Model kataloğu güncellenemedi",
-    "link_docs_desc": "Yapılandırma Dersleri ve Kılavuzlar",
-    "link_webui_repo_desc": "Yönetim Merkezi Ön Uç Kaynak Kodu",
-    "link_main_repo_desc": "CLIProxyAPI Çekirdek Program Kaynak Kodu",
     "copy_value": "{{value}} değerini kopyala",
     "models_catalog_sources_link": "Katalog kaynakları",
     "models_no_matches": "Eşleşen model yok",
@@ -1962,7 +1856,6 @@
     "connection_required": "Lütfen Önce Bağlantı Kur",
     "refresh_failed": "Yenileme Başarısız",
     "load_failed": "Yükleme başarısız",
-    "save_failed": "Kaydetme başarısız",
     "update_failed": "Güncelleme Başarısız",
     "delete_failed": "Silme Başarısız",
     "upload_failed": "Yükleme Başarısız",
@@ -1971,8 +1864,7 @@
     "commercial_mode_restart_required": "Ticari Mod Ayarı Değişti. Etki Etmesi için Hizmeti Yeniden Başlat",
     "copy_failed": "Kopyalama Başarısız",
     "link_copied": "Bağlantı Panoya Kopyalandı",
-    "trusted_proxies_restart_required": "Güvenilen Proxy Ayarları Kaydedildi. Uygulamak için Arka Ucu Yeniden Başlat.",
-    "add_failed": "Ekleme Başarısız"
+    "trusted_proxies_restart_required": "Güvenilen Proxy Ayarları Kaydedildi. Uygulamak için Arka Ucu Yeniden Başlat."
   },
   "language": {
     "switch": "Dil",
@@ -1988,30 +1880,22 @@
     "switch": "Tema",
     "light": "Yün Kağıt",
     "dark": "Koyu",
-    "switch_to_light": "Açık temaya geç",
-    "switch_to_dark": "Koyu temaya geç",
-    "auto": "Sistemi İzle",
-    "white": "Saf Beyaz"
+    "auto": "Sistemi İzle"
   },
   "sidebar": {
     "toggle_expand": "Kenar Çubuğunu Genişlet",
     "toggle_collapse": "Kenar Çubuğunu Daralt",
     "expand": "Genişlet",
-    "collapse": "Daralt",
-    "auth_files_count": "Kimlik Doğrulama Dosyaları: {{count}}"
+    "collapse": "Daralt"
   },
   "footer": {
     "api_version": "CLIProxyAPI Sürümü",
     "build_date": "Derleme Zamanı",
-    "version": "Yönetim Arayüzü Sürümü",
-    "author": "Yazar"
+    "version": "Yönetim Arayüzü Sürümü"
   },
   "providersPage": {
     "header": {
-      "title": "AI Sağlayıcıları",
-      "activeResources": "{{active}} / {{total}} Aktif Kaynak",
-      "providerFamilies": "{{count}} Sağlayıcı Ailesi",
-      "updatedAt": "Güncellendi {{time}}"
+      "activeResources": "{{active}} / {{total}} Aktif Kaynak"
     },
     "actions": {
       "refresh": "Yenile",
@@ -2020,7 +1904,6 @@
       "edit": "Düzenle",
       "view": "Gör",
       "delete": "Sil",
-      "clear": "Temizle",
       "cancel": "İptal",
       "save": "Kaydet",
       "create": "Oluştur",
@@ -2029,8 +1912,7 @@
     },
     "categories": {
       "title": "Sağlayıcılar",
-      "activeCount": "{{active}} / {{total}} Aktif",
-      "quickFill": "Hızlı Doldur"
+      "activeCount": "{{active}} / {{total}} Aktif"
     },
     "providerNames": {
       "meta": "Muse (Meta)",
@@ -2051,17 +1933,9 @@
       "status": "Durum",
       "enabled": "Etkin",
       "actions": "Eylemler",
-      "metrics": {
-        "models": "Modeller",
-        "keys": "Anahtarlar",
-        "headers": "Üst Bilgiler"
-      },
+      "metrics": {},
       "empty": "Henüz sağlayıcı eklenmedi. Başlamak için {{action}} düğmesini kullanın.",
       "filterPlaceholder": "Anahtar, URL veya Önek Ara…",
-      "prefix": "Önek",
-      "websocketsTag": "WebSockets",
-      "cloakTag": "Cloak",
-      "cliProfileTag": "CLI Profili",
       "description": "{{route}} Altındaki Kaynakları Yönet"
     },
     "status": {
@@ -2122,7 +1996,6 @@
       "addApiKeyEntry": "Anahtar Girdisi Ekle",
       "showApiKey": "API Anahtarını Göster",
       "hideApiKey": "API Anahtarını Gizle",
-      "disableCooling": "Soğumayı Devre Dışı Bırak",
       "modelImage": "Görüntü Uç Noktalarına İzin Ver",
       "modelImageHint": "Bu Modelin /v1/images/generations ve /v1/images/edits Üzerinde Kullanılmasına İzin Ver",
       "showAllEntries": "Tümünü Göster ({{count}})",
@@ -2155,10 +2028,7 @@
         "weightInteger": "Zamanlama Ağırlığı Tam Sayı Olmalıdır",
         "weightMax": "Zamanlama Ağırlığı {{max}} Değerini Aşamaz"
       },
-      "testModelHint": "Yalnızca Bağlantı Testi için Kullanılır. Kaydedilmez",
-      "disableCoolingHint": "Hata Soğuma Pencerelerini Yalnızca Bu Kimlik Bilgisi veya Sağlayıcı için Devre Dışı Bırak",
-      "baseUrlRequiredHint": "Bu Sağlayıcı için Zorunlu",
-      "disabledHint": "Devre Dışı Girdiler Ağ Geçidi Tarafından Kullanılmaz"
+      "testModelHint": "Yalnızca Bağlantı Testi için Kullanılır. Kaydedilmez"
     },
     "delete": {
       "title": "Kaynağı Sil",
@@ -2199,7 +2069,6 @@
       "selectAll": "Arama Sonuçlarını Seç",
       "clearAll": "Arama Sonuçlarının Seçimini Kaldır",
       "selectedCount": "{{selected}} / {{total}}",
-      "alreadyAdded": "Zaten Eklendi",
       "close": "Kapat",
       "apply": "Uygula ({{count}})",
       "applyChanges": "Uygula (+{{added}} / −{{removed}})",
@@ -2306,9 +2175,7 @@
         "continue-and-cooldown": "Devam Et ve Soğut"
       }
     },
-    "modelCatalog": {
-      "notLoaded": "Yüklenmedi"
-    }
+    "modelCatalog": {}
   },
   "claude_reset": {
     "expiry_title": "Elle Sıfırlama Bitişi ({{timezone}})",

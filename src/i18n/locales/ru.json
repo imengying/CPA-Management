@@ -58,30 +58,20 @@
     "more_info": "Подробнее",
     "more_info_about": "Подробнее: «{{label}}»"
   },
-  "title": {
-    "login": "CPA Manager",
-    "abbr": "CPAMC"
-  },
+  "title": {},
   "splash": {
     "title": "CPA Manager",
     "subtitle": "Центр управления"
   },
   "login": {
-    "subtitle": "Подключение к CLI Proxy API v8 или новее",
-    "connection_title": "Адрес подключения",
     "connection_current": "Текущий URL",
-    "connection_auto_hint": "Система автоматически использует текущий URL для подключения",
     "custom_connection_label": "Пользовательский URL подключения",
     "custom_connection_placeholder": "Напр.: https://example.com:8317",
-    "custom_connection_hint": "По умолчанию используется текущий URL. При необходимости замените его.",
-    "use_current_address": "Использовать текущий URL",
     "remember_password_label": "Запомнить пароль",
     "management_key_label": "Ключ управления",
     "management_key_placeholder": "Введите ключ управления",
-    "connect_button": "Подключиться",
     "submit_button": "Войти",
     "submitting": "Подключение...",
-    "error_title": "Ошибка входа",
     "error_backend_detail": "Ответ сервера",
     "error_required": "Пожалуйста, заполните все данные подключения",
     "error_invalid": "Подключение не удалось, проверьте адрес сервера, Management API и ключ управления",
@@ -103,12 +93,7 @@
     "refresh_all": "Обновить всё",
     "logout": "Выйти"
   },
-  "connection": {
-    "title": "Информация о подключении",
-    "server_address": "Адрес сервера:",
-    "management_key": "Ключ управления:",
-    "status": "Статус подключения:"
-  },
+  "connection": {},
   "nav": {
     "dashboard": "Панель",
     "ai_providers": "Поставщики AI",
@@ -210,11 +195,6 @@
     "stat_success_hint": "Из {{total}} запросов в окне"
   },
   "basic_settings": {
-    "debug_enable": "Включить режим отладки",
-    "proxy_url_label": "URL прокси:",
-    "retry_count_label": "Количество повторов:",
-    "logging_to_file_enable": "Включить журналирование в файл",
-    "ws_auth_enable": "Требовать аутентификацию для /ws/*",
     "routing_strategy_round_robin": "round-robin (цикл)",
     "routing_strategy_weighted_round_robin": "weighted-round-robin (взвешенный цикл)",
     "routing_strategy_fill_first": "fill-first (приоритет)",
@@ -240,8 +220,6 @@
     "file_size": "Размер",
     "file_modified": "Изменён",
     "card_select": "Выбрать файл авторизации {{name}}",
-    "card_toggle": "Включить файл авторизации {{name}}",
-    "card_requests": "Запросы",
     "cooldown_unknown": "Состояние задержки неизвестно",
     "cooldown_models_one": "{{count}} модель на паузе",
     "cooldown_models_few": "{{count}} модели на паузе",
@@ -285,32 +263,12 @@
     "manual_refresh_failed": "Не удалось запросить обновление учётных данных для \"{{name}}\": {{message}}",
     "delete_button": "Удалить",
     "delete_confirm": "Удалить файл",
-    "delete_all_confirm": "Удалить все файлы авторизации? Это действие нельзя отменить!",
-    "delete_filtered_confirm": "Удалить все файлы авторизации {{type}}? Это действие нельзя отменить!",
-    "delete_problem_button": "Удалить проблемные",
-    "delete_problem_button_with_type": "Удалить проблемные файлы {{type}}",
-    "delete_problem_confirm": "Удалить все проблемные файлы авторизации? Это действие нельзя отменить!",
-    "delete_problem_filtered_confirm": "Удалить все проблемные файлы авторизации {{type}}? Это действие нельзя отменить!",
     "delete_filtered_result_button": "Удалить результаты фильтра",
-    "delete_filtered_result_confirm": "Удалить файлы авторизации из текущих результатов фильтра? Это действие нельзя отменить!",
     "upload_error_json": "Допустимы только файлы JSON",
     "upload_error_size": "Размер файла не может превышать {{maxSize}}",
     "upload_success": "Файл успешно загружен",
     "download_success": "Файл успешно скачан",
     "delete_success": "Файл успешно удалён",
-    "delete_all_success": "Удаление завершено",
-    "delete_filtered_success": "Удалено файлов {{type}}: {{count}}",
-    "delete_filtered_partial": "Удаление файлов {{type}} завершено: успешных {{success}}, ошибок {{failed}}",
-    "delete_filtered_none": "Нет файлов {{type}} для удаления при текущем фильтре",
-    "delete_problem_success": "Удалено проблемных файлов авторизации: {{count}}",
-    "delete_problem_filtered_success": "Удалено проблемных файлов авторизации {{type}}: {{count}}",
-    "delete_problem_partial": "Удаление проблемных файлов авторизации завершено: успешных {{success}}, ошибок {{failed}}",
-    "delete_problem_filtered_partial": "Удаление проблемных файлов авторизации {{type}} завершено: успешных {{success}}, ошибок {{failed}}",
-    "delete_problem_none": "Нет проблемных файлов авторизации для удаления при текущем фильтре",
-    "delete_problem_filtered_none": "Нет проблемных файлов авторизации {{type}} для удаления при текущем фильтре",
-    "delete_filtered_result_success": "Удалено файлов авторизации из результатов фильтра: {{count}}",
-    "delete_filtered_result_partial": "Удаление результатов фильтра завершено: успешных {{success}}, ошибок {{failed}}",
-    "delete_filtered_result_none": "Нет файлов авторизации для удаления в текущих результатах фильтра",
     "pagination_prev": "Предыдущая",
     "pagination_next": "Следующая",
     "pagination_info": "Страница {{current}} / {{total}} · {{count}} файлов",
@@ -356,10 +314,8 @@
     "status_disabled_success": "\"{{name}}\" отключён",
     "batch_status_success": "{{count}} файлов обновлено",
     "batch_status_partial": "{{success}} обновлено, {{failed}} не удалось",
-    "batch_delete_title": "Удалить выбранные файлы",
     "batch_delete_confirm": "Удалить {{count}} файлов?",
     "batch_selected": "{{count}} выбрано",
-    "batch_select_all": "Выбрать все",
     "batch_select_page": "Выбрать страницу",
     "batch_select_filtered": "Выбрать по фильтру",
     "batch_invert_page": "Инвертировать страницу",
@@ -395,7 +351,6 @@
     "note_placeholder": "Введите заметку, например: аккаунт Ивана",
     "headers_label": "Пользовательские заголовки (headers)",
     "headers_placeholder": "{\n  \"Header-Name\": \"value\"\n}",
-    "headers_hint": "Введите пользовательские HTTP-заголовки как JSON-объект, например {\"X-My-Header\": \"value\"}",
     "headers_invalid_json": "Пользовательские заголовки должны быть корректным JSON.",
     "headers_invalid_object": "Пользовательские заголовки должны быть JSON-объектом.",
     "headers_invalid_value": "Значение каждого пользовательского заголовка должно быть строкой.",
@@ -407,7 +362,6 @@
     "quota_refresh_success": "Квота для \"{{name}}\" обновлена",
     "quota_refresh_failed": "Не удалось обновить квоту для \"{{name}}\": {{message}}",
     "delete_title": "Удалить файл",
-    "delete_all_title": "Удалить все файлы",
     "weight_tooltip": "По умолчанию 1. Значения ≤ 0 исключают эти учётные данные из взвешенного планирования; максимум 1 000 000. После ввода значения включите взвешенный круговой алгоритм, чтобы настройка вступила в силу.",
     "cooldown_reset_button": "Сбросить задержку",
     "cooldown_reset_hint": "Сбросить локальную задержку маршрутизации для этого файла",
@@ -442,8 +396,6 @@
     "policy_aliases_invalid": "Укажите непустые имя модели и псевдоним в каждой новой или изменённой строке.",
     "policy_rules_invalid": "В каждом изменённом правиле укажите положительный код статуса, действие и хотя бы одно непустое условие.",
     "filter_iflow": "iFlow",
-    "models_unsupported": "Функция не поддерживается в текущей версии",
-    "models_unsupported_desc": "Обновите CLI Proxy API до последней версии и повторите попытку",
     "use_siwc_label": "Использовать SIWC (use_siwc)",
     "use_siwc_hint": "Использовать привязанные учётные данные SIWC. Выключение отключает SIWC, сохраняя данные привязки. Перед включением выполните привязку.",
     "sync_catalog_button": "Синхронизировать каталог моделей",
@@ -451,19 +403,11 @@
     "sync_catalog_unchanged": "Каталог моделей синхронизирован. Изменений нет.",
     "sync_catalog_failed": "Не удалось синхронизировать каталог моделей",
     "weight_strategy_note": "Действует только при включённом <settingsLink>взвешенном круговом алгоритме</settingsLink>.",
-    "note_hint": "Необязательно. Используется для описания назначения или владельца учётных данных; оставьте пустым, чтобы не записывать.",
     "batch_delete_result": "Удалено: {{success}}. Не удалено: {{failed}}.",
     "filter_copilot": "GitHub Copilot",
     "filter_google-ultra": "Google(SIWG)"
   },
   "antigravity_subscription": {
-    "subscription_label": "Подписка",
-    "plan_badge": "План {{plan}}",
-    "loading_short": "План...",
-    "error_badge": "Ошибка плана",
-    "load_failed": "Не удалось проверить подписку: {{message}}",
-    "missing_auth_index": "В файле авторизации отсутствует auth_index",
-    "empty_data": "Данные подписки отсутствуют",
     "plan_unknown": "Неизвестно",
     "plan_free": "Free",
     "plan_pro": "Pro",
@@ -549,11 +493,7 @@
     "loading": "Загрузка квоты...",
     "load_failed": "Не удалось загрузить квоту: {{message}}",
     "missing_auth_index": "В файле авторизации отсутствует auth_index",
-    "missing_account_id": "В учётных данных Codex отсутствует идентификатор аккаунта ChatGPT",
     "empty_windows": "Данные по квоте отсутствуют",
-    "no_access": "У этих учётных данных нет доступа Codex (план: free).",
-    "refresh_button": "Обновить квоту",
-    "fetch_all": "Получить все",
     "primary_window": "Лимит на 5 часов",
     "secondary_window": "Недельный лимит",
     "team_secondary_window": "Месячный лимит",
@@ -572,7 +512,6 @@
     "reset_credits_invalid_payload": "Недопустимый ответ о сроке действия ручных сбросов",
     "reset_button": "Сбросить квоту",
     "reset_confirm_title": "Сброс квоты Codex",
-    "reset_confirm_message": "Будет использован 1 ручной сброс для сброса квоты Codex у \"{{name}}\". Продолжить?",
     "reset_confirm_button": "Сбросить квоту",
     "reset_success": "Квота Codex для \"{{name}}\" сброшена",
     "reset_failed": "Не удалось сбросить квоту Codex для \"{{name}}\": {{message}}",
@@ -673,8 +612,6 @@
     "load_failed": "Не удалось загрузить квоту: {{message}}",
     "missing_auth_index": "В файле авторизации отсутствует auth_index",
     "empty_data": "Данные по квоте отсутствуют",
-    "refresh_button": "Обновить квоту",
-    "fetch_all": "Получить все",
     "weekly_limit": "Недельный лимит",
     "limit_window": "Лимит {{duration}}",
     "limit_index": "Лимит #{{index}}",
@@ -737,22 +674,11 @@
   },
   "oauth_excluded": {
     "title": "Отключение OAuth-моделей",
-    "refresh": "Обновить",
-    "refreshing": "Обновляется...",
-    "provider_auto": "Следовать текущему фильтру",
     "models_label": "Отключаемые модели",
-    "saving": "Сохранение...",
     "save_success": "Отключение моделей обновлено",
     "save_failed": "Не удалось обновить отключение моделей",
-    "deleting": "Удаление...",
     "no_models": "Отключаемые модели не настроены",
     "list_empty_all": "Отключённых моделей пока нет. Выберите провайдера, чтобы начать.",
-    "list_empty_filtered": "В этой области нет отключённых моделей; нажмите \"Добавить отключение\".",
-    "disconnected": "Подключитесь к серверу, чтобы просматривать отключение моделей",
-    "load_failed": "Не удалось загрузить отключение моделей",
-    "scope_all": "Область: все провайдеры",
-    "scope_provider": "Область: {{provider}}",
-    "delete_title": "Удалить отключение моделей",
     "upgrade_required": "Текущая версия CPA не поддерживает отключение OAuth-моделей. Пожалуйста, обновите систему.",
     "upgrade_required_title": "Пожалуйста, обновите CLI Proxy API",
     "upgrade_required_desc": "Текущая версия сервера не поддерживает получение отключения OAuth-моделей. Обновите CPA (CLI Proxy API) до последней версии и повторите попытку."
@@ -831,8 +757,6 @@
     "view_mode": "Режим просмотра",
     "view_mode_diagram": "Диаграмма",
     "view_mode_list": "Список",
-    "delete_title": "Удалить псевдонимы моделей",
-    "model_source_unavailable": "Список моделей этого провайдера недоступен. Модели можно ввести вручную.",
     "mapping_row": "Сопоставление {{number}}",
     "remove_mapping": "Удалить сопоставление {{number}}",
     "model_source_unsupported": "Текущая версия CPA не поддерживает загрузку списка моделей (ручной ввод остаётся доступным).",
@@ -1112,14 +1036,7 @@
     "wrap_lines": "Перенос длинных строк",
     "buffer_evicted": "Старые записи удалены из кэша и недоступны для поиска здесь",
     "title": "Просмотр журналов",
-    "download_button": "Скачать журналы",
-    "request_log_download_title": "Скачать журнал запросов",
-    "request_log_download_confirm": "Скачать журнал запросов с идентификатором {{id}}?",
-    "clear_confirm": "Очистить все журналы? Действие нельзя отменить!",
-    "auto_refresh": "Автообновление",
-    "load_more_hint": "Прокрутите вверх, чтобы загрузить ещё",
-    "filter_panel_expand": "Развернуть структурные фильтры",
-    "filter_panel_collapse": "Свернуть структурные фильтры"
+    "clear_confirm": "Очистить все журналы? Действие нельзя отменить!"
   },
   "config_management": {
     "title": "Панель конфигурации",
@@ -1694,7 +1611,6 @@
     "sensitive_word_comments": "Сохранение {{path}} в визуальном режиме удалит комментарии YAML. Черновик сохранён. Перейдите в редактор исходного кода, чтобы проверить и сохранить изменения вместе с комментариями."
   },
   "quota_management": {
-    "title": "Управление квотами",
     "sort_label": "Сортировка",
     "sort_default": "По умолчанию",
     "sort_soonest": "Сначала ближайшее восстановление",
@@ -1758,11 +1674,7 @@
     "oauth": "OAuth",
     "status_effective": "Активен",
     "status_inactive": "Неактивен",
-    "version_label": "Версия",
-    "author_label": "Автор",
-    "path_label": "Путь",
     "edit_config": "Изменить конфиг",
-    "open_resource": "Открыть ресурс",
     "open_repository": "Открыть репозиторий",
     "config_title": "Настроить {{name}}",
     "base_settings": "Базовые настройки",
@@ -1772,9 +1684,6 @@
     "config_fields": "Поля конфигурации",
     "no_config_fields": "Этот плагин не объявляет визуальные поля конфигурации.",
     "select_placeholder": "Выберите",
-    "array_item_placeholder": "Введите элемент массива",
-    "add_array_item": "Добавить элемент массива",
-    "remove_array_item": "Удалить элемент массива",
     "delete_plugin": "Удалить",
     "delete_confirm_title": "Удалить плагин",
     "delete_confirm_message": "Удалить {{name}} ({{id}})? Будут удалены локальный файл плагина и сохранённая конфигурация.",
@@ -1896,7 +1805,6 @@
     "gate_step3_action": "Установить этот плагин"
   },
   "plugin_resource": {
-    "title": "Страница плагина",
     "page_count": "{{count}} страниц",
     "load_failed": "Не удалось загрузить страницу плагина",
     "unavailable": "Страница плагина недоступна",
@@ -1906,24 +1814,13 @@
     "empty_src_desc": "Это меню плагина не содержит адрес страницы, доступной для встраивания."
   },
   "system_info": {
-    "last_update_label": "Последнее обновление:",
-    "cache_data": "Данные из кэша",
-    "real_time_data": "Данные в реальном времени",
-    "not_loaded": "Не загружено",
-    "seconds_ago": "секунд назад",
     "models_title": "Доступные модели",
     "models_desc": "Нажмите «Обновить список», чтобы увидеть актуальные доступные модели. Если новой модели нет в списке, попробуйте «Обновить каталог моделей».",
     "models_loading": "Загрузка доступных моделей...",
     "models_empty": "Пока нет доступных моделей.",
     "models_error": "Не удалось загрузить список моделей",
     "models_count": "Доступно моделей: {{count}}",
-    "version_check_title": "Проверка обновлений",
-    "version_check_desc": "Вызовите эндпоинт /latest-version, чтобы сравнить с версией сервера и узнать о доступных обновлениях.",
-    "version_current_label": "Текущая версия",
-    "version_latest_label": "Последняя версия",
     "version_check_button": "Проверить обновления",
-    "version_check_idle": "Нажмите, чтобы проверить обновления",
-    "version_checking": "Поиск последней версии...",
     "version_update_available": "Доступно обновление: {{version}}",
     "version_is_latest": "Установлена последняя версия",
     "version_check_error": "Не удалось проверить обновление",
@@ -1945,9 +1842,6 @@
     "models_catalog_refresh_hint": "Обновить общий для всех пользователей каталог моделей, чтобы получить актуальную информацию.",
     "models_catalog_refresh_success": "Каталог моделей обновлён.",
     "models_catalog_refresh_failed": "Не удалось обновить каталог моделей",
-    "link_docs_desc": "Учебные пособия и руководства по настройке",
-    "link_webui_repo_desc": "Исходный код фронтенда центра управления",
-    "link_main_repo_desc": "Исходный код основной программы CLI Proxy API",
     "copy_value": "Скопировать {{value}}",
     "models_catalog_sources_link": "Источники каталога",
     "models_no_matches": "Подходящих моделей нет",
@@ -1966,7 +1860,6 @@
     "connection_required": "Сначала установите подключение",
     "refresh_failed": "Не удалось обновить",
     "load_failed": "Не удалось загрузить",
-    "save_failed": "Не удалось сохранить",
     "update_failed": "Не удалось обновить",
     "delete_failed": "Не удалось удалить",
     "upload_failed": "Не удалось загрузить",
@@ -1975,8 +1868,7 @@
     "commercial_mode_restart_required": "Режим коммерческого использования изменён. Перезапустите сервис, чтобы применить изменения",
     "copy_failed": "Не удалось скопировать",
     "link_copied": "Ссылка скопирована в буфер обмена",
-    "trusted_proxies_restart_required": "Настройки доверенных прокси сохранены. Перезапустите бэкенд для их применения.",
-    "add_failed": "Не удалось добавить"
+    "trusted_proxies_restart_required": "Настройки доверенных прокси сохранены. Перезапустите бэкенд для их применения."
   },
   "language": {
     "switch": "Язык",
@@ -1992,30 +1884,22 @@
     "switch": "Тема",
     "light": "Светлая",
     "dark": "Тёмная",
-    "switch_to_light": "Переключиться на светлую тему",
-    "switch_to_dark": "Переключиться на тёмную тему",
-    "auto": "Следовать системе",
-    "white": "Чисто-белая"
+    "auto": "Следовать системе"
   },
   "sidebar": {
     "toggle_expand": "Развернуть боковую панель",
     "toggle_collapse": "Свернуть боковую панель",
     "expand": "Развернуть",
-    "collapse": "Свернуть",
-    "auth_files_count": "Файлов аутентификации: {{count}}"
+    "collapse": "Свернуть"
   },
   "footer": {
     "api_version": "Версия CLI Proxy API",
     "build_date": "Время сборки",
-    "version": "Версия интерфейса управления",
-    "author": "Автор"
+    "version": "Версия интерфейса управления"
   },
   "providersPage": {
     "header": {
-      "title": "AI Провайдеры",
-      "activeResources": "{{active}}/{{total}} активных",
-      "providerFamilies": "{{count}} семейств",
-      "updatedAt": "Обновлено {{time}}"
+      "activeResources": "{{active}}/{{total}} активных"
     },
     "actions": {
       "refresh": "Обновить",
@@ -2024,7 +1908,6 @@
       "edit": "Изменить",
       "view": "Просмотр",
       "delete": "Удалить",
-      "clear": "Очистить",
       "cancel": "Отмена",
       "save": "Сохранить",
       "create": "Создать",
@@ -2033,8 +1916,7 @@
     },
     "categories": {
       "title": "Провайдеры",
-      "activeCount": "{{active}}/{{total}} активных",
-      "quickFill": "Быстрое заполнение"
+      "activeCount": "{{active}}/{{total}} активных"
     },
     "providerNames": {
       "meta": "Muse (Meta)",
@@ -2055,17 +1937,9 @@
       "status": "Статус",
       "enabled": "Включено",
       "actions": "Действия",
-      "metrics": {
-        "models": "Модели",
-        "keys": "Ключи",
-        "headers": "Заголовки"
-      },
+      "metrics": {},
       "empty": "Ресурсов пока нет. Нажмите \"{{action}}\", чтобы начать.",
       "filterPlaceholder": "Поиск по ключам, URL, моделям…",
-      "prefix": "Префикс",
-      "websocketsTag": "WebSockets",
-      "cloakTag": "Cloak",
-      "cliProfileTag": "CLI-профиль",
       "description": "Управление ресурсами {{route}}"
     },
     "status": {
@@ -2126,7 +2000,6 @@
       "addApiKeyEntry": "Добавить ключ",
       "showApiKey": "Показать ключ API",
       "hideApiKey": "Скрыть ключ API",
-      "disableCooling": "Отключить cooldown",
       "modelImage": "Разрешить image endpoints",
       "modelImageHint": "Разрешить модель для /v1/images/generations и /v1/images/edits",
       "showAllEntries": "Показать все ({{count}})",
@@ -2159,10 +2032,7 @@
         "weightInteger": "Вес планирования должен быть целым числом",
         "weightMax": "Вес планирования не может превышать {{max}}"
       },
-      "testModelHint": "Используется только для проверки соединения; не сохраняется",
-      "disableCoolingHint": "Отключает окна охлаждения после ошибок только для этой записи",
-      "baseUrlRequiredHint": "Обязательно для этого провайдера",
-      "disabledHint": "Отключённые записи не используются шлюзом"
+      "testModelHint": "Используется только для проверки соединения; не сохраняется"
     },
     "delete": {
       "title": "Удалить ресурс",
@@ -2203,7 +2073,6 @@
       "selectAll": "Выбрать результаты поиска",
       "clearAll": "Снять выбор с результатов поиска",
       "selectedCount": "{{selected}} / {{total}}",
-      "alreadyAdded": "Уже добавлено",
       "close": "Закрыть",
       "apply": "Применить ({{count}})",
       "applyChanges": "Применить (+{{added}} / −{{removed}})",
@@ -2310,9 +2179,7 @@
         "continue-and-cooldown": "Продолжить и охладить"
       }
     },
-    "modelCatalog": {
-      "notLoaded": "Не загружено"
-    }
+    "modelCatalog": {}
   },
   "claude_reset": {
     "expiry_title": "Срок действия ручных сбросов ({{timezone}})",

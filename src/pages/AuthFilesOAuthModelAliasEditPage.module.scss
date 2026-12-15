@@ -1,5 +1,0 @@
-@use '../styles/variables' as *;
-@use '../styles/mixins' as *;
-@use '../styles/oauthEditor' as oauthEditor;
-
-@include oauthEditor.layout;

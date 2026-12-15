@@ -58,30 +58,20 @@
     "more_info": "More information",
     "more_info_about": "More information about {{label}}"
   },
-  "title": {
-    "login": "CPA Manager",
-    "abbr": "CPAMC"
-  },
+  "title": {},
   "splash": {
     "title": "CPA Manager",
     "subtitle": "Management Center"
   },
   "login": {
-    "subtitle": "Connect to CLI Proxy API v8 or later",
-    "connection_title": "Connection Address",
     "connection_current": "Current URL",
-    "connection_auto_hint": "The system will automatically use the current URL for connection",
     "custom_connection_label": "Custom Connection URL",
     "custom_connection_placeholder": "Eg: https://example.com:8317",
-    "custom_connection_hint": "By default the current URL is used. Override it here if needed.",
-    "use_current_address": "Use Current URL",
     "remember_password_label": "Remember password",
     "management_key_label": "Management Key",
     "management_key_placeholder": "Enter the management key",
-    "connect_button": "Connect",
     "submit_button": "Login",
     "submitting": "Connecting...",
-    "error_title": "Login Failed",
     "error_backend_detail": "Backend response",
     "error_required": "Please fill in complete connection information",
     "error_invalid": "Connection failed, please check the server address, Management API, and management key",
@@ -103,12 +93,7 @@
     "refresh_all": "Refresh All",
     "logout": "Logout"
   },
-  "connection": {
-    "title": "Connection Information",
-    "server_address": "Server Address:",
-    "management_key": "Management Key:",
-    "status": "Connection Status:"
-  },
+  "connection": {},
   "nav": {
     "dashboard": "Dashboard",
     "ai_providers": "AI Providers",
@@ -210,11 +195,6 @@
     "stat_success_hint": "Across {{total}} requests in the window"
   },
   "basic_settings": {
-    "debug_enable": "Enable Debug Mode",
-    "proxy_url_label": "Proxy URL:",
-    "retry_count_label": "Retry Count:",
-    "logging_to_file_enable": "Enable logging to file",
-    "ws_auth_enable": "Require auth for /ws/*",
     "routing_strategy_round_robin": "round-robin (cycle)",
     "routing_strategy_weighted_round_robin": "weighted-round-robin (weighted cycle)",
     "routing_strategy_fill_first": "fill-first (prioritize)",
@@ -240,8 +220,6 @@
     "file_size": "Size",
     "file_modified": "Modified",
     "card_select": "Select credential {{name}}",
-    "card_toggle": "Enable credential {{name}}",
-    "card_requests": "Requests",
     "cooldown_unknown": "Cooldown state unknown",
     "cooldown_models_one": "{{count}} model cooling down",
     "cooldown_models_other": "{{count}} models cooling down",
@@ -281,32 +259,12 @@
     "manual_refresh_failed": "Failed to request credential refresh for \"{{name}}\": {{message}}",
     "delete_button": "Delete",
     "delete_confirm": "Are you sure you want to delete file",
-    "delete_all_confirm": "Are you sure you want to delete all auth files? This operation cannot be undone!",
-    "delete_filtered_confirm": "Are you sure you want to delete all {{type}} auth files? This operation cannot be undone!",
-    "delete_problem_button": "Delete Problem Files",
-    "delete_problem_button_with_type": "Delete Problematic {{type}} Files",
-    "delete_problem_confirm": "Are you sure you want to delete all problematic auth files? This operation cannot be undone!",
-    "delete_problem_filtered_confirm": "Are you sure you want to delete all problematic {{type}} auth files? This operation cannot be undone!",
     "delete_filtered_result_button": "Delete filtered results",
-    "delete_filtered_result_confirm": "Are you sure you want to delete auth files in the current filtered results? This operation cannot be undone!",
     "upload_error_json": "Only JSON files are allowed",
     "upload_error_size": "File size cannot exceed {{maxSize}}",
     "upload_success": "File uploaded successfully",
     "download_success": "File downloaded successfully",
     "delete_success": "File deleted successfully",
-    "delete_all_success": "Successfully deleted",
-    "delete_filtered_success": "Deleted {{count}} {{type}} auth files successfully",
-    "delete_filtered_partial": "{{type}} auth files deletion finished: {{success}} succeeded, {{failed}} failed",
-    "delete_filtered_none": "No deletable auth files under the current filter ({{type}})",
-    "delete_problem_success": "Deleted {{count}} problematic auth files successfully",
-    "delete_problem_filtered_success": "Deleted {{count}} problematic {{type}} auth files successfully",
-    "delete_problem_partial": "Problematic auth files deletion finished: {{success}} succeeded, {{failed}} failed",
-    "delete_problem_filtered_partial": "Problematic {{type}} auth files deletion finished: {{success}} succeeded, {{failed}} failed",
-    "delete_problem_none": "No deletable problematic auth files under the current filter",
-    "delete_problem_filtered_none": "No deletable problematic {{type}} auth files under the current filter",
-    "delete_filtered_result_success": "Deleted {{count}} auth files from the filtered results successfully",
-    "delete_filtered_result_partial": "Filtered result deletion finished: {{success}} succeeded, {{failed}} failed",
-    "delete_filtered_result_none": "No deletable auth files in the current filtered results",
     "pagination_prev": "Previous",
     "pagination_next": "Next",
     "pagination_info": "Page {{current}} / {{total}} · {{count}} files",
@@ -352,10 +310,8 @@
     "status_disabled_success": "\"{{name}}\" disabled",
     "batch_status_success": "{{count}} files updated successfully",
     "batch_status_partial": "{{success}} updated, {{failed}} failed",
-    "batch_delete_title": "Delete Selected Files",
     "batch_delete_confirm": "Are you sure you want to delete {{count}} files?",
     "batch_selected": "{{count}} selected",
-    "batch_select_all": "Select All",
     "batch_select_page": "Select page",
     "batch_select_filtered": "Select filtered",
     "batch_invert_page": "Invert page",
@@ -402,7 +358,6 @@
     "quota_refresh_success": "Quota refreshed for \"{{name}}\"",
     "quota_refresh_failed": "Failed to refresh quota for \"{{name}}\": {{message}}",
     "delete_title": "Delete File",
-    "delete_all_title": "Delete All Files",
     "weight_tooltip": "Defaults to 1. Values at or below 0 exclude this credential from weighted scheduling; maximum 1,000,000. After entering a value, enable weighted round robin for it to take effect.",
     "cooldown_reset_button": "Clear cooldown",
     "cooldown_reset_hint": "Clear this credential's local routing cooldown",
@@ -437,8 +392,6 @@
     "policy_aliases_invalid": "Enter a non-empty model name and alias for each new or edited row.",
     "policy_rules_invalid": "Complete each edited rule with a positive status, an action and at least one non-empty match condition.",
     "filter_iflow": "iFlow",
-    "models_unsupported": "This feature is not supported in the current version",
-    "models_unsupported_desc": "Please update CLI Proxy API to the latest version and try again",
     "use_siwc_label": "Use SIWC (use_siwc)",
     "use_siwc_hint": "Use the bound SIWC credential when enabled. Turning this off only disables SIWC and preserves binding data. Complete binding before enabling.",
     "sync_catalog_button": "Sync model catalog",
@@ -446,20 +399,11 @@
     "sync_catalog_unchanged": "Model catalog synced. No changes.",
     "sync_catalog_failed": "Failed to sync model catalog",
     "weight_strategy_note": "Takes effect only with <settingsLink>weighted round robin</settingsLink> enabled.",
-    "headers_hint": "Enter custom HTTP headers as a JSON object, e.g., {\"X-My-Header\": \"value\"}",
-    "note_hint": "Optional. Used to describe the purpose or owner of this credential; leave empty to omit.",
     "batch_delete_result": "Deleted: {{success}}. Not deleted: {{failed}}.",
     "filter_copilot": "GitHub Copilot",
     "filter_google-ultra": "Google(SIWG)"
   },
   "antigravity_subscription": {
-    "subscription_label": "Subscription",
-    "plan_badge": "Plan {{plan}}",
-    "loading_short": "Plan...",
-    "error_badge": "Plan error",
-    "load_failed": "Subscription check failed: {{message}}",
-    "missing_auth_index": "Auth file missing auth_index",
-    "empty_data": "No subscription data available",
     "plan_unknown": "Unknown",
     "plan_free": "Free",
     "plan_pro": "Pro",
@@ -545,11 +489,7 @@
     "loading": "Loading quota...",
     "load_failed": "Failed to load quota: {{message}}",
     "missing_auth_index": "Auth file missing auth_index",
-    "missing_account_id": "Codex credential missing ChatGPT account ID",
     "empty_windows": "No quota data available",
-    "no_access": "This credential has no Codex access (plan: free).",
-    "refresh_button": "Refresh Quota",
-    "fetch_all": "Fetch All",
     "primary_window": "5-hour limit",
     "secondary_window": "Weekly limit",
     "team_secondary_window": "Monthly limit",
@@ -568,7 +508,6 @@
     "reset_credits_invalid_payload": "Invalid manual reset expiry response",
     "reset_button": "Reset quota",
     "reset_confirm_title": "Reset Codex quota",
-    "reset_confirm_message": "This will consume 1 manual reset to reset the Codex quota for \"{{name}}\". Continue?",
     "reset_confirm_button": "Reset quota",
     "reset_success": "Reset Codex quota for \"{{name}}\"",
     "reset_failed": "Failed to reset Codex quota for \"{{name}}\": {{message}}",
@@ -669,8 +608,6 @@
     "load_failed": "Failed to load quota: {{message}}",
     "missing_auth_index": "Auth file missing auth_index",
     "empty_data": "No quota data available",
-    "refresh_button": "Refresh Quota",
-    "fetch_all": "Fetch All",
     "weekly_limit": "Weekly limit",
     "limit_window": "{{duration}} limit",
     "limit_index": "Limit #{{index}}",
@@ -733,22 +670,11 @@
   },
   "oauth_excluded": {
     "title": "OAuth Model Disablement",
-    "refresh": "Refresh",
-    "refreshing": "Refreshing...",
-    "provider_auto": "Follow current filter",
     "models_label": "Models to disable",
-    "saving": "Saving...",
     "save_success": "Model disablement updated",
     "save_failed": "Failed to update model disablement",
-    "deleting": "Deleting...",
     "no_models": "No disabled models configured",
     "list_empty_all": "No disabled models yet. Pick a provider to get started.",
-    "list_empty_filtered": "No disabled items in this scope; click “Add Disablement” to add.",
-    "disconnected": "Connect to the server to view model disablement",
-    "load_failed": "Failed to load model disablement",
-    "scope_all": "Scope: All providers",
-    "scope_provider": "Scope: {{provider}}",
-    "delete_title": "Delete Model Disablement",
     "upgrade_required": "Current CPA version does not support OAuth model disablement. Please upgrade.",
     "upgrade_required_title": "Please upgrade CLI Proxy API",
     "upgrade_required_desc": "The current server version does not support fetching OAuth model disablement. Please upgrade to the latest CPA (CLI Proxy API) version and try again."
@@ -827,8 +753,6 @@
     "view_mode": "View mode",
     "view_mode_diagram": "Diagram",
     "view_mode_list": "List",
-    "delete_title": "Delete Model Aliases",
-    "model_source_unavailable": "The model list for this provider is unavailable. You can still enter models manually.",
     "mapping_row": "Alias mapping {{number}}",
     "remove_mapping": "Delete alias mapping {{number}}",
     "model_source_unsupported": "The current CPA version does not support fetching model lists (manual input still works).",
@@ -1108,14 +1032,7 @@
     "wrap_lines": "Wrap long lines",
     "buffer_evicted": "Older logs have been removed from the cache and cannot be searched here",
     "title": "Logs Viewer",
-    "download_button": "Download Logs",
-    "request_log_download_title": "Download Request Log",
-    "request_log_download_confirm": "Download request log for ID {{id}}?",
-    "clear_confirm": "Are you sure you want to clear all logs? This action cannot be undone!",
-    "auto_refresh": "Auto Refresh",
-    "load_more_hint": "Scroll up to load more",
-    "filter_panel_expand": "Expand structured filters",
-    "filter_panel_collapse": "Collapse structured filters"
+    "clear_confirm": "Are you sure you want to clear all logs? This action cannot be undone!"
   },
   "config_management": {
     "title": "Config Panel",
@@ -1690,7 +1607,6 @@
     "sensitive_word_comments": "Saving {{path}} in visual mode would remove YAML comments. Your draft is retained. Switch to the source editor to review and save it with the comments intact."
   },
   "quota_management": {
-    "title": "Quota Management",
     "sort_label": "Sort",
     "sort_default": "Default",
     "sort_soonest": "Soonest recovery",
@@ -1754,11 +1670,7 @@
     "oauth": "OAuth",
     "status_effective": "Effective",
     "status_inactive": "Inactive",
-    "version_label": "Version",
-    "author_label": "Author",
-    "path_label": "Path",
     "edit_config": "Edit config",
-    "open_resource": "Open resource",
     "open_repository": "Open repository",
     "config_title": "Configure {{name}}",
     "base_settings": "Base settings",
@@ -1768,9 +1680,6 @@
     "config_fields": "Config fields",
     "no_config_fields": "This plugin does not declare visual config fields.",
     "select_placeholder": "Select",
-    "array_item_placeholder": "Enter array item",
-    "add_array_item": "Add array item",
-    "remove_array_item": "Remove array item",
     "delete_plugin": "Delete",
     "delete_confirm_title": "Delete plugin",
     "delete_confirm_message": "Delete {{name}} ({{id}})? This removes the local plugin file and saved config.",
@@ -1892,7 +1801,6 @@
     "gate_step3_action": "Install this plugin"
   },
   "plugin_resource": {
-    "title": "Plugin Page",
     "page_count": "{{count}} pages",
     "load_failed": "Failed to load plugin page",
     "unavailable": "Plugin page unavailable",
@@ -1902,24 +1810,13 @@
     "empty_src_desc": "This plugin menu does not provide an embeddable page URL."
   },
   "system_info": {
-    "last_update_label": "Last Update:",
-    "cache_data": "Cache Data",
-    "real_time_data": "Real-time Data",
-    "not_loaded": "Not Loaded",
-    "seconds_ago": "seconds ago",
     "models_title": "Available Models",
     "models_desc": "Click “Refresh list” to see the latest available models. If a new model is missing, try “Update model catalog”.",
     "models_loading": "Loading available models...",
     "models_empty": "No models available yet.",
     "models_error": "Failed to load model list",
     "models_count": "{{count}} available models",
-    "version_check_title": "Update Check",
-    "version_check_desc": "Call the /latest-version endpoint to compare with the server version and see if an update is available.",
-    "version_current_label": "Current version",
-    "version_latest_label": "Latest version",
     "version_check_button": "Check for updates",
-    "version_check_idle": "Click to check for updates",
-    "version_checking": "Checking for the latest version...",
     "version_update_available": "An update is available: {{version}}",
     "version_is_latest": "You are on the latest version",
     "version_check_error": "Update check failed",
@@ -1941,9 +1838,6 @@
     "models_catalog_refresh_hint": "Update the shared model catalog to get the latest model information.",
     "models_catalog_refresh_success": "Model catalog updated.",
     "models_catalog_refresh_failed": "Model catalog update failed",
-    "link_docs_desc": "Configuration tutorials and guides",
-    "link_webui_repo_desc": "Management Center frontend source code",
-    "link_main_repo_desc": "CLI Proxy API core program source code",
     "copy_value": "Copy {{value}}",
     "models_catalog_sources_link": "Catalog sources",
     "models_no_matches": "No matching models",
@@ -1962,7 +1856,6 @@
     "connection_required": "Please establish connection first",
     "refresh_failed": "Refresh failed",
     "load_failed": "Load failed",
-    "save_failed": "Save failed",
     "update_failed": "Update failed",
     "delete_failed": "Delete failed",
     "upload_failed": "Upload failed",
@@ -1971,8 +1864,7 @@
     "commercial_mode_restart_required": "Commercial mode setting changed. Please restart the service for it to take effect",
     "copy_failed": "Copy failed",
     "link_copied": "Link copied to clipboard",
-    "trusted_proxies_restart_required": "Trusted proxy settings saved. Restart the backend to apply them.",
-    "add_failed": "Add failed"
+    "trusted_proxies_restart_required": "Trusted proxy settings saved. Restart the backend to apply them."
   },
   "language": {
     "switch": "Language",
@@ -1988,30 +1880,22 @@
     "switch": "Theme",
     "light": "Light",
     "dark": "Dark",
-    "switch_to_light": "Switch to light mode",
-    "switch_to_dark": "Switch to dark mode",
-    "auto": "Follow system",
-    "white": "Pure White"
+    "auto": "Follow system"
   },
   "sidebar": {
     "toggle_expand": "Expand sidebar",
     "toggle_collapse": "Collapse sidebar",
     "expand": "Expand",
-    "collapse": "Collapse",
-    "auth_files_count": "Authentication files: {{count}}"
+    "collapse": "Collapse"
   },
   "footer": {
     "api_version": "CLI Proxy API Version",
     "build_date": "Build Time",
-    "version": "Management UI Version",
-    "author": "Author"
+    "version": "Management UI Version"
   },
   "providersPage": {
     "header": {
-      "title": "AI Providers",
-      "activeResources": "{{active}}/{{total}} active resources",
-      "providerFamilies": "{{count}} provider families",
-      "updatedAt": "Updated {{time}}"
+      "activeResources": "{{active}}/{{total}} active resources"
     },
     "actions": {
       "refresh": "Refresh",
@@ -2020,7 +1904,6 @@
       "edit": "Edit",
       "view": "View",
       "delete": "Delete",
-      "clear": "Clear",
       "cancel": "Cancel",
       "save": "Save",
       "create": "Create",
@@ -2029,8 +1912,7 @@
     },
     "categories": {
       "title": "Providers",
-      "activeCount": "{{active}}/{{total}} active",
-      "quickFill": "Quick Fill"
+      "activeCount": "{{active}}/{{total}} active"
     },
     "providerNames": {
       "meta": "Muse (Meta)",
@@ -2051,17 +1933,9 @@
       "status": "Status",
       "enabled": "Enabled",
       "actions": "Actions",
-      "metrics": {
-        "models": "Models",
-        "keys": "Keys",
-        "headers": "Headers"
-      },
+      "metrics": {},
       "empty": "No resources yet. Click {{action}} to get started.",
       "filterPlaceholder": "Search keys, URLs, models…",
-      "prefix": "Prefix",
-      "websocketsTag": "WebSockets",
-      "cloakTag": "Cloak",
-      "cliProfileTag": "CLI Profile",
       "description": "Manage resources under {{route}}"
     },
     "status": {
@@ -2122,7 +1996,6 @@
       "addApiKeyEntry": "Add key entry",
       "showApiKey": "Show API key",
       "hideApiKey": "Hide API key",
-      "disableCooling": "Disable cooling",
       "modelImage": "Allow image endpoints",
       "modelImageHint": "Allow this model on /v1/images/generations and /v1/images/edits",
       "showAllEntries": "Show all ({{count}})",
@@ -2155,10 +2028,7 @@
         "weightInteger": "Scheduling weight must be an integer",
         "weightMax": "Scheduling weight cannot exceed {{max}}"
       },
-      "testModelHint": "Used for connectivity testing only; not saved",
-      "disableCoolingHint": "Disable failure cooldown windows only for this credential or provider",
-      "baseUrlRequiredHint": "Required for this provider",
-      "disabledHint": "Disabled entries won't be used by the gateway"
+      "testModelHint": "Used for connectivity testing only; not saved"
     },
     "delete": {
       "title": "Delete resource",
@@ -2199,7 +2069,6 @@
       "selectAll": "Select search results",
       "clearAll": "Deselect search results",
       "selectedCount": "{{selected}} / {{total}}",
-      "alreadyAdded": "Already added",
       "close": "Close",
       "apply": "Apply ({{count}})",
       "applyChanges": "Apply (+{{added}} / −{{removed}})",
@@ -2306,9 +2175,7 @@
         "continue-and-cooldown": "Continue and cool down"
       }
     },
-    "modelCatalog": {
-      "notLoaded": "Not loaded"
-    }
+    "modelCatalog": {}
   },
   "claude_reset": {
     "expiry_title": "Manual reset expiry ({{timezone}})",
